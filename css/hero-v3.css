@@ -59,7 +59,7 @@
 .site-header::before { background: linear-gradient(to bottom, rgba(12, 12, 12, 0.82), rgba(12, 12, 12, 0)); } /* taste-skill-ignore: neutral scrim over the video, it replaces the text shadows */
 /* after the hero: a solid bar (same tone as the band above it, no blur, no hairline) that slides away on scroll down and back on scroll up */
 .site-header.is-solid { background: #121212; border-bottom-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; } /* taste-skill-ignore: cancels site.css's blur on the solid bar */
-.site-header, .banner { transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1), background-color 0.35s var(--ease), border-color 0.35s var(--ease); }
+.site-header, .banner { transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1), background-color 0.35s var(--ease), border-color 0.35s var(--ease), z-index 0s linear 0.5s; } /* z-index waits for the panel to finish sliding out */
 .site-header.is-hidden, .banner.is-hidden { transform: translateY(-100%); }
 .brand { flex-direction: row; align-items: center; gap: 10px; }
 .brand__mark { display: block; height: 38px; width: auto; flex: none; }
@@ -220,27 +220,20 @@
 .menu-scrim.is-open { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s; }
 .menu {
   position: fixed; z-index: 80; top: calc(var(--banner-h) + 8px); right: 8px; bottom: 8px; left: auto;
-  width: min(calc(100% - 16px), 440px); padding: 12px 12px 12px 24px; border-radius: 22px;
+  width: min(calc(100% - 16px), 440px); padding: 72px 12px 12px 24px; border-radius: 22px; /* top room for the Menu button, which stays above the panel and turns into the cross */
   background: #151515; display: flex; flex-direction: column; gap: 0;
   opacity: 1; visibility: hidden; transform: translateX(calc(100% + 24px));
   transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), visibility 0s linear 0.5s;
 }
 .menu.is-open { visibility: visible; transform: none; transition: transform 0.5s cubic-bezier(0.22, 0.8, 0.2, 1), visibility 0s; }
-.menu__close {
-  align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px;
-  border: 0; border-radius: 100px; background: #232323; color: var(--text); cursor: pointer;
-  font-family: var(--sans); font-size: 0.95rem; font-weight: 500; transition: background-color 0.2s;
-}
-.menu__close:hover { background: #2c2c2c; }
-.menu__close:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
 .menu__links { display: flex; flex-direction: column; margin-top: 20px; }
 .menu a.menu__link {
   padding: 10px 0; border-bottom: 0; color: var(--text);
   font-family: var(--display); font-weight: 300; font-size: clamp(2rem, 9.4vw, 2.7rem); line-height: 1.15; letter-spacing: -0.02em;
-  opacity: 0; transform: translateX(18px); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1), color 0.2s;
+  opacity: 0; transform: translateX(18px); transition: opacity 0.2s ease, transform 0s linear 0.5s, color 0.2s; /* leaving: a quick fade while the panel slides out, no drift, then reset */
 }
 .menu a.menu__link:hover { color: var(--gold-l); }
-.menu.is-open a.menu__link { opacity: 1; transform: none; }
+.menu.is-open a.menu__link { opacity: 1; transform: none; transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1), color 0.2s; }
 .menu.is-open a.menu__link:nth-child(1) { transition-delay: 0.14s, 0.14s, 0s; }
 .menu.is-open a.menu__link:nth-child(2) { transition-delay: 0.20s, 0.20s, 0s; }
 .menu.is-open a.menu__link:nth-child(3) { transition-delay: 0.26s, 0.26s, 0s; }
@@ -264,6 +257,21 @@
     background: #181818; transition: background-color 0.2s;
     -webkit-backdrop-filter: none; backdrop-filter: none; /* taste-skill-ignore: cancels site.css's blur on the old pill */
   }
-  .menu-toggle:active { background: #232323; }
+  .menu-toggle { transition: background-color 0.2s, transform 0.2s cubic-bezier(0.22, 0.8, 0.2, 1); }
+  .menu-toggle:active { background: #232323; transform: scale(0.94); }
+  .menu-toggle:active .menu-toggle__icon i { background: var(--gold); } /* press only changes colour and size: the shape change belongs to hover (mouse) and open (click), so a tap never fights the morph */
   .menu-toggle:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
 }
+
+/* Open: the same button turns into a cross (outer bars cross, middle one fades). Last in the file so it beats the hover and press poses above. */
+.menu-toggle__icon i:nth-child(2) { transition: width 0.4s cubic-bezier(0.22, 0.8, 0.2, 1), transform 0.4s cubic-bezier(0.22, 0.8, 0.2, 1), background-color 0.3s, opacity 0.2s; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon { transform: none; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon i { width: 100%; background: var(--text); transform: none; }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon i:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon i:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__icon i:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+@media (max-width: 900px) { .menu-toggle[aria-expanded="true"] { background: #232323; } }
+@media (hover: hover) { .menu-toggle[aria-expanded="true"]:hover .menu-toggle__icon i { background: var(--gold); } } /* no turn while open: closing with the pointer still on it would spin the icon the wrong way */
+.menu-toggle[aria-expanded="true"]:active .menu-toggle__icon i { background: var(--gold); }
+
+.site-header.menu-open { z-index: 85; transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.2, 1), background-color 0.35s var(--ease), border-color 0.35s var(--ease), z-index 0s; } /* above the panel (80), so the Menu button stays in place and works as the close control */

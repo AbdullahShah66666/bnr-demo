@@ -11,7 +11,6 @@
   var toggle = document.querySelector(".menu-toggle");
   var menu = document.getElementById("menu");
   var scrim = document.querySelector(".menu-scrim");
-  var closeBtn = document.querySelector(".menu__close");
 
   /* ---------- Mobile menu ---------- */
   var menuWasOpen = false;
@@ -23,9 +22,8 @@
     if (scrim) scrim.classList.toggle("is-open", open);
     header.classList.toggle("menu-open", open);
     document.documentElement.style.overflow = open ? "hidden" : "";
-    /* v3 side panel: focus moves in on open and back to the Menu button on close (a short delay so Safari accepts it) */
-    if (open && !menuWasOpen && closeBtn) setTimeout(function () { closeBtn.focus(); }, 60);
-    else if (!open && menuWasOpen) toggle.focus({ preventScroll: true });
+    /* v3 side panel: the Menu button stays in the header and turns into the cross, so it keeps focus; Escape and links hand it back */
+    if (!open && menuWasOpen) toggle.focus({ preventScroll: true });
     menuWasOpen = open;
     if (menu.inert !== undefined) menu.inert = !open;
   }
@@ -33,7 +31,6 @@
     setMenu(false);
     toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-    if (closeBtn) closeBtn.addEventListener("click", function () { setMenu(false); });
     if (scrim) scrim.addEventListener("click", function () { setMenu(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
     window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
