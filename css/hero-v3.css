@@ -209,7 +209,7 @@
   .hero__cta { gap: 10px; }
   .hero__cta .btn--primary { flex: 1 1 100%; height: 56px; }
   .btn__arrow { width: 40px; height: 40px; }
-  .hero__cta .btn--wa, .hero__cta .btn--call { flex: 1 1 0; height: 48px; padding: 0 12px; }
+  .hero__cta .btn--explore, .hero__cta .btn--call { flex: 1 1 0; height: 48px; padding: 0 12px; }
   .hero__cue { right: -2px; height: clamp(110px, 22svh, 190px); }
   .hero__cue-label { display: none; }
 }
