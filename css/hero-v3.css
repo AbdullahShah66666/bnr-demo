@@ -22,7 +22,7 @@
   --text: #f2f2f0;                       /* v3 ink: near-neutral bone (the taste gate read #f6f1e7 and #f3f1ed as yellow-cream) */
   --text-2: rgba(242, 242, 240, 0.84);   /* nav links at rest */
   --banner-h: 36px;
-  --runway: 190; /* was 230: about 2.9 screens of scroll instead of 3.3 */
+  --runway: 250; /* 190 for the video plus a 60 hold at the end (HOLD in js/hero-v3.js), the last line stays pinned */
 }
 .hero { background: var(--ink); }
 .hero__stick { background: #0a0d12; }
@@ -166,7 +166,7 @@
 .hero__cue:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 4px; border-radius: 4px; }
 
 /* ---------- Scroll-driven headline (FlipText effect, js/hero-v3-flip.js) ---------- */
-.hero.has-flip h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.js-flip .hero h1, .hero.has-flip h1 { /* js-flip is set in the head, so the plain h1 never flashes before the flip text */ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero__flip { display: none; }
 .hero.has-flip .hero__flip { display: block; position: relative; margin: 0; perspective: 900px; min-height: 2.2em; width: 100%; }
 .hero__flip .fl { position: absolute; left: 0; bottom: 0; width: 100%; } /* bottom-anchored: a one-line stage sits next to the buttons, the empty line falls above it, over the video */
@@ -194,7 +194,7 @@
   .pill__phone { display: none; }
 }
 @media (max-width: 900px) {
-  :root { --banner-h: 34px; --runway: 200; }
+  :root { --banner-h: 34px; --runway: 260; } /* 200 for the video plus the 60 hold */
   .pill__cta, .pill__phone { display: none; } /* the Menu button takes over */
   .hero__copy { width: 100%; padding-bottom: clamp(24px, 4.5vh, 44px); }
   .site-header.menu-open { background: var(--ink); }

@@ -96,10 +96,11 @@
   }
   function queue() { if (!raf) raf = requestAnimationFrame(update); }
 
+  hero.classList.add("has-flip"); /* hides the plain h1 right away, the box stays empty until start() */
+
   function start() {
     if (started) return;
     started = true;
-    hero.classList.add("has-flip");
     show(stageFor(progress()), 1);
   }
 
@@ -111,12 +112,15 @@
     video.addEventListener("loadedmetadata", queue);
   }
 
-  var root = document.documentElement;
-  if (root.classList.contains("has-loader")) {
-    var mo = new MutationObserver(function () {
-      if (!root.classList.contains("has-loader")) { mo.disconnect(); start(); }
-    });
-    mo.observe(root, { attributes: true, attributeFilter: ["class"] });
+  var loader = document.getElementById("loader");
+  if (loader && document.documentElement.classList.contains("has-loader")) {
+    if (loader.classList.contains("is-done")) start();
+    else {
+      var mo = new MutationObserver(function () { /* start as the loader begins to fade, not after it is gone */
+        if (loader.classList.contains("is-done")) { mo.disconnect(); start(); }
+      });
+      mo.observe(loader, { attributes: true, attributeFilter: ["class"] });
+    }
   } else {
     start();
   }

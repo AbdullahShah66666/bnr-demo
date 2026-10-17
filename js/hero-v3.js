@@ -55,6 +55,14 @@
   video.load();
 
   var ready = false, target = 0, cur = 0, raf = 0;
+  var HOLD = 60;      /* svh of scroll at the end where the video sits on its last frame and the last line stays pinned */
+  var vEnd = 0.76;    /* share of the runway used by the video, read from --runway */
+  function readEnd() {
+    var run = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--runway")) || 250;
+    vEnd = Math.max(0.5, (run - HOLD) / run);
+  }
+  readEnd();
+  window.addEventListener("resize", readEnd);
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
 
   function paint(p) {
@@ -77,7 +85,7 @@
     var d = target - cur;
     cur = Math.abs(d) < 0.0006 ? target : cur + d * 0.22; /* eases the jumps a mouse wheel makes */
     if (ready && !video.seeking) {
-      var t = cur * Math.max(0, video.duration - 0.05);
+      var t = Math.min(1, cur / vEnd) * Math.max(0, video.duration - 0.05); /* v3: reaches the last frame at vEnd, then holds */
       if (Math.abs(video.currentTime - t) > 1 / 120) video.currentTime = t;
     }
     paint(cur);
