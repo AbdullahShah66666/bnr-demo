@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hero v3 | Puget Sound Builders &amp; Renovation</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&family=Outfit:wght@300;400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/hero-v3.css">
+<link rel="stylesheet" href="css/loader-v3.css">
+<script>/* loader: first visit of a session only (sessionStorage), never for reduced motion. Add ?loader to the address to force it. */(function(){var r=document.documentElement,show=true;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)show=false;if(show&&sessionStorage.getItem("bnr-loader-seen")==="1"&&location.search.indexOf("loader")<0)show=false}catch(e){}if(show)r.classList.add("has-loader")})();</script>
+</head>
+<body>
+<!--
+  HERO V3. A fixed copy of hero-draft.html, built after the Impeccable critique of 2026-10-17. hero-draft.html is untouched.
+  Same video, scrub, dock and loader. Changes: Outfit display headline, quieter pausable announcement band, Call button on phones,
+  one pill button family, skip control on the scroll bar, shorter runway, taller phone video, proof line at the final stage,
+  headline stage driven by the video's real time, Apple devices get the 720 file, dark placeholder sections with working anchors.
+  TO CONFIRM: final CTA wording (Ben: "Book your free consultation"), 10% offer terms, hero stage lines, proof line facts.
+-->
+<div class="loader" id="loader" role="status" aria-label="Loading">
+  <img class="loader__mark" src="assets/logo-mark.webp" width="64" height="56" alt="">
+  <div class="loader__stage" aria-hidden="true">
+    <p class="loader__word">Puget Sound</p>
+    <div class="loader__ground"><span class="loader__line"></span></div>
+  </div>
+</div>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="banner" role="region" aria-label="Announcement">
+  <div class="banner__track">
+    <div class="banner__group">
+      <span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span>
+    </div>
+    <div class="banner__group" aria-hidden="true">
+      <span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span><span class="banner__item">10% Off for New Clients</span>
+    </div>
+  </div>
+  <button class="banner__pause" type="button" aria-pressed="false" aria-label="Pause announcement">
+    <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.6" fill="currentColor"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.6" fill="currentColor"/></svg>
+    <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10 6 3 1.8Z" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Puget Sound Builders &amp; Renovation, home">
+    <img class="brand__mark" src="assets/logo-mark.webp" width="55" height="48" alt="" decoding="async">
+    <span class="brand__name">Puget<br>Sound</span>
+  </a>
+
+  <div class="pill" data-motion="subtle">
+    <nav class="nav" aria-label="Main">
+      <span class="dock__glass" aria-hidden="true"></span>
+      <a class="dock__item" href="#about" data-tip="Who we are"><span class="dock__label">About</span></a>
+      <a class="dock__item" href="#services" data-tip="Kitchens, ADUs, baths, decks"><span class="dock__label">Services</span></a>
+      <a class="dock__item" href="#work" data-tip="Recent remodeling work"><span class="dock__label">Projects</span></a>
+      <a class="dock__item" href="#process" data-tip="How a project runs" data-opt><span class="dock__label">Process</span></a>
+      <a class="dock__item" href="#contact" data-tip="Talk to the office"><span class="dock__label">Contact</span></a>
+    </nav>
+    <a class="pill__phone" href="tel:+14256967586">(425) 696-7586</a>
+    <a class="pill__cta" href="#contact">Book your free consultation</a>
+    <div class="dock__tip" aria-hidden="true"><div class="dock__tipText"></div></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-toggle__label">Menu</span><span class="menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <a class="menu__link" href="#about">About</a>
+  <a class="menu__link" href="#services">Services</a>
+  <a class="menu__link" href="#work">Projects</a>
+  <a class="menu__link" href="#process">Process</a>
+  <a class="menu__link" href="#contact">Contact</a>
+  <div class="menu__foot">
+    <a class="phone" href="tel:+14256967586">(425) 696-7586</a>
+    <a class="btn btn--primary" href="#contact">Book your free consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
+    <a class="btn btn--wa" href="https://wa.me/14252295663" rel="noopener">WhatsApp</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" aria-label="Introduction">
+    <div class="hero__stick">
+      <video class="hero__video" muted playsinline preload="auto" poster="assets/poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <div class="hero__scrim"></div>
+
+      <div class="hero__copy">
+        <h1>From first sketch to finished home.</h1>
+        <div class="hero__flip" aria-hidden="true"></div>
+        <p class="hero__proof">Bellevue, WA &middot; 5+ years in business &middot; 27 cities</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#contact">Book your free consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
+          <a class="btn btn--wa" href="https://wa.me/14252295663" rel="noopener">WhatsApp</a>
+          <a class="btn btn--call" href="tel:+14256967586">Call us</a>
+        </div>
+      </div>
+
+      <a class="hero__cue" href="#about" aria-label="Skip the intro and go to the next section"><span class="hero__cue-bar"><span class="hero__cue-fill"></span></span><span class="hero__cue-label" aria-hidden="true">Skip intro</span></a>
+    </div>
+  </section>
+
+  <!-- Placeholder sections so the nav anchors land somewhere. Replaced by the real sections. -->
+  <section class="next" id="about">
+    <h2>The people you call when a room needs to change.</h2>
+  </section>
+  <section class="next next--stub" id="services"><p>Next section: Services</p></section>
+  <section class="next next--stub" id="work"><p>Next section: Projects</p></section>
+  <section class="next next--stub" id="process"><p>Next section: Process</p></section>
+  <section class="next next--stub" id="contact"><p>Next section: Contact and Book your free consultation</p></section>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/hero-v3.js"></script>
+<script src="js/hero-draft.js"></script>
+<script src="js/dock.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/hero-v3-flip.js"></script>
+</body>
+</html>

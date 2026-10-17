@@ -1,0 +1,48 @@
+/* Copy of loader.css for hero-v3.html only (the draft keeps loader.css). Only change: the emblem fades up from 0.2 instead of 0. */
+/* Page loader (hero draft only). Two of Jordon's CSS loaders combined, in BNR branding:
+   1) the word floats up and down (the pulsing floor effect was removed at Jordon's request)
+   2) a line under the word grows as a progress line
+   Sized from --size (px). Colours: gold line on the ink background. js/loader.js drives dismissal and completes the line. */
+.loader {
+  --size: 1px;
+  --color-1: rgba(255, 255, 255, 0.94);   /* word */
+  --color-2: #d4af37;                      /* progress line (gold) */
+
+  position: fixed; inset: 0; z-index: 200; display: none; flex-direction: column; align-items: center; justify-content: center;
+  background: #0c0c0c; /* v3: flat ground, the radial glow was removed (taste gate: no gradients) */
+  transition: opacity 0.7s ease, visibility 0.7s;
+}
+html.has-loader .loader { display: flex; }
+.loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+html.is-loading { overflow: hidden; }
+
+.loader__mark {
+  display: block; height: 56px; width: auto; margin-bottom: clamp(22px, 5vh, 40px);
+  opacity: 0.2; animation: ldr-fade 0.8s 0.1s ease forwards; /* v3: starts at 0.2, never a zero-opacity image */
+}
+
+.loader__stage { position: relative; display: inline-block; padding-top: calc(25 * var(--size)); }
+
+.loader__word {
+  display: inline-block; margin: 0; color: var(--color-1); white-space: nowrap;
+  font-family: var(--display, "Outfit", sans-serif); font-weight: 300;
+  font-size: clamp(calc(34 * var(--size)), 9vw, calc(52 * var(--size)));
+  letter-spacing: calc(2 * var(--size));
+  animation: ldr-floating 1s ease-out infinite alternate;
+}
+
+.loader__ground { position: relative; height: calc(4 * var(--size)); margin-top: calc(14 * var(--size)); }
+.loader__line { /* grows from the left; eases toward 90 percent, js completes it */
+  position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; border-radius: 2px;
+  background: var(--color-2); transform: scaleX(0); transform-origin: left center;
+  animation: ldr-line 3s cubic-bezier(0.22, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes ldr-fade { from { opacity: 0.2; } to { opacity: 1; } }
+@keyframes ldr-floating {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(calc(-25 * var(--size))); }
+}
+@keyframes ldr-line {
+  to { transform: scaleX(0.9); }
+}

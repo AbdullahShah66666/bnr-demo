@@ -1,0 +1,220 @@
+/* =========================================================
+   Hero v3. Loaded AFTER site.css, only by hero-v3.html. hero-draft.html is untouched.
+   v3 = hero draft v2 plus the fixes from the Impeccable critique of 2026-10-17:
+   - headline in Outfit at a real display size (was Hanken 33 px, same weight tier as the nav)
+   - quieter announcement band, slower, pausable (was a loud gold bar looping forever)
+   - tap-to-call on phones, one button shape family (pills), skip control on the scroll bar
+   - shorter scroll runway, taller phone video frame, proof line at the final stage
+   - placeholder sections follow the dark palette and the nav anchors now land somewhere
+   Dark palette from Jordon (2026-10-16). Video and scrub behaviour are unchanged.
+   ========================================================= */
+:root {
+  --ink: #0c0c0c;
+  --card: #1a1a1a;
+  --paper: #ffffff;
+  --on-dark: #ffffff;
+  --on-dark-2: rgba(255, 255, 255, 0.8);
+  --line-dark: rgba(255, 255, 255, 0.16);
+  --muted: #888888;
+  --gold: #d4af37;
+  --gold-2: #c5a059;
+  --gold-l: #e6cf86;
+  --text: #f2f2f0;                       /* v3 ink: near-neutral bone (the taste gate read #f6f1e7 and #f3f1ed as yellow-cream) */
+  --text-2: rgba(242, 242, 240, 0.84);   /* nav links at rest */
+  --banner-h: 36px;
+  --runway: 190; /* was 230: about 2.9 screens of scroll instead of 3.3 */
+}
+.hero { background: var(--ink); }
+.hero__stick { background: #0a0d12; }
+
+/* ---------- Announcement band: quieter, slower, pausable ---------- */
+.banner {
+  position: fixed; inset: 0 0 auto 0; z-index: 90; height: var(--banner-h);
+  display: flex; align-items: center; overflow: hidden;
+  background: #121212; color: var(--gold-l);
+}
+.banner__track { display: flex; width: max-content; animation: bslide 70s linear infinite; }
+/* pause on pointer over the text, on keyboard focus, or when the button is pressed (a mouse click on the button is not keyboard focus) */
+.banner__track:hover, .banner:has(:focus-visible) .banner__track, .banner.is-paused .banner__track { animation-play-state: paused; }
+.banner__group { display: flex; flex: none; }
+.banner__item {
+  display: inline-flex; align-items: center; gap: 28px; padding-left: 28px; white-space: nowrap;
+  font-size: 0.84rem; font-weight: 500; letter-spacing: 0.04em;
+}
+.banner__item::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.7; }
+.banner__pause { /* WCAG 2.2.2: a way to stop motion that runs longer than 5 seconds */
+  position: absolute; right: 0; top: 0; z-index: 2; width: 40px; height: 100%; display: grid; place-items: center;
+  border: 0; cursor: pointer; color: var(--gold-l);
+  background: #121212;
+}
+.banner__pause:focus-visible { outline: 2px solid var(--gold-l); outline-offset: -3px; }
+.banner__pause svg { display: block; width: 12px; height: 12px; }
+.banner__pause .i-play { display: none; }
+.banner.is-paused .banner__pause .i-pause { display: none; }
+.banner.is-paused .banner__pause .i-play { display: block; }
+@keyframes bslide { to { transform: translateX(-50%); } }
+
+/* the header also owns the banner's strip, so hero.js's "solid bar" threshold stays right */
+.site-header { height: calc(var(--nav-h) + var(--banner-h)); padding-top: var(--banner-h); }
+.site-header::before { background: linear-gradient(to bottom, rgba(12, 12, 12, 0.82), rgba(12, 12, 12, 0)); } /* taste-skill-ignore: neutral scrim over the video, it replaces the text shadows */
+.site-header.is-solid { background: rgba(12, 12, 12, 0.94); border-bottom-color: rgba(255, 255, 255, 0.1); }
+.brand { flex-direction: row; align-items: center; gap: 10px; }
+.brand__mark { display: block; height: 38px; width: auto; flex: none; }
+.brand__name { font-family: var(--sans); font-weight: 600; font-size: 1.02rem; line-height: 1.08; letter-spacing: 0.01em; color: var(--text); } /* white: the copper from site.css disappeared against the bright sky at the final frame */
+@media (max-width: 900px) { .brand__mark { height: 34px; } .brand__name { font-size: 0.98rem; } }
+.pill { background: transparent; border: 0; box-shadow: none; padding: 0; gap: 6px; -webkit-backdrop-filter: none; backdrop-filter: none; } /* taste-skill-ignore: cancels site.css's pill shadow and blur */
+.site-header.is-solid .pill { background: transparent; }
+
+/* Flat navbar: no pill, no glass, bold white links, phone, outlined button. */
+.nav {
+  position: relative; height: 46px; margin-right: 0; padding: 0; gap: 4px; border-radius: 0; overflow: visible;
+  background: transparent; border: 0; box-shadow: none; /* taste-skill-ignore: cancels site.css */
+  -webkit-backdrop-filter: none; backdrop-filter: none; /* taste-skill-ignore: cancels site.css */
+}
+.nav .dock__item { z-index: 10; height: 100%; padding: 0 16px; font-size: 1rem; font-weight: 500; color: var(--text-2); transition: color 0.2s; }
+.nav .dock__item:hover { color: var(--text); }
+.nav .dock__item:hover .dock__label { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 9px; } /* flat gold underline, no glow */
+.nav .dock__item:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.5); outline-offset: -2px; border-radius: 8px; }
+/* GlassDock effect (js/dock.js, subtle mode) */
+.dock__glass { display: none; }
+.nav .dock__item { transition: transform 0.25s ease; }
+.nav .dock__item.is-hover { transform: translateY(-1px); }
+.dock__tip { border-radius: 8px; box-shadow: none; } /* taste-skill-ignore: cancels site.css */
+.dock__tipText span { font-size: 0.84rem; font-weight: 500; letter-spacing: 0.01em; }
+.menu { background: var(--ink); padding-top: calc(var(--nav-h) + var(--banner-h) + 20px); }
+.menu a.menu__link { border-bottom-color: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Buttons: one shape family (pills) ---------- */
+.btn, .pill__cta {
+  display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 30px; border-radius: 100px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6); background: rgba(12, 12, 12, 0.62); color: var(--text);
+  font-family: var(--sans); font-weight: 600; font-size: 1.02rem; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+.btn:hover, .pill__cta:hover { background: rgba(255, 255, 255, 0.16); border-color: #fff; }
+.btn:focus-visible, .pill__cta:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
+.pill__cta { border-color: var(--gold); }
+.pill__cta:hover { background: rgba(212, 175, 55, 0.22); border-color: var(--gold-l); }
+.menu__foot .btn { width: 100%; }
+
+/* Primary CTA: gold pill, ink bold text, a solid ink circle holding a gold arrow. Hover goes lighter gold and the arrow nudges. */
+.btn.btn--primary {
+  height: 60px; padding: 8px 8px 8px 28px; border: 0; border-radius: 100px;
+  background: var(--gold); color: #0c0c0c; font-weight: 700; font-size: 1.0625rem; letter-spacing: 0; justify-content: center;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.btn.btn--primary:hover { background: var(--gold-l); }
+.btn.btn--primary:active { transform: scale(0.97); }
+.btn.btn--primary:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
+.btn__arrow { width: 44px; height: 44px; margin-left: 16px; flex: none; color: #0c0c0c; transition: transform 0.3s ease-in-out; }
+.btn__arrow circle { fill: currentColor; stroke: none; }
+.btn__arrow path { fill: var(--gold); }
+.btn--primary:hover .btn__arrow { transform: translateX(4px); }
+.btn--call { display: none; } /* phones only, see the responsive block */
+
+/* header phone and button */
+.pill__phone { display: inline-flex; align-items: center; height: 40px; font-size: 1rem; font-weight: 600; color: var(--text); padding: 0 22px 0 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill__phone:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 9px; }
+.pill__cta { height: 46px; padding: 0 22px; font-size: 0.95rem; }
+
+/* ---------- Hero copy: bottom-left, headline in Outfit at display size ---------- */
+.hero__scrim {
+  background:
+    radial-gradient(ellipse 70% 80% at 0% 100%, rgba(12, 12, 12, 0.86) 0%, rgba(12, 12, 12, 0.54) 50%, rgba(12, 12, 12, 0) 100%), /* taste-skill-ignore: neutral scrim over the video */
+    linear-gradient(to top, rgba(12, 12, 12, 0.45) 0%, rgba(12, 12, 12, 0) 30%); /* taste-skill-ignore */
+}
+.hero__copy {
+  left: 0; right: auto; bottom: 0; width: min(100%, 52rem); text-align: left; align-items: flex-start;
+  padding-bottom: clamp(28px, 5vh, 52px);
+}
+.hero h1, .hero__flip {
+  font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1.08;
+  letter-spacing: -0.02em; max-width: 13em; text-wrap: balance; color: var(--text);
+}
+.hero__proof { /* the proof beat at the final stage: facts Ben confirmed (Bellevue address, 5+ years, 27 cities) */
+  margin: 12px 0 0; min-height: 1.5em; font-size: 0.95rem; font-weight: 500; color: var(--gold-l); letter-spacing: 0.01em;
+  opacity: 0; transform: translateY(6px); transition: opacity 0.6s ease 0.25s, transform 0.6s ease 0.25s;
+}
+.hero.is-final .hero__proof { opacity: 1; transform: none; }
+.hero__cta .btn { height: 60px; }
+.hero__cta { margin-top: clamp(18px, 3vh, 26px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+/* ---------- Scroll cue: progress bar on the right, now also the skip control ----------
+   .hero__cue is the clickable container (24 px wide hit area). The 2 px line, its idle shimmer and its fill live in
+   .hero__cue-bar so they stay clipped to the line. */
+.hero__cue {
+  display: block; left: auto; bottom: auto; top: 50%; transform: translateY(-50%);
+  right: calc(max(var(--pad), env(safe-area-inset-right, 0px)) - 11px);
+  width: 24px; height: clamp(150px, 32svh, 320px); background: none; overflow: visible; cursor: pointer; --p: 0;
+}
+.hero__cue::after { display: none; } /* site.css draws the shimmer on the container, v3 draws it on the bar */
+.hero__cue.is-gone { opacity: 1; visibility: visible; }
+.hero__cue-bar { position: absolute; right: 11px; top: 0; width: 2px; height: 100%; border-radius: 2px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
+.hero__cue-bar::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 50%; background: var(--on-dark); animation: cue 1.9s var(--ease) infinite; }
+.hero__cue-fill {
+  position: absolute; inset: 0 0 auto 0; height: calc(var(--p) * 100%); border-radius: 2px; background: var(--on-dark);
+  opacity: 0; transition: height 0.18s linear, opacity 0.25s;
+}
+.hero__cue.is-scrolling { opacity: clamp(0, calc((1 - var(--p)) * 10), 1); }
+.hero__cue.is-scrolling .hero__cue-bar::after { animation: none; opacity: 0; }
+.hero__cue.is-scrolling .hero__cue-fill { opacity: calc(0.4 + var(--p) * 0.6); }
+.hero__cue-label {
+  position: absolute; right: 24px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+  font-size: 0.84rem; font-weight: 500; color: var(--text); opacity: 0; transition: opacity 0.2s; pointer-events: none;
+}
+.hero__cue:hover .hero__cue-label, .hero__cue:focus-visible .hero__cue-label { opacity: 1; }
+.hero__cue:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 4px; border-radius: 4px; }
+
+/* ---------- Scroll-driven headline (FlipText effect, js/hero-v3-flip.js) ---------- */
+.hero.has-flip h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero__flip { display: none; }
+.hero.has-flip .hero__flip { display: block; position: relative; margin: 0; perspective: 900px; min-height: 2.2em; width: 100%; }
+.hero__flip .fl { position: absolute; left: 0; bottom: 0; width: 100%; } /* bottom-anchored: a one-line stage sits next to the buttons, the empty line falls above it, over the video */
+.hero__flip .fw { display: inline-block; white-space: nowrap; transform-style: preserve-3d; }
+.hero__flip .fc { display: inline-block; transform-style: preserve-3d; backface-visibility: hidden; }
+.hero__flip .fl.is-in .fc { animation: fc-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both; }
+.hero__flip .fl.is-out .fc { animation: fc-out 0.36s cubic-bezier(0.5, 0, 0.9, 0.5) var(--d, 0s) both; }
+@keyframes fc-in {
+  from { opacity: 0; transform: rotateX(calc(var(--dir, 1) * -85deg)) translateY(calc(var(--dir, 1) * 0.3em)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fc-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: rotateX(calc(var(--dir, 1) * 85deg)) translateY(calc(var(--dir, 1) * -0.3em)); }
+}
+
+/* ---------- Placeholder sections (dark palette, and the nav anchors land somewhere) ---------- */
+.next { min-height: 60svh; background: var(--ink); color: var(--on-dark); padding: clamp(64px, 12vh, 140px) max(var(--pad), env(safe-area-inset-left, 0px)); }
+.next p { margin: 0; font-size: 0.85rem; color: var(--on-dark-2); }
+.next h2 { margin: 12px 0 0; font-family: var(--display); font-weight: 300; font-size: clamp(1.8rem, 3.4vw, 3rem); letter-spacing: -0.02em; line-height: 1.1; max-width: 18em; }
+.next--stub { min-height: 36svh; padding-top: 56px; padding-bottom: 56px; padding-left: 24px; padding-right: 24px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .pill__phone { display: none; }
+}
+@media (max-width: 900px) {
+  :root { --banner-h: 34px; --runway: 200; }
+  .pill__cta, .pill__phone { display: none; } /* the Menu button takes over */
+  .hero__copy { width: 100%; padding-bottom: clamp(24px, 4.5vh, 44px); }
+  .site-header.menu-open { background: var(--ink); }
+  .btn--call { display: inline-flex; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .hero__stick { background: var(--ink); }
+  .hero__video { top: calc(var(--nav-h) + var(--banner-h) + 1svh); height: 50svh; } /* was 38svh: bigger frame, smaller dead band */
+  .hero__scrim { background: linear-gradient(to top, rgba(12, 12, 12, 0.92) 0%, rgba(12, 12, 12, 0) 40%); } /* taste-skill-ignore: neutral scrim over the video */
+  .hero h1, .hero__flip { font-size: clamp(1.9rem, 8.4vw, 2.5rem); }
+  .hero__proof { font-size: 0.88rem; margin-top: 10px; }
+  .hero__cta { gap: 10px; }
+  .hero__cta .btn--primary { flex: 1 1 100%; height: 56px; }
+  .btn__arrow { width: 40px; height: 40px; }
+  .hero__cta .btn--wa, .hero__cta .btn--call { flex: 1 1 0; height: 48px; padding: 0 12px; }
+  .hero__cue { right: -2px; height: clamp(110px, 22svh, 190px); }
+  .hero__cue-label { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner__track { animation: none !important; }
+}
+#services, #process { background: #121212; } /* tone step between placeholder sections instead of a rule */
+.brand, .hero h1, .hero__flip { text-shadow: none; } /* taste-skill-ignore: cancels the shadow site.css gives these, v3 relies on the scrims */
