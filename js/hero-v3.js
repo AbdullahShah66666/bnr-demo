@@ -10,21 +10,31 @@
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".menu-toggle");
   var menu = document.getElementById("menu");
+  var scrim = document.querySelector(".menu-scrim");
+  var closeBtn = document.querySelector(".menu__close");
 
   /* ---------- Mobile menu ---------- */
+  var menuWasOpen = false;
   function setMenu(open) {
     if (!toggle || !menu) return;
     toggle.setAttribute("aria-expanded", String(open));
     toggle.querySelector(".menu-toggle__label").textContent = open ? "Close" : "Menu";
     menu.classList.toggle("is-open", open);
+    if (scrim) scrim.classList.toggle("is-open", open);
     header.classList.toggle("menu-open", open);
     document.documentElement.style.overflow = open ? "hidden" : "";
+    /* v3 side panel: focus moves in on open and back to the Menu button on close (a short delay so Safari accepts it) */
+    if (open && !menuWasOpen && closeBtn) setTimeout(function () { closeBtn.focus(); }, 60);
+    else if (!open && menuWasOpen) toggle.focus({ preventScroll: true });
+    menuWasOpen = open;
     if (menu.inert !== undefined) menu.inert = !open;
   }
   if (toggle && menu) {
     setMenu(false);
     toggle.addEventListener("click", function () { setMenu(toggle.getAttribute("aria-expanded") !== "true"); });
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+    if (closeBtn) closeBtn.addEventListener("click", function () { setMenu(false); });
+    if (scrim) scrim.addEventListener("click", function () { setMenu(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
     window.matchMedia("(min-width: 901px)").addEventListener("change", function (e) { if (e.matches) setMenu(false); });
   }
@@ -127,4 +137,29 @@
   paint(0);
   applyMotionPreference();
   solidNav();
+
+  /* ---------- v3: the header (and the announcement band with it) hides once the hero is behind us ----------
+     It comes back when the visitor scrolls up, moves the cursor to the top of the page, tabs into it, or opens the menu. */
+  var hdrBanner = document.querySelector(".banner");
+  var lastY = window.scrollY, goingUp = false, atTop = false, focusIn = false, hdrRaf = 0;
+  function hdrUpdate() {
+    hdrRaf = 0;
+    var y = window.scrollY, dy = y - lastY;
+    if (dy < -2) goingUp = true; else if (dy > 2) goingUp = false;
+    lastY = y;
+    var pastHero = hero.getBoundingClientRect().bottom <= 0;
+    var menuOpen = menu && menu.classList.contains("is-open");
+    var show = !pastHero || goingUp || atTop || focusIn || menuOpen;
+    header.classList.toggle("is-hidden", !show);
+    if (hdrBanner) hdrBanner.classList.toggle("is-hidden", !show);
+  }
+  function hdrQueue() { if (!hdrRaf) hdrRaf = requestAnimationFrame(hdrUpdate); }
+  window.addEventListener("scroll", hdrQueue, { passive: true });
+  window.addEventListener("resize", hdrQueue);
+  document.addEventListener("mousemove", function (e) { var t = e.clientY <= 90; if (t !== atTop) { atTop = t; hdrQueue(); } }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", function () { if (atTop) { atTop = false; hdrQueue(); } });
+  header.addEventListener("focusin", function () { focusIn = true; hdrQueue(); });
+  header.addEventListener("focusout", function (e) { if (!header.contains(e.relatedTarget)) { focusIn = false; hdrQueue(); } });
+  if (toggle) toggle.addEventListener("click", hdrQueue);
+  hdrQueue();
 })();

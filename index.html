@@ -59,7 +59,6 @@
       <a class="dock__item" href="#about" data-tip="Who we are"><span class="dock__label">About</span></a>
       <a class="dock__item" href="#services" data-tip="Kitchens, ADUs, baths, decks"><span class="dock__label">Services</span></a>
       <a class="dock__item" href="#work" data-tip="Recent remodeling work"><span class="dock__label">Projects</span></a>
-      <a class="dock__item" href="#process" data-tip="How a project runs" data-opt><span class="dock__label">Process</span></a>
       <a class="dock__item" href="#contact" data-tip="Talk to the office"><span class="dock__label">Contact</span></a>
     </nav>
     <a class="pill__cta" href="#contact">Free Consultation</a>
@@ -70,16 +69,17 @@
   </div>
 </header>
 
-<div class="menu" id="menu">
-  <a class="menu__link" href="#about">About</a>
-  <a class="menu__link" href="#services">Services</a>
-  <a class="menu__link" href="#work">Projects</a>
-  <a class="menu__link" href="#process">Process</a>
-  <a class="menu__link" href="#contact">Contact</a>
+<div class="menu-scrim" aria-hidden="true"></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
+  <button class="menu__close" type="button"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Close</button>
+  <nav class="menu__links" aria-label="Menu">
+    <a class="menu__link" href="#about">About</a>
+    <a class="menu__link" href="#services">Services</a>
+    <a class="menu__link" href="#work">Projects</a>
+    <a class="menu__link" href="#contact">Contact</a>
+  </nav>
   <div class="menu__foot">
-    <a class="phone" href="tel:+14256967586">(425) 696-7586</a>
-    <a class="btn btn--primary" href="#contact">Book your free consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
-    <a class="btn btn--wa" href="https://wa.me/14252295663" rel="noopener">WhatsApp</a>
+    <a class="btn btn--primary" href="#contact">Free Consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
   </div>
 </div>
 
