@@ -12,6 +12,21 @@
   ],
   "redirects": [
     {
+      "source": "/v4/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/v4/about/",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/v4/contact/",
+      "destination": "/contact/",
+      "permanent": false
+    },
+    {
       "source": "/v4/:path*",
       "destination": "/:path*",
       "permanent": false
