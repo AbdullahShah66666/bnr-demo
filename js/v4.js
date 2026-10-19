@@ -57,67 +57,6 @@
   }
   $$("[data-count]").forEach(function (el) { if (!reduce.matches) el.textContent = "0" + (el.getAttribute("data-suffix") || ""); });
 
-  /* ---------- before and after slider (a native range input, so keyboard and touch work for free) ---------- */
-  $$(".ba").forEach(function (ba) {
-    var r = $(".ba__range", ba);
-    if (!r) return;
-    function set() { ba.style.setProperty("--pos", r.value + "%"); r.setAttribute("aria-valuetext", r.value + " percent finished"); }
-    r.addEventListener("input", set); set();
-  });
-
-  /* ---------- projects: data array, filter chips, pinned horizontal rail ---------- */
-  (function projects() {
-    var work = $(".work"), rail = work && $(".rail"), dataEl = $("#projects-data");
-    if (!work || !rail || !dataEl) return;
-    var items = [];
-    try { items = JSON.parse(dataEl.textContent); } catch (e) { return; }
-    var tpl = $("#art-templates");
-    function art(name) { var t = tpl && tpl.content.querySelector('[data-art="' + name + '"]'); return t ? t.innerHTML : ""; }
-    items.forEach(function (p) {
-      var c = document.createElement("article");
-      c.className = "pcard"; c.setAttribute("data-filter", p.filter);
-      c.innerHTML = '<div class="pcard__art">' + art(p.art) + '<span class="pcard__flag">Placeholder</span></div>' +
-        '<h3 class="pcard__type"></h3><p class="pcard__meta"></p>';
-      c.querySelector(".pcard__type").textContent = p.type;
-      c.querySelector(".pcard__meta").textContent = p.city + ". " + p.scope;
-      rail.appendChild(c);
-    });
-    $$(".art", rail).forEach(function (a) { $$("path, rect, line, circle, ellipse, polyline", a).forEach(function (el, i) { el.style.setProperty("--i", Math.min(i, 24)); el.setAttribute("pathLength", "1"); }); if (io) io.observe(a); else a.classList.add("is-in"); });
-
-    var dist = 0;
-    function layout() {
-      var pin = window.matchMedia("(min-width: 901px)").matches && !reduce.matches;
-      if (!pin) { work.classList.remove("is-pinned"); rail.style.transform = ""; work.style.removeProperty("--rail-h"); return; }
-      work.classList.add("is-pinned");
-      rail.style.transform = "translate3d(0,0,0)";
-      dist = Math.max(0, rail.scrollWidth - window.innerWidth);
-      work.style.setProperty("--rail-h", (window.innerHeight + dist) + "px");
-      update();
-    }
-    function update() {
-      if (!work.classList.contains("is-pinned")) return;
-      var run = work.offsetHeight - window.innerHeight;
-      var p = run > 0 ? clamp(-work.getBoundingClientRect().top / run, 0, 1) : 0;
-      rail.style.transform = "translate3d(" + (-p * dist).toFixed(1) + "px,0,0)";
-    }
-    window.addEventListener("scroll", function () { requestAnimationFrame(update); }, { passive: true });
-    window.addEventListener("resize", layout);
-    reduce.addEventListener && reduce.addEventListener("change", layout);
-
-    var chips = $$(".chip", work);
-    chips.forEach(function (ch) {
-      ch.addEventListener("click", function () {
-        var f = ch.getAttribute("data-f");
-        chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === ch)); });
-        $$(".pcard", rail).forEach(function (c) { c.hidden = !(f === "all" || c.getAttribute("data-filter") === f); });
-        rail.scrollLeft = 0; layout();
-        var live = $("#work-live"); if (live) live.textContent = $$(".pcard", rail).filter(function (c) { return !c.hidden; }).length + " projects shown";
-      });
-    });
-    layout();
-    window.addEventListener("load", layout);
-  })();
-
   /* ---------- service area: the list and the pins light each other ---------- */
   (function area() {
     var lis = $$(".cities li[data-city]"), pins = $$(".map .pin[data-city]");
@@ -188,11 +127,6 @@
         .then(function (r) { if (!r.ok) throw new Error("bad"); done(true); })
         .catch(function () { if (btn) btn.disabled = false; var s = $(".form__fail", form); if (s) { s.hidden = false; s.focus(); } });
     });
-  });
-
-  /* ---------- "Ask about your ADU" (and any link with data-service) pre-selects the project type in the closing form ---------- */
-  $$("[data-service]").forEach(function (a) {
-    a.addEventListener("click", function () { var s = $('.fin select[name="service"]'); if (s) s.value = a.getAttribute("data-service"); });
   });
 
   /* ---------- phone action bar: appears once the hero is behind you (landing) or after a short scroll (other pages) ---------- */

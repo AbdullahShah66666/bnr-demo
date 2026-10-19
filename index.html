@@ -28,14 +28,13 @@
 <link rel="stylesheet" href="css/hero-v3.css">
 <link rel="stylesheet" href="css/loader-v3.css">
 <link rel="stylesheet" href="css/v4.css">
-<script>/* js class gates the reveal states. Dev mode (shows data-confirm markers): ?dev, or when run on this PC. Force production view with ?prod. Stone sections dark: ?dark */(function(){var d=document.documentElement;d.classList.add("js");try{var q=location.search;if(!/[?&]prod(&|$)/.test(q)&&(/[?&]dev(=1)?(&|$)/.test(q)||/^(127[.]0[.]0[.]1|[l]ocalhost)$/.test(location.hostname)))d.classList.add("dev");if(/[?&]dark(&|$)/.test(q))d.classList.add("v4-dark")}catch(e){}})();</script>
+<script>/* js class gates the reveal states. ?dark turns the stone sections dark. */(function(){var d=document.documentElement;d.classList.add("js");try{if(/[?&]dark(&|$)/.test(location.search))d.classList.add("v4-dark")}catch(e){}})();</script>
 <link rel="preload" as="image" href="assets/poster.jpg">
 <script>/* loader: first visit of a session only, never for reduced motion. ?loader forces it. */(function(){var r=document.documentElement,show=true;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)show=false;if(show&&sessionStorage.getItem("bnr-loader-seen")==="1"&&location.search.indexOf("loader")<0)show=false}catch(e){}if(show)r.classList.add("has-loader")})();(function(){var r=document.documentElement;try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("js-flip")}catch(e){r.classList.add("js-flip")}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Puget Sound Builders & Renovation", "url": "https://pugetsoundbnr.com/", "telephone": "+14256967586", "email": "Office@pugetsoundbnr.com", "image": "https://pugetsoundbnr.com/assets/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "11170 NE 10th St", "addressLocality": "Bellevue", "addressRegion": "WA", "postalCode": "98004", "addressCountry": "US"}, "areaServed": ["Bellevue, WA", "The Eastside", "Greater Seattle area"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you offer free consultations?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can book a free consultation to talk through your project. Use the button on this page, call (425) 696-7586, or message us on WhatsApp."}}, {"@type": "Question", "name": "How long does a kitchen remodel take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the kitchen, the permits it needs and how long cabinets and materials take to arrive. We talk through a realistic schedule for your project at the consultation."}}, {"@type": "Question", "name": "Do you handle permits?", "acceptedAnswer": {"@type": "Answer", "text": "Many remodeling projects in Washington need a permit, and the rules differ by city. Ask us at your consultation which permits your project needs and how they are handled."}}, {"@type": "Question", "name": "What is an ADU or DADU?", "acceptedAnswer": {"@type": "Answer", "text": "An ADU is an accessory dwelling unit: a small, separate home on the same lot as a main house. A DADU is a detached one, built as its own small building. We build both."}}, {"@type": "Question", "name": "Are you licensed and insured?", "acceptedAnswer": {"@type": "Answer", "text": "Washington requires contractors to register with the state Department of Labor and Industries, and you can look up any contractor on the L&I website. Ask us for our registration number and proof of insurance at your consultation."}}, {"@type": "Question", "name": "How do quotes work?", "acceptedAnswer": {"@type": "Answer", "text": "We look at your project with you, then put together a scope and a price. Your consultation is where we explain how that works for the job you have in mind."}}]}</script>
 </head>
 <body>
-<!-- Landing page v4, restructured 2026-10-18. Hero is the approved v3 hero. Unconfirmed facts carry data-confirm (hidden in production, shown with ?dev). data-flag marks visible items that still need a yes from Ben. -->
+<!-- Landing page v4.2: hero and Who we are only (Option B). Hero is the approved v3 hero. Sample values are listed in context/06. -->
 <div class="loader" id="loader" role="status" aria-label="Loading">
   <img class="loader__mark" src="assets/logo-mark.webp" width="64" height="56" alt="">
   <div class="loader__stage" aria-hidden="true">
@@ -59,13 +58,13 @@
   <div class="pill" data-motion="subtle">
     <nav class="nav" aria-label="Main">
       <span class="dock__glass" aria-hidden="true"></span>
-      <a class="dock__item" href="#about" data-tip="Who we are"><span class="dock__label">About</span></a>
+      <a class="dock__item" href="#who" data-tip="Who we are"><span class="dock__label">About</span></a>
       <a class="dock__item" href="#services" data-tip="Kitchens, ADUs, baths, decks"><span class="dock__label">Services</span></a>
       <a class="dock__item" href="#work" data-tip="Recent remodeling work"><span class="dock__label">Projects</span></a>
-      <a class="dock__item" href="#contact" data-tip="Talk to the office"><span class="dock__label">Contact</span></a>
-      <a class="dock__item dock__phone" data-opt href="tel:+14256967586" data-tip="Call the office" data-flag="phone: Ben may have meant 696-7856, he confirmed 696-7586 on 2026-10-17"><span class="dock__label">(425) 696-7586</span></a>
+      <a class="dock__item" href="contact/" data-tip="Talk to the office"><span class="dock__label">Contact</span></a>
+      <a class="dock__item dock__phone" data-opt href="tel:+14256967586" data-tip="Call the office"><span class="dock__label">(425) 696-7586</span></a>
     </nav>
-    <a class="pill__cta" href="#contact">Free Consultation</a>
+    <a class="pill__cta" href="contact/">Free Consultation</a>
     <div class="dock__tip" aria-hidden="true"><div class="dock__tipText"></div></div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
       <span class="menu-toggle__label">Menu</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -76,13 +75,13 @@
 <div class="menu-scrim" aria-hidden="true"></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
   <nav class="menu__links" aria-label="Menu">
-    <a class="menu__link" href="#about">About</a>
+    <a class="menu__link" href="#who">About</a>
     <a class="menu__link" href="#services">Services</a>
     <a class="menu__link" href="#work">Projects</a>
-    <a class="menu__link" href="#contact">Contact</a>
+    <a class="menu__link" href="contact/">Contact</a>
   </nav>
   <div class="menu__foot">
-    <a class="btn btn--primary" href="#contact">Free Consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
+    <a class="btn btn--primary" href="contact/">Free Consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
   </div>
 </div>
 <main id="main">
@@ -96,238 +95,48 @@
         <p class="hero__proof">Bellevue, WA</p>
         <div class="hero__cta">
           <a class="btn btn--primary" href="contact/">Book your free consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
-          <a class="btn btn--explore" href="#work">Explore our craft</a>
+          <a class="btn btn--explore" href="#who">Explore our craft</a>
         </div>
       </div>
-      <a class="hero__cue" href="#about" aria-label="Skip the intro and go to the next section"><span class="hero__cue-bar"><span class="hero__cue-fill"></span></span><span class="hero__cue-label" aria-hidden="true">Skip intro</span></a>
+      <a class="hero__cue" href="#who" aria-label="Skip the intro and go to the next section"><span class="hero__cue-bar"><span class="hero__cue-fill"></span></span><span class="hero__cue-label" aria-hidden="true">Skip intro</span></a>
     </div>
   </section>
-<section class="sec sec--slab" id="about" aria-labelledby="ab-h">
+<section class="sec sec--slab" id="who" aria-labelledby="who-h">
   <div class="wrap">
-    <div class="rv"><p class="label">01 / About BNR</p><h2 class="h2 h2--wide" id="ab-h">Careful work, from first sketch to final walkthrough.</h2></div>
-    <div class="about2 prose rv" style="--d:.08s">
-      <p>Puget Sound Builders &amp; Renovation is a general contractor in Bellevue, WA. We take a project from the first conversation to the last walkthrough with one team, so you always know who to call.</p>
-      <div>
-        <p>We plan it with you, build it, and go through the finished work together. If something needs to change along the way, we talk it through with you first.</p>
-        <a class="link-q" href="about/">More about us</a>
+    <div class="whotop">
+      <div class="rv">
+        <h2 class="h2" id="who-h">Architects of your dream home.</h2>
+        <div class="prose" style="margin-top:28px">
+          <p>Puget Sound Builders &amp; Renovation is a remodeling company in Bellevue, WA. Our team of designers and craftsmen is dedicated to bringing your vision to life with superior service.</p>
+          <p>We specialize in kitchen, bathroom and full-home renovations. We pride ourselves on meticulous planning, craftsmanship and customer satisfaction.</p>
+          <a class="link-q" href="about/">Our full story</a>
+        </div>
       </div>
+      <figure class="pslot rv" data-slot="who-1" data-ratio="3:4" style="--d:.1s"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></figure>
     </div>
-    <div class="aboutx">
-      <ol class="srows" aria-label="How a project runs"><li class="srow is-on rv" style="--d:0.00s">
-          <h3 class="srow__h"><button class="srow__btn" type="button" id="st-b1" aria-expanded="true" aria-controls="st-p1"><span class="srow__n" aria-hidden="true">01</span><svg class="art srow__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="90" y="18" width="60" height="124" rx="12"/><line x1="108" y1="32" x2="132" y2="32"/><circle cx="120" cy="126" r="4"/><path d="M168 54 q22 26 0 52"/><path d="M182 40 q34 40 0 80"/></svg><span class="srow__t">Free consultation</span><span class="srow__chip" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><!-- taste-skill-ignore: numbered list requested in the brief -->
-          <div class="srow__panel" id="st-p1" role="region" aria-labelledby="st-b1"><p>We talk through what you want to change and look at the space with you.</p></div>
-        </li><li class="srow rv" style="--d:0.08s">
-          <h3 class="srow__h"><button class="srow__btn" type="button" id="st-b2" aria-expanded="false" aria-controls="st-p2"><span class="srow__n" aria-hidden="true">02</span><svg class="art srow__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="76" y="14" width="88" height="132" rx="4"/><line x1="92" y1="40" x2="148" y2="40"/><line x1="92" y1="60" x2="148" y2="60"/><line x1="92" y1="80" x2="132" y2="80"/><path d="M96 114 l12 12 l26 -28"/></svg><span class="srow__t">Design and quote</span><span class="srow__chip" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><!-- taste-skill-ignore: numbered list requested in the brief -->
-          <div class="srow__panel" id="st-p2" role="region" aria-labelledby="st-b2"><p>We turn your ideas into a plan, a scope and a price you can read.</p></div>
-        </li><li class="srow rv" style="--d:0.16s">
-          <h3 class="srow__h"><button class="srow__btn" type="button" id="st-b3" aria-expanded="false" aria-controls="st-p3"><span class="srow__n" aria-hidden="true">03</span><svg class="art srow__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M28 140 V74 L120 22 L212 74 V140 Z"/><line x1="28" y1="88" x2="212" y2="88"/><line x1="28" y1="100" x2="212" y2="100"/><line x1="28" y1="112" x2="212" y2="112"/><line x1="28" y1="124" x2="212" y2="124"/><rect x="104" y="104" width="32" height="36"/><rect x="52" y="92" width="30" height="26"/><rect x="158" y="92" width="30" height="26"/></svg><span class="srow__t">Build</span><span class="srow__chip" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><!-- taste-skill-ignore: numbered list requested in the brief -->
-          <div class="srow__panel" id="st-p3" role="region" aria-labelledby="st-b3"><p>We do the work and keep you updated. If something needs to change, we talk it through with you.</p></div>
-        </li><li class="srow rv" style="--d:0.24s">
-          <h3 class="srow__h"><button class="srow__btn" type="button" id="st-b4" aria-expanded="false" aria-controls="st-p4"><span class="srow__n" aria-hidden="true">04</span><svg class="art srow__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="48" y="52" width="144" height="56" rx="8"/><line x1="64" y1="52" x2="64" y2="76"/><line x1="80" y1="52" x2="80" y2="66"/><line x1="96" y1="52" x2="96" y2="76"/><line x1="112" y1="52" x2="112" y2="66"/><line x1="128" y1="52" x2="128" y2="76"/><line x1="144" y1="52" x2="144" y2="66"/><line x1="160" y1="52" x2="160" y2="76"/><line x1="176" y1="52" x2="176" y2="66"/><path d="M192 80 H214 V128 H174"/></svg><span class="srow__t">Walkthrough</span><span class="srow__chip" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3><!-- taste-skill-ignore: numbered list requested in the brief -->
-          <div class="srow__panel" id="st-p4" role="region" aria-labelledby="st-b4"><p>We walk through the finished project with you, room by room.</p></div>
-        </li></ol>
-      <figure class="pslot rv" data-slot="about-1" data-ratio="4:5" style="--d:.12s"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="pslot__num" aria-hidden="true">01</span></figure><!-- taste-skill-ignore: step number requested in the brief -->
-    </div>
-  </div>
-</section>
-<section class="sec sec--stone" id="services" aria-labelledby="svc-h">
-  <div class="wrap">
-    <div class="sec__head rv"><div><p class="label">02 / Services</p><h2 class="h2" id="svc-h">What we build for Eastside homes.</h2></div><p class="lede">Pick what you have in mind and book a free consultation.</p></div>
-    <div class="svc-grid"><article class="svc svc--w rv" style="--d:0s">
-        <svg class="art svc__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="16" y="16" width="208" height="128" rx="2"/><rect x="16" y="16" width="208" height="24"/><rect x="200" y="40" width="24" height="70"/><rect x="48" y="21" width="34" height="14" rx="3"/><circle cx="65" cy="28" r="2"/><circle cx="140" cy="28" r="6"/><circle cx="160" cy="28" r="6"/><rect x="72" y="76" width="96" height="30" rx="2"/><circle cx="88" cy="122" r="6"/><circle cx="120" cy="122" r="6"/><circle cx="152" cy="122" r="6"/><path d="M16 144 H56"/><path d="M56 144 A40 40 0 0 0 16 104"/></svg>
-        <div class="svc__body">
-          <h3 class="svc__title"><a class="svc__link" href="contact/?service=kitchen#form">Kitchens</a></h3>
-          <p class="svc__text">New layouts, cabinets, counters and lighting, planned around how you cook and live.</p>
-          <ul class="svc__list" aria-label="What it involves"><li>Layout and cabinetry</li><li>Counters, backsplash and lighting</li><li>Flooring, paint and finishes</li></ul>
-          <span class="svc__go" aria-hidden="true">Plan your kitchen<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <svg class="svc__dim" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="0" y1="5" x2="200" y2="5"/><line pathLength="1" x1="0" y1="0" x2="0" y2="10"/><line pathLength="1" x1="200" y1="0" x2="200" y2="10"/></svg>
-      </article><article class="svc svc--n rv" style="--d:.06s">
-        <svg class="art svc__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="16" y="16" width="208" height="128" rx="2"/><rect x="28" y="28" width="120" height="44" rx="14"/><rect x="38" y="37" width="100" height="26" rx="10"/><rect x="164" y="24" width="48" height="30"/><ellipse cx="188" cy="39" rx="14" ry="8"/><rect x="184" y="104" width="26" height="14" rx="3"/><ellipse cx="197" cy="128" rx="13" ry="11"/><rect x="28" y="92" width="60" height="44"/><circle cx="58" cy="114" r="4"/><path d="M110 144 H150"/><path d="M150 144 A40 40 0 0 0 110 104"/></svg>
-        <div class="svc__body">
-          <h3 class="svc__title"><a class="svc__link" href="contact/?service=bathroom#form">Bathrooms</a></h3>
-          <p class="svc__text">Showers, tubs, vanities and tile, built to last.</p>
-          <ul class="svc__list" aria-label="What it involves"><li>Tile and waterproof membranes</li><li>Showers, tubs and vanities</li><li>Lighting and ventilation</li></ul>
-          <span class="svc__go" aria-hidden="true">Plan your bathroom<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <svg class="svc__dim" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="0" y1="5" x2="200" y2="5"/><line pathLength="1" x1="0" y1="0" x2="0" y2="10"/><line pathLength="1" x1="200" y1="0" x2="200" y2="10"/></svg>
-      </article><article class="svc svc--n rv" style="--d:0s">
-        <svg class="art svc__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="12" y="12" width="216" height="136"/><rect x="28" y="28" width="108" height="64"/><line x1="82" y1="28" x2="82" y2="92"/><rect x="150" y="84" width="62" height="44"/><line x1="150" y1="106" x2="212" y2="106"/><path d="M82 92 V110 H150"/><circle cx="44" cy="120" r="9"/><circle cx="70" cy="130" r="6"/></svg>
-        <div class="svc__body">
-          <h3 class="svc__title"><a class="svc__link" href="contact/?service=adu#form">Additions: ADU and DADU</a></h3>
-          <p class="svc__text">Accessory dwelling units, attached or detached, for family, guests or rent.</p>
-          <ul class="svc__list" aria-label="What it involves"><li>Design and permits</li><li>Foundation, framing and finish</li><li>Utilities and landscaping</li></ul>
-          <span class="svc__go" aria-hidden="true">Plan your ADU<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <svg class="svc__dim" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="0" y1="5" x2="200" y2="5"/><line pathLength="1" x1="0" y1="0" x2="0" y2="10"/><line pathLength="1" x1="200" y1="0" x2="200" y2="10"/></svg>
-      </article><article class="svc svc--w rv" style="--d:.06s">
-        <svg class="art svc__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="28" y="30" width="184" height="92"/><line x1="28" y1="20" x2="212" y2="20"/><line x1="28" y1="44" x2="212" y2="44"/><line x1="28" y1="58" x2="212" y2="58"/><line x1="28" y1="72" x2="212" y2="72"/><line x1="28" y1="86" x2="212" y2="86"/><line x1="28" y1="100" x2="212" y2="100"/><line x1="28" y1="114" x2="212" y2="114"/><rect x="96" y="122" width="48" height="8"/><rect x="104" y="130" width="32" height="8"/><rect x="112" y="138" width="16" height="8"/></svg>
-        <div class="svc__body">
-          <h3 class="svc__title"><a class="svc__link" href="contact/?service=deck#form">Decks</a></h3>
-          <p class="svc__text">New decks and deck rebuilds, built to last.</p>
-          <ul class="svc__list" aria-label="What it involves"><li>Deck framing and decking</li><li>Railings and stairs</li><li>Repairs and replacement</li></ul>
-          <span class="svc__go" aria-hidden="true">Plan your deck<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <svg class="svc__dim" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="0" y1="5" x2="200" y2="5"/><line pathLength="1" x1="0" y1="0" x2="0" y2="10"/><line pathLength="1" x1="200" y1="0" x2="200" y2="10"/></svg>
-      </article><article class="svc svc--h rv" style="--d:0s">
-        <svg class="art svc__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M28 140 V74 L120 22 L212 74 V140 Z"/><line x1="28" y1="88" x2="212" y2="88"/><line x1="28" y1="100" x2="212" y2="100"/><line x1="28" y1="112" x2="212" y2="112"/><line x1="28" y1="124" x2="212" y2="124"/><rect x="104" y="104" width="32" height="36"/><rect x="52" y="92" width="30" height="26"/><rect x="158" y="92" width="30" height="26"/></svg>
-        <div class="svc__body">
-          <h3 class="svc__title"><a class="svc__link" href="contact/?service=siding#form">Siding</a></h3>
-          <p class="svc__text">Siding installed or replaced, with the details done right.</p>
-          <ul class="svc__list" aria-label="What it involves"><li>Replacement and new installation</li><li>Repairs and trim</li><li>Weather barriers and flashing</li></ul>
-          <span class="svc__go" aria-hidden="true">Plan your siding<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <svg class="svc__dim" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="0" y1="5" x2="200" y2="5"/><line pathLength="1" x1="0" y1="0" x2="0" y2="10"/><line pathLength="1" x1="200" y1="0" x2="200" y2="10"/></svg>
-      </article><article class="svc svc--h rv" style="--d:.06s">
-        <svg class="art svc__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="16" y="16" width="208" height="128"/><line x1="16" y1="48" x2="224" y2="48"/><line x1="16" y1="80" x2="224" y2="80"/><line x1="16" y1="112" x2="224" y2="112"/><line x1="96" y1="16" x2="96" y2="48"/><line x1="176" y1="16" x2="176" y2="48"/><line x1="56" y1="48" x2="56" y2="80"/><line x1="136" y1="48" x2="136" y2="80"/><line x1="216" y1="48" x2="216" y2="80"/><line x1="96" y1="80" x2="96" y2="112"/><line x1="176" y1="80" x2="176" y2="112"/><line x1="56" y1="112" x2="56" y2="144"/><line x1="136" y1="112" x2="136" y2="144"/><line x1="216" y1="112" x2="216" y2="144"/></svg>
-        <div class="svc__body">
-          <h3 class="svc__title"><a class="svc__link" href="contact/?service=flooring-painting#form">Flooring and painting</a></h3>
-          <p class="svc__text">Floors and paint that finish the room.</p>
-          <ul class="svc__list" aria-label="What it involves"><li>Floor installation and replacement</li><li>Interior painting</li><li>Exterior painting</li></ul>
-          <span class="svc__go" aria-hidden="true">Plan your floors or paint<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <svg class="svc__dim" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="0" y1="5" x2="200" y2="5"/><line pathLength="1" x1="0" y1="0" x2="0" y2="10"/><line pathLength="1" x1="200" y1="0" x2="200" y2="10"/></svg>
-      </article><article class="svc svc--h rv" style="--d:0s" hidden data-confirm="basements: not on the client list, confirm before showing">
-        <svg class="art svc__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="16" y="16" width="208" height="128" rx="2"/><rect x="16" y="16" width="208" height="24"/><rect x="200" y="40" width="24" height="70"/><rect x="48" y="21" width="34" height="14" rx="3"/><circle cx="65" cy="28" r="2"/><circle cx="140" cy="28" r="6"/><circle cx="160" cy="28" r="6"/><rect x="72" y="76" width="96" height="30" rx="2"/><circle cx="88" cy="122" r="6"/><circle cx="120" cy="122" r="6"/><circle cx="152" cy="122" r="6"/><path d="M16 144 H56"/><path d="M56 144 A40 40 0 0 0 16 104"/></svg>
-        <div class="svc__body">
-          <h3 class="svc__title"><a class="svc__link" href="contact/?service=other#form">Basements</a></h3>
-          <p class="svc__text">Basement remodeling.</p>
-          <ul class="svc__list" aria-label="What it involves"><li>Scope to confirm</li></ul>
-          <span class="svc__go" aria-hidden="true">Plan your basement<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </div>
-        <svg class="svc__dim" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><line pathLength="1" x1="0" y1="5" x2="200" y2="5"/><line pathLength="1" x1="0" y1="0" x2="0" y2="10"/><line pathLength="1" x1="200" y1="0" x2="200" y2="10"/></svg>
-      </article></div>
-  </div>
-</section>
-<section class="sec sec--dark" id="transformation" aria-labelledby="tf-h">
-  <div class="wrap">
-    <div class="sec__head rv"><h2 class="h2" id="tf-h">From drawing to doorstep.</h2><p class="lede">Drag the handle to watch a plan turn into a finished home.</p></div>
-    <div class="rv">
-      <div class="ba" role="group" aria-label="Before and after slider">
-        <img class="ba__after" src="assets/concept-house.webp" width="1440" height="810" alt="Finished house at dusk with the Seattle skyline behind it" loading="lazy" decoding="async">
-        <img class="ba__before" src="assets/concept-blueprint.webp" width="1440" height="810" alt="Blueprint floor plan of the same house" loading="lazy" decoding="async">
-        <span class="ba__tag ba__tag--l">Blueprint</span><span class="ba__tag ba__tag--r">Finished</span>
-        <span class="ba__knob" aria-hidden="true"></span>
-        <span class="ba__arrows" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none"><path d="M10 8l-6 6 6 6M18 8l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Move to compare the blueprint with the finished home">
-      </div>
-      <p class="tf__note">Concept example. This is an AI visual, not a BNR project. Real project photos will replace it.</p>
-    </div>
-  </div>
-</section>
-<section class="sec sec--slab" id="specialty" data-flag="specialty: confirm with Ben that ADU and DADU is the company niche" aria-labelledby="sp-h">
-  <div class="wrap spec">
-    <div class="rv">
-      <p class="label">03 / Specialty</p>
-      <h2 class="h2" id="sp-h">Extra space, planned around your lot.</h2>
-      <p class="lede" style="margin-top:22px">An ADU adds a separate home on your property, for family, guests or rent. An attached unit shares a wall with your house. A detached unit, a DADU, stands on its own.</p>
-      <p class="lede" style="margin-top:16px">Every lot is different, so every project is too. In general the work involves design, permits, a foundation, framing and finish work. At your free consultation we go through what applies to your lot.</p>
-      <div class="row" style="margin-top:32px"><a class="btn btn--primary" href="#contact" data-service="adu">Ask about your ADU<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a></div>
-    </div>
-    <div class="spec__panel rv" style="--d:.1s" role="img" aria-label="Line drawing of a lot with a house and a small detached unit"><svg class="art spec__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="12" y="12" width="216" height="130"/><rect x="28" y="28" width="108" height="62"/><line x1="82" y1="28" x2="82" y2="90"/><rect x="150" y="78" width="62" height="44"/><line x1="150" y1="100" x2="212" y2="100"/><path d="M82 90 V108 H150"/><circle cx="44" cy="118" r="9"/><circle cx="70" cy="128" r="6"/><line x1="12" y1="152" x2="228" y2="152"/><line x1="12" y1="147" x2="12" y2="157"/><line x1="228" y1="147" x2="228" y2="157"/><line x1="150" y1="134" x2="212" y2="134"/><line x1="150" y1="129" x2="150" y2="139"/><line x1="212" y1="129" x2="212" y2="139"/></svg></div>
-  </div>
-</section>
-<section class="sec sec--stone" id="why" aria-labelledby="why-h">
-  <div class="wrap">
-    <div class="sec__head rv"><div><p class="label">04 / Why BNR</p><h2 class="h2" id="why-h">Why homeowners hire BNR.</h2></div></div>
-    <div class="why why--paper"><div class="why__tile rv" style="--d:0.00s"><div class="why__n">01</div><h3 class="why__t">One team from start to finish.</h3><p class="why__d">One company plans, builds and walks through your project with you.</p></div><div class="why__tile rv" style="--d:0.06s"><div class="why__n">02</div><h3 class="why__t">A written scope and price before work begins.</h3><p class="why__d">You see what is included and what it costs before we start.</p></div><div class="why__tile rv" style="--d:0.12s"><div class="why__n">03</div><h3 class="why__t">Clear updates and a walkthrough at the end.</h3><p class="why__d">We keep you informed, then go through the finished work with you.</p></div><!-- taste-skill-ignore: the 01 02 03 numbering is requested in the brief -->
-      <!-- Slot: licence, insurance and rating tiles go here once Ben confirms them. -->
-    </div>
-  </div>
-</section>
-<section class="sec work" id="work" aria-labelledby="work-h">
-  <div class="work__pin">
-    <div class="work__top">
-      <div class="rv"><p class="label">05 / Projects</p><h2 class="h2" id="work-h">Recent work.</h2><p class="lede" style="margin-top:18px">Real project photos are on their way. Until then, these cards show the kinds of work we take on.</p></div>
-      <div class="chips rv" role="group" aria-label="Filter projects by type"><button class="chip" type="button" data-f="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="kitchens" aria-pressed="false">Kitchens</button><button class="chip" type="button" data-f="baths" aria-pressed="false">Baths</button><button class="chip" type="button" data-f="additions" aria-pressed="false">Additions</button><button class="chip" type="button" data-f="exterior" aria-pressed="false">Exterior</button><button class="chip" type="button" data-f="interior" aria-pressed="false">Interior</button></div>
-    </div>
-    <div class="rail" tabindex="0" role="region" aria-label="Project gallery"></div>
-    <p class="work__more" data-confirm="The projects page is not built yet"><a class="link-q" href="#work">See all projects</a></p>
-    <p class="sr-only" id="work-live" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></p>
-  </div>
-  <script type="application/json" id="projects-data">[{"type": "Kitchen remodel", "filter": "kitchens", "art": "kitchen", "city": "City to confirm", "scope": "Photos and details coming soon."}, {"type": "Bathroom remodel", "filter": "baths", "art": "bathroom", "city": "City to confirm", "scope": "Photos and details coming soon."}, {"type": "ADU", "filter": "additions", "art": "adu", "city": "City to confirm", "scope": "Photos and details coming soon."}, {"type": "Deck", "filter": "exterior", "art": "deck", "city": "City to confirm", "scope": "Photos and details coming soon."}, {"type": "Siding", "filter": "exterior", "art": "siding", "city": "City to confirm", "scope": "Photos and details coming soon."}, {"type": "Flooring and painting", "filter": "interior", "art": "flooring", "city": "City to confirm", "scope": "Photos and details coming soon."}]</script>
-  <template id="art-templates"><div data-art="kitchen"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="16" y="16" width="208" height="128" rx="2"/><rect x="16" y="16" width="208" height="24"/><rect x="200" y="40" width="24" height="70"/><rect x="48" y="21" width="34" height="14" rx="3"/><circle cx="65" cy="28" r="2"/><circle cx="140" cy="28" r="6"/><circle cx="160" cy="28" r="6"/><rect x="72" y="76" width="96" height="30" rx="2"/><circle cx="88" cy="122" r="6"/><circle cx="120" cy="122" r="6"/><circle cx="152" cy="122" r="6"/><path d="M16 144 H56"/><path d="M56 144 A40 40 0 0 0 16 104"/></svg></div><div data-art="bathroom"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="16" y="16" width="208" height="128" rx="2"/><rect x="28" y="28" width="120" height="44" rx="14"/><rect x="38" y="37" width="100" height="26" rx="10"/><rect x="164" y="24" width="48" height="30"/><ellipse cx="188" cy="39" rx="14" ry="8"/><rect x="184" y="104" width="26" height="14" rx="3"/><ellipse cx="197" cy="128" rx="13" ry="11"/><rect x="28" y="92" width="60" height="44"/><circle cx="58" cy="114" r="4"/><path d="M110 144 H150"/><path d="M150 144 A40 40 0 0 0 110 104"/></svg></div><div data-art="adu"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="12" y="12" width="216" height="136"/><rect x="28" y="28" width="108" height="64"/><line x1="82" y1="28" x2="82" y2="92"/><rect x="150" y="84" width="62" height="44"/><line x1="150" y1="106" x2="212" y2="106"/><path d="M82 92 V110 H150"/><circle cx="44" cy="120" r="9"/><circle cx="70" cy="130" r="6"/></svg></div><div data-art="deck"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="28" y="30" width="184" height="92"/><line x1="28" y1="20" x2="212" y2="20"/><line x1="28" y1="44" x2="212" y2="44"/><line x1="28" y1="58" x2="212" y2="58"/><line x1="28" y1="72" x2="212" y2="72"/><line x1="28" y1="86" x2="212" y2="86"/><line x1="28" y1="100" x2="212" y2="100"/><line x1="28" y1="114" x2="212" y2="114"/><rect x="96" y="122" width="48" height="8"/><rect x="104" y="130" width="32" height="8"/><rect x="112" y="138" width="16" height="8"/></svg></div><div data-art="siding"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M28 140 V74 L120 22 L212 74 V140 Z"/><line x1="28" y1="88" x2="212" y2="88"/><line x1="28" y1="100" x2="212" y2="100"/><line x1="28" y1="112" x2="212" y2="112"/><line x1="28" y1="124" x2="212" y2="124"/><rect x="104" y="104" width="32" height="36"/><rect x="52" y="92" width="30" height="26"/><rect x="158" y="92" width="30" height="26"/></svg></div><div data-art="flooring"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="16" y="16" width="208" height="128"/><line x1="16" y1="48" x2="224" y2="48"/><line x1="16" y1="80" x2="224" y2="80"/><line x1="16" y1="112" x2="224" y2="112"/><line x1="96" y1="16" x2="96" y2="48"/><line x1="176" y1="16" x2="176" y2="48"/><line x1="56" y1="48" x2="56" y2="80"/><line x1="136" y1="48" x2="136" y2="80"/><line x1="216" y1="48" x2="216" y2="80"/><line x1="96" y1="80" x2="96" y2="112"/><line x1="176" y1="80" x2="176" y2="112"/><line x1="56" y1="112" x2="56" y2="144"/><line x1="136" y1="112" x2="136" y2="144"/><line x1="216" y1="112" x2="216" y2="144"/></svg></div></template>
-</section>
-<section class="sec sec--stone" id="reviews" aria-labelledby="rev-h">
-  <div class="wrap">
-    <div class="sec__head rv"><h2 class="h2" id="rev-h">What clients say.</h2><p class="lede">We only show real, verified reviews.</p></div>
-    <div id="reviews-list" class="rev__empty rv">
-      <h3 class="h3">Reviews coming soon</h3>
-      <p>We are collecting verified reviews to show here.</p>
-    </div>
-    <div class="rev__slot rv" data-confirm="Google rating badge and Leave a review link: waiting for the Google profile from Ben">
-      <span class="rev__badge"><span class="stars" aria-hidden="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7L10 1.6Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7L10 1.6Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7L10 1.6Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7L10 1.6Z" fill="currentColor"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7L10 1.6Z" fill="currentColor"/></svg></span>Google rating: to confirm</span>
-      <a class="link-q" href="#">Leave a review</a>
-    </div>
-    <script type="application/json" id="reviews-data">[]</script>
-  </div>
-</section>
-<section class="sec sec--slab" id="faq" aria-labelledby="faq-h">
-  <div class="wrap faqgrid">
-    <div class="faqhead rv"><h2 class="h2" id="faq-h">Questions homeowners ask.</h2><p class="lede" style="margin-top:20px">Short answers. Your consultation covers the rest.</p></div>
-    <div class="faq rv"><details><summary>Do you offer free consultations?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Yes. You can book a free consultation to talk through your project. Use the button on this page, call (425) 696-7586, or message us on WhatsApp.</p></div></details><details><summary>How long does a kitchen remodel take?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>It depends on the size of the kitchen, the permits it needs and how long cabinets and materials take to arrive. We talk through a realistic schedule for your project at the consultation.</p></div></details><details><summary>Do you handle permits?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Many remodeling projects in Washington need a permit, and the rules differ by city. Ask us at your consultation which permits your project needs and how they are handled.</p></div></details><details><summary>What is an ADU or DADU?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>An ADU is an accessory dwelling unit: a small, separate home on the same lot as a main house. A DADU is a detached one, built as its own small building. We build both.</p></div></details><details><summary>Are you licensed and insured?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>Washington requires contractors to register with the state Department of Labor and Industries, and you can look up any contractor on the L&amp;I website. Ask us for our registration number and proof of insurance at your consultation.</p></div></details><details><summary>How do quotes work?<span class="plus" aria-hidden="true"></span></summary><div class="ans"><p>We look at your project with you, then put together a scope and a price. Your consultation is where we explain how that works for the job you have in mind.</p></div></details></div>
-  </div>
-</section>
-<section class="sec fin" id="contact" aria-labelledby="cta-h">
-  <div class="cta__bg" aria-hidden="true"><svg viewBox="0 0 1200 600" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="120" y="120" width="560" height="360" pathLength="1"/><path pathLength="1" d="M120 300 H680 M400 120 V480 M120 210 H300 M500 390 H680"/><path pathLength="1" d="M680 220 H900 V480 H680"/><path pathLength="1" d="M900 220 L790 140 L680 220"/><rect pathLength="1" x="740" y="330" width="60" height="150"/><line pathLength="1" x1="60" y1="480" x2="1140" y2="480"/><path pathLength="1" d="M120 90 H680 M120 80 V100 M680 80 V100"/></svg></div>
-  <div class="wrap cta__grid">
-    <div class="rv">
-      <h2 class="cta__big" id="cta-h">Let&rsquo;s plan your project.</h2>
-      <p class="lede">Tell us what you have in mind and we will reply to set up your free consultation.</p>
-      <div class="cta__lines"><a class="bigtel" href="tel:+14256967586" data-flag="phone: Ben may have meant 696-7856, he confirmed 696-7586 on 2026-10-17">(425) 696-7586</a></div>
-      <div class="row" style="margin-top:24px"><a class="btn btn--wa btn--sm" href="https://wa.me/14252295663" rel="noopener">WhatsApp us</a></div>
-      <p class="lede" style="margin-top:22px;font-size:.95rem">Prefer to talk? Call or message us on WhatsApp.</p>
-    </div>
-    <div class="rv" style="--d:.1s">
-      <form class="form form--card" id="form" data-form novalidate action="#" method="post" aria-label="Book your free consultation">
-        <div class="fld"><label for="m-name">Name</label><input id="m-name" name="name" type="text" autocomplete="name" data-req aria-describedby="m-name-err"><p class="err" id="m-name-err" role="alert"></p></div>
-        <div class="form__two">
-          <div class="fld"><label for="m-phone">Phone</label><input id="m-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-req data-kind="phone" aria-describedby="m-phone-err"><p class="err" id="m-phone-err" role="alert"></p></div>
-          <div class="fld"><label for="m-email">Email <span class="opt">(optional)</span></label><input id="m-email" name="email" type="email" autocomplete="email" data-kind="email" aria-describedby="m-email-err"><p class="err" id="m-email-err" role="alert"></p></div>
-        </div>
-        <div class="fld"><label for="m-service">Project type</label>
-          <select id="m-service" name="service" data-req aria-describedby="m-service-err"><option value="">Choose one</option><option value="kitchen">Kitchen</option><option value="bathroom">Bathroom</option><option value="adu">ADU or DADU</option><option value="deck">Deck</option><option value="siding">Siding</option><option value="flooring-painting">Flooring or painting</option><option value="other">Not sure</option></select>
-          <p class="err" id="m-service-err" role="alert"></p></div>
-        <div class="fld"><label for="m-msg">Message <span class="opt">(optional)</span></label><textarea id="m-msg" name="description" rows="3"></textarea></div>
-        <div class="hp" aria-hidden="true"><label>Company<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn btn--primary" type="submit">Book your free consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></button>
-        <p class="form__fail err" tabindex="-1" hidden role="alert">Something went wrong. Please call (425) 696-7586.</p>
-        <div class="form__ok" role="status"><strong>Thank you.</strong><span class="form__ok-text"></span></div>
-      </form>
-    </div>
+    <div class="pillars"><div class="pillar rv" style="--d:0.00s"><h3 class="h3">Close support</h3><p>A dedicated project manager oversees every part of your project, and our office team manager is there for any concern that comes up.</p></div><div class="pillar rv" style="--d:0.08s"><h3 class="h3">Clear and reliable</h3><p>We keep you well informed and involved in every decision, and we price fairly.</p></div><div class="pillar rv" style="--d:0.16s"><h3 class="h3">Skilled craftsmen</h3><p>A team of highly skilled professionals delivers work that meets the highest standards of quality.</p></div></div>
+    <div class="proof"><div class="proof__tile rv"><div class="proof__v"><span data-count="5" data-suffix="+">5+</span></div><div class="proof__l">Years in business</div></div><div class="proof__tile rv" style="--d:.08s"><div class="proof__v">Licensed</div><div class="proof__l">Washington contractor</div></div><div class="proof__tile rv" style="--d:.16s"><div class="proof__v">Insured</div><div class="proof__l">and bonded</div></div><div class="proof__tile rv" style="--d:.24s"><div class="proof__v">4.9</div><div class="proof__l">Google rating</div></div></div>
+    <div class="how rv"><h3>How a project runs</h3><p>Four steps, from the first conversation to the final walkthrough.</p></div>
+    <ol class="tl4 rv" aria-label="How a project runs"><li class="rv" style="--d:0.00s"><svg class="art tl4__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="90" y="18" width="60" height="124" rx="12"/><line x1="108" y1="32" x2="132" y2="32"/><circle cx="120" cy="126" r="4"/><path d="M168 54 q22 26 0 52"/><path d="M182 40 q34 40 0 80"/></svg><h4>Free consultation</h4><p>We talk through what you want to change and look at the space with you.</p></li><li class="rv" style="--d:0.12s"><svg class="art tl4__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="76" y="14" width="88" height="132" rx="4"/><line x1="92" y1="40" x2="148" y2="40"/><line x1="92" y1="60" x2="148" y2="60"/><line x1="92" y1="80" x2="132" y2="80"/><path d="M96 114 l12 12 l26 -28"/></svg><h4>Design and quote</h4><p>We turn your ideas into a plan, a scope and a price you can read.</p></li><li class="rv" style="--d:0.24s"><svg class="art tl4__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M28 140 V74 L120 22 L212 74 V140 Z"/><line x1="28" y1="88" x2="212" y2="88"/><line x1="28" y1="100" x2="212" y2="100"/><line x1="28" y1="112" x2="212" y2="112"/><line x1="28" y1="124" x2="212" y2="124"/><rect x="104" y="104" width="32" height="36"/><rect x="52" y="92" width="30" height="26"/><rect x="158" y="92" width="30" height="26"/></svg><h4>Build</h4><p>We do the work and keep you updated. If something needs to change, we talk it through with you.</p></li><li class="rv" style="--d:0.36s"><svg class="art tl4__art" viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="48" y="52" width="144" height="56" rx="8"/><line x1="64" y1="52" x2="64" y2="76"/><line x1="80" y1="52" x2="80" y2="66"/><line x1="96" y1="52" x2="96" y2="76"/><line x1="112" y1="52" x2="112" y2="66"/><line x1="128" y1="52" x2="128" y2="76"/><line x1="144" y1="52" x2="144" y2="66"/><line x1="160" y1="52" x2="160" y2="76"/><line x1="176" y1="52" x2="176" y2="66"/><path d="M192 80 H214 V128 H174"/></svg><h4>Walkthrough</h4><p>We walk through the finished project with you, room by room.</p></li></ol>
   </div>
 </section>
 </main>
 <footer class="foot">
-  <div class="foot__grid">
-    <div class="foot__brand">
-      <div class="foot__logo"><img src="assets/logo-mark.webp" width="55" height="48" alt="" loading="lazy"><span>Puget<br>Sound</span></div>
-      <p>General contractor in Bellevue, WA. Kitchens, bathrooms, ADUs, decks, siding, flooring and painting.</p>
-      <a class="btn btn--primary btn--sm" href="#contact" style="width:fit-content;padding:6px 6px 6px 22px;height:52px">Free Consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="40" width="40" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
+  <div class="foot__card">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <div class="foot__logo"><img src="assets/logo-mark.webp" width="55" height="48" alt="" loading="lazy"><span>Puget<br>Sound</span></div>
+        <p>General contractor in Bellevue, WA.</p>
+      </div>
+      <div class="foot__cols">
+        <div><h2>Company</h2><ul><li><a href="#who">Who we are</a></li><li><a href="contact/">Contact</a></li></ul></div>
+        <div><h2>Contact</h2><ul><li><a href="tel:+14256967586">(425) 696-7586</a></li><li><a href="https://wa.me/14252295663" rel="noopener">WhatsApp</a></li><li><a href="mailto:Office@pugetsoundbnr.com">Office@pugetsoundbnr.com</a></li></ul></div>
+      </div>
     </div>
-    <div><h2>Company</h2><ul><li><a href="about/">About</a></li><li><a href="#services">Services</a></li><li><a href="#work">Projects</a></li><li><a href="#contact">Contact</a></li></ul></div>
-    <div><h2>Services</h2><ul><li><a href="contact/?service=kitchen">Kitchens</a></li><li><a href="contact/?service=bathroom">Bathrooms</a></li><li><a href="contact/?service=adu">ADU and DADU</a></li><li><a href="contact/?service=deck">Decks</a></li><li><a href="contact/?service=siding">Siding</a></li><li><a href="contact/?service=flooring-painting">Flooring and painting</a></li></ul></div>
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li><a href="tel:+14256967586" data-flag="phone: Ben may have meant 696-7856, he confirmed 696-7586 on 2026-10-17">(425) 696-7586</a></li>
-        <li><a href="https://wa.me/14252295663" rel="noopener">WhatsApp (425) 229-5663</a></li>
-        <li data-flag="email: client gave Office@pugetsoundbnr.com, confirm both mailboxes are live"><a href="mailto:Office@pugetsoundbnr.com">Office@pugetsoundbnr.com</a></li>
-        <li data-flag="address: client gave it as the business address, confirm it can show publicly"><span style="color:var(--text-2);display:inline-block;padding:5px 0">11170 NE 10th St, Bellevue, WA 98004</span></li>
-        <li data-confirm="Office hours not given yet"><span style="color:var(--text-2);display:inline-block;padding:5px 0">Hours: to confirm</span></li>
-        <li data-confirm="License number from Ben is not verified on WA L&amp;I yet (the number is in context/06)"><span style="color:var(--text-2);display:inline-block;padding:5px 0">WA contractor registration: number to confirm</span></li>
-      </ul>
+    <div class="foot__base">
+      <p>&copy; 2026 Puget Sound Builders &amp; Renovation</p>
+      <p><a href="privacy/">Privacy policy</a></p>
     </div>
-    <div class="foot__areas">
-      <h2>Where we work</h2>
-      <p>Based in Bellevue, serving the Eastside and greater Seattle area.</p>
-      <p data-confirm="Exact city list not confirmed, add it here once Ben signs it off">Exact city list: to confirm</p>
-    </div>
-  </div>
-  <div class="foot__word" aria-hidden="true"></div>
-  <div class="foot__small">
-    <p>&copy; 2026 Puget Sound Builders &amp; Renovation. Bellevue, WA.</p>
-    <p data-confirm="Privacy policy page is not written yet"><a href="#">Privacy policy</a></p>
   </div>
 </footer>
 <nav class="mbar" aria-label="Quick contact">
@@ -341,7 +150,7 @@
 <script src="js/hero-draft.js"></script>
 <script src="js/dock.js"></script>
 <script src="js/loader.js"></script>
-<script src="js/about.js"></script>
+<script src="js/who.js"></script>
 <script src="js/hero-v3-flip.js"></script>
 </body>
 </html>

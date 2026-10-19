@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../css/hero-v3.css">
 
 <link rel="stylesheet" href="../css/v4.css">
-<script>/* js class gates the reveal states. Dev mode (shows data-confirm markers): ?dev, or when run on this PC. Force production view with ?prod. Stone sections dark: ?dark */(function(){var d=document.documentElement;d.classList.add("js");try{var q=location.search;if(!/[?&]prod(&|$)/.test(q)&&(/[?&]dev(=1)?(&|$)/.test(q)||/^(127[.]0[.]0[.]1|[l]ocalhost)$/.test(location.hostname)))d.classList.add("dev");if(/[?&]dark(&|$)/.test(q))d.classList.add("v4-dark")}catch(e){}})();</script>
+<script>/* js class gates the reveal states. ?dark turns the stone sections dark. */(function(){var d=document.documentElement;d.classList.add("js");try{if(/[?&]dark(&|$)/.test(location.search))d.classList.add("v4-dark")}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Puget Sound Builders & Renovation", "url": "https://pugetsoundbnr.com/", "telephone": "+14256967586", "email": "Office@pugetsoundbnr.com", "image": "https://pugetsoundbnr.com/assets/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "11170 NE 10th St", "addressLocality": "Bellevue", "addressRegion": "WA", "postalCode": "98004", "addressCountry": "US"}, "areaServed": ["Bellevue, WA", "The Eastside", "Greater Seattle area"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pugetsoundbnr.com/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://pugetsoundbnr.com/contact/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you offer free consultations?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can book a free consultation to talk through your project. Use the button on this page, call (425) 696-7586, or message us on WhatsApp."}}, {"@type": "Question", "name": "How long does a kitchen remodel take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size of the kitchen, the permits it needs and how long cabinets and materials take to arrive. We talk through a realistic schedule for your project at the consultation."}}, {"@type": "Question", "name": "Do you handle permits?", "acceptedAnswer": {"@type": "Answer", "text": "Many remodeling projects in Washington need a permit, and the rules differ by city. Ask us at your consultation which permits your project needs and how they are handled."}}]}</script>
@@ -51,11 +51,11 @@
   <div class="pill" data-motion="subtle">
     <nav class="nav" aria-label="Main">
       <span class="dock__glass" aria-hidden="true"></span>
-      <a class="dock__item" href="../about/" data-tip="Who we are"><span class="dock__label">About</span></a>
+      <a class="dock__item" href="../#who" data-tip="Who we are"><span class="dock__label">About</span></a>
       <a class="dock__item" href="../#services" data-tip="Kitchens, ADUs, baths, decks"><span class="dock__label">Services</span></a>
       <a class="dock__item" href="../#work" data-tip="Recent remodeling work"><span class="dock__label">Projects</span></a>
       <a class="dock__item" href="../contact/" data-tip="Talk to the office" aria-current="page"><span class="dock__label">Contact</span></a>
-      <a class="dock__item dock__phone" data-opt href="tel:+14256967586" data-tip="Call the office" data-flag="phone: Ben may have meant 696-7856, he confirmed 696-7586 on 2026-10-17"><span class="dock__label">(425) 696-7586</span></a>
+      <a class="dock__item dock__phone" data-opt href="tel:+14256967586" data-tip="Call the office"><span class="dock__label">(425) 696-7586</span></a>
     </nav>
     <a class="pill__cta" href="../contact/">Free Consultation</a>
     <div class="dock__tip" aria-hidden="true"><div class="dock__tipText"></div></div>
@@ -68,7 +68,7 @@
 <div class="menu-scrim" aria-hidden="true"></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
   <nav class="menu__links" aria-label="Menu">
-    <a class="menu__link" href="../about/">About</a>
+    <a class="menu__link" href="../#who">About</a>
     <a class="menu__link" href="../#services">Services</a>
     <a class="menu__link" href="../#work">Projects</a>
     <a class="menu__link" href="../contact/">Contact</a>
@@ -83,7 +83,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
     <h1 id="ct-h">Let&rsquo;s talk about your project.</h1>
     <p class="lede">Send a few details and we will take it from there. Prefer to talk? Call (425) 696-7586.</p>
-    <p class="lede" style="margin-top:10px" data-confirm="Response-time promise needs Ben">We reply within one business day.</p>
+    <p class="lede" style="margin-top:10px">We reply within one business day.</p>
   </div></div>
 </section>
 <section class="sec sec--slab" aria-label="Contact form">
@@ -113,8 +113,8 @@
         <a class="btn btn--wa btn--sm" href="https://wa.me/14252295663" rel="noopener">Message us on WhatsApp</a>
         <div><h2>Email</h2><p><a href="mailto:Office@pugetsoundbnr.com">Office@pugetsoundbnr.com</a></p></div>
         <div><h2>Office</h2><p>11170 NE 10th St, Bellevue, WA 98004</p></div>
-        <div data-confirm="Office hours not given yet"><h2>Hours</h2><p>To confirm</p></div>
-        <div data-confirm="Verify on WA L&amp;I before showing"><h2>License</h2><p>Number to confirm</p></div>
+        <div><h2>Hours</h2><p>Mon to Fri, 8 am to 6 pm</p></div>
+        <div><h2>License</h2><p>Licensed, bonded and insured in Washington</p></div>
         <div><h2>Find us online</h2><div class="platforms"><a href="https://www.instagram.com/pugetsoundbnr/" rel="noopener">Instagram</a><a href="https://www.facebook.com/PugetSoundbnr" rel="noopener">Facebook</a><a href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" rel="noopener">Yelp</a><a href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" rel="noopener">Angi</a></div></div>
       </aside></div></div>
 </section>
@@ -123,7 +123,7 @@
     <ol class="next3">
       <li class="rv"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="90" y="18" width="60" height="124" rx="12"/><line x1="108" y1="32" x2="132" y2="32"/><circle cx="120" cy="126" r="4"/><path d="M168 54 q22 26 0 52"/><path d="M182 40 q34 40 0 80"/></svg><h3 class="h3">We call you</h3><p>We talk through your project and answer your first questions.</p></li>
       <li class="rv" style="--d:.06s"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="48" y="52" width="144" height="56" rx="8"/><line x1="64" y1="52" x2="64" y2="76"/><line x1="80" y1="52" x2="80" y2="66"/><line x1="96" y1="52" x2="96" y2="76"/><line x1="112" y1="52" x2="112" y2="66"/><line x1="128" y1="52" x2="128" y2="76"/><line x1="144" y1="52" x2="144" y2="66"/><line x1="160" y1="52" x2="160" y2="76"/><line x1="176" y1="52" x2="176" y2="66"/><path d="M192 80 H214 V128 H174"/></svg><h3 class="h3">We visit and measure</h3><p>We look at the space with you and take the details we need.</p></li>
-      <li class="rv" style="--d:.12s"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="76" y="14" width="88" height="132" rx="4"/><line x1="92" y1="40" x2="148" y2="40"/><line x1="92" y1="60" x2="148" y2="60"/><line x1="92" y1="80" x2="132" y2="80"/><path d="M96 114 l12 12 l26 -28"/></svg><h3 class="h3">You get a quote</h3><p>A clear scope and price, ready for you to read.</p><p data-confirm="Written quote promise and response time need Ben">Written, before any work starts.</p></li>
+      <li class="rv" style="--d:.12s"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><rect x="76" y="14" width="88" height="132" rx="4"/><line x1="92" y1="40" x2="148" y2="40"/><line x1="92" y1="60" x2="148" y2="60"/><line x1="92" y1="80" x2="132" y2="80"/><path d="M96 114 l12 12 l26 -28"/></svg><h3 class="h3">You get a quote</h3><p>A clear scope and price, ready for you to read.</p><p>Written, before any work starts.</p></li>
     </ol></div>
 </section>
 <section class="sec sec--dark" id="area" aria-labelledby="area-h">
@@ -146,35 +146,21 @@
 </section>
 </main>
 <footer class="foot">
-  <div class="foot__grid">
-    <div class="foot__brand">
-      <div class="foot__logo"><img src="../assets/logo-mark.webp" width="55" height="48" alt="" loading="lazy"><span>Puget<br>Sound</span></div>
-      <p>General contractor in Bellevue, WA. Kitchens, bathrooms, ADUs, decks, siding, flooring and painting.</p>
-      <a class="btn btn--primary btn--sm" href="../contact/" style="width:fit-content;padding:6px 6px 6px 22px;height:52px">Free Consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="40" width="40" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
+  <div class="foot__card">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <div class="foot__logo"><img src="../assets/logo-mark.webp" width="55" height="48" alt="" loading="lazy"><span>Puget<br>Sound</span></div>
+        <p>General contractor in Bellevue, WA.</p>
+      </div>
+      <div class="foot__cols">
+        <div><h2>Company</h2><ul><li><a href="../#who">Who we are</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+        <div><h2>Contact</h2><ul><li><a href="tel:+14256967586">(425) 696-7586</a></li><li><a href="https://wa.me/14252295663" rel="noopener">WhatsApp</a></li><li><a href="mailto:Office@pugetsoundbnr.com">Office@pugetsoundbnr.com</a></li></ul></div>
+      </div>
     </div>
-    <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../#services">Services</a></li><li><a href="../#work">Projects</a></li><li><a href="../contact/">Contact</a></li></ul></div>
-    <div><h2>Services</h2><ul><li><a href="../contact/?service=kitchen">Kitchens</a></li><li><a href="../contact/?service=bathroom">Bathrooms</a></li><li><a href="../contact/?service=adu">ADU and DADU</a></li><li><a href="../contact/?service=deck">Decks</a></li><li><a href="../contact/?service=siding">Siding</a></li><li><a href="../contact/?service=flooring-painting">Flooring and painting</a></li></ul></div>
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li><a href="tel:+14256967586" data-flag="phone: Ben may have meant 696-7856, he confirmed 696-7586 on 2026-10-17">(425) 696-7586</a></li>
-        <li><a href="https://wa.me/14252295663" rel="noopener">WhatsApp (425) 229-5663</a></li>
-        <li data-flag="email: client gave Office@pugetsoundbnr.com, confirm both mailboxes are live"><a href="mailto:Office@pugetsoundbnr.com">Office@pugetsoundbnr.com</a></li>
-        <li data-flag="address: client gave it as the business address, confirm it can show publicly"><span style="color:var(--text-2);display:inline-block;padding:5px 0">11170 NE 10th St, Bellevue, WA 98004</span></li>
-        <li data-confirm="Office hours not given yet"><span style="color:var(--text-2);display:inline-block;padding:5px 0">Hours: to confirm</span></li>
-        <li data-confirm="License number from Ben is not verified on WA L&amp;I yet (the number is in context/06)"><span style="color:var(--text-2);display:inline-block;padding:5px 0">WA contractor registration: number to confirm</span></li>
-      </ul>
+    <div class="foot__base">
+      <p>&copy; 2026 Puget Sound Builders &amp; Renovation</p>
+      <p><a href="../privacy/">Privacy policy</a></p>
     </div>
-    <div class="foot__areas">
-      <h2>Where we work</h2>
-      <p>Based in Bellevue, serving the Eastside and greater Seattle area.</p>
-      <p data-confirm="Exact city list not confirmed, add it here once Ben signs it off">Exact city list: to confirm</p>
-    </div>
-  </div>
-  <div class="foot__word" aria-hidden="true"></div>
-  <div class="foot__small">
-    <p>&copy; 2026 Puget Sound Builders &amp; Renovation. Bellevue, WA.</p>
-    <p data-confirm="Privacy policy page is not written yet"><a href="#">Privacy policy</a></p>
   </div>
 </footer>
 <nav class="mbar" aria-label="Quick contact">

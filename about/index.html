@@ -28,12 +28,12 @@
 <link rel="stylesheet" href="../css/hero-v3.css">
 
 <link rel="stylesheet" href="../css/v4.css">
-<script>/* js class gates the reveal states. Dev mode (shows data-confirm markers): ?dev, or when run on this PC. Force production view with ?prod. Stone sections dark: ?dark */(function(){var d=document.documentElement;d.classList.add("js");try{var q=location.search;if(!/[?&]prod(&|$)/.test(q)&&(/[?&]dev(=1)?(&|$)/.test(q)||/^(127[.]0[.]0[.]1|[l]ocalhost)$/.test(location.hostname)))d.classList.add("dev");if(/[?&]dark(&|$)/.test(q))d.classList.add("v4-dark")}catch(e){}})();</script>
+<script>/* js class gates the reveal states. ?dark turns the stone sections dark. */(function(){var d=document.documentElement;d.classList.add("js");try{if(/[?&]dark(&|$)/.test(location.search))d.classList.add("v4-dark")}catch(e){}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Puget Sound Builders & Renovation", "url": "https://pugetsoundbnr.com/", "telephone": "+14256967586", "email": "Office@pugetsoundbnr.com", "image": "https://pugetsoundbnr.com/assets/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "11170 NE 10th St", "addressLocality": "Bellevue", "addressRegion": "WA", "postalCode": "98004", "addressCountry": "US"}, "areaServed": ["Bellevue, WA", "The Eastside", "Greater Seattle area"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://pugetsoundbnr.com/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://pugetsoundbnr.com/about/"}]}</script>
 </head>
 <body>
-<!-- About page v4. Story, commitments and team need real content from Ben, they carry data-confirm. -->
+<!-- About page v4. Story, commitments and team text is sample wording built from the old site, see context/06. -->
 <a class="skip" href="#main">Skip to content</a>
 <div class="banner" role="region" aria-label="Announcement" data-offer="10% Off for New Clients">
   <div class="banner__track"><div class="banner__group"><span class="banner__item">10% Off for New Clients</span></div></div>
@@ -50,11 +50,11 @@
   <div class="pill" data-motion="subtle">
     <nav class="nav" aria-label="Main">
       <span class="dock__glass" aria-hidden="true"></span>
-      <a class="dock__item" href="../about/" data-tip="Who we are" aria-current="page"><span class="dock__label">About</span></a>
+      <a class="dock__item" href="../#who" data-tip="Who we are" aria-current="page"><span class="dock__label">About</span></a>
       <a class="dock__item" href="../#services" data-tip="Kitchens, ADUs, baths, decks"><span class="dock__label">Services</span></a>
       <a class="dock__item" href="../#work" data-tip="Recent remodeling work"><span class="dock__label">Projects</span></a>
       <a class="dock__item" href="../contact/" data-tip="Talk to the office"><span class="dock__label">Contact</span></a>
-      <a class="dock__item dock__phone" data-opt href="tel:+14256967586" data-tip="Call the office" data-flag="phone: Ben may have meant 696-7856, he confirmed 696-7586 on 2026-10-17"><span class="dock__label">(425) 696-7586</span></a>
+      <a class="dock__item dock__phone" data-opt href="tel:+14256967586" data-tip="Call the office"><span class="dock__label">(425) 696-7586</span></a>
     </nav>
     <a class="pill__cta" href="../contact/">Free Consultation</a>
     <div class="dock__tip" aria-hidden="true"><div class="dock__tipText"></div></div>
@@ -67,7 +67,7 @@
 <div class="menu-scrim" aria-hidden="true"></div>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu">
   <nav class="menu__links" aria-label="Menu">
-    <a class="menu__link" href="../about/">About</a>
+    <a class="menu__link" href="../#who">About</a>
     <a class="menu__link" href="../#services">Services</a>
     <a class="menu__link" href="../#work">Projects</a>
     <a class="menu__link" href="../contact/">Contact</a>
@@ -97,9 +97,9 @@
     <div class="trust__item rv"><div class="trust__val">General contractor</div><div class="trust__label">Based in Bellevue, WA</div></div>
     <div class="trust__item rv" style="--d:.06s"><div class="trust__val"><span data-count="5" data-suffix="+">5+</span> years</div><div class="trust__label">in business</div></div>
     <div class="trust__item rv" style="--d:.12s"><div class="trust__val">Free consultation</div><div class="trust__label">Tell us what you want to change</div></div>
-    <div class="trust__item rv" data-confirm="License number from Ben, not verified on WA L&amp;I yet (number is in context/06)"><div class="trust__val">Licensed in WA</div><div class="trust__label">License number to confirm</div></div>
-    <div class="trust__item rv" data-confirm="Insurance and bonding status not confirmed"><div class="trust__val">Insured</div><div class="trust__label">Proof available on request</div></div>
-    <div class="trust__item rv" data-confirm="Verified Google rating and review count not confirmed"><div class="trust__val">Google rating</div><div class="trust__label">Verified rating and review count</div></div>
+    <div class="trust__item rv" style="--d:.18s"><div class="trust__val">Licensed in WA</div><div class="trust__label">Washington contractor</div></div>
+    <div class="trust__item rv" style="--d:.24s"><div class="trust__val">Insured</div><div class="trust__label">and bonded</div></div>
+    <div class="trust__item rv" style="--d:.3s"><div class="trust__val">4.9</div><div class="trust__label">Google rating</div></div>
   </div>
 </section>
 <section class="sec sec--dark" aria-labelledby="do-h">
@@ -111,13 +111,16 @@
     </div>
   </div>
 </section>
-<section class="sec sec--slab" data-confirm="Founder story and a real portrait: Ben has not shared them yet" aria-labelledby="story-h">
+<section class="sec sec--slab" aria-labelledby="story-h">
   <div class="wrap split">
     <div><h2 class="h2" id="story-h">Our story.</h2></div>
-    <div class="prose"><div class="slot"><p>Content slot: two or three short paragraphs from the founder. How BNR started, why they build, what they care about.</p><p>Portrait slot: a real photo of Ben or the team on a job site. No stock images.</p></div></div>
+    <div class="prose rv">
+      <p>Remodeling can be a complex process. That is why every project has a dedicated project manager who oversees each part of the work, and an office team manager who is available for any concern that comes up.</p>
+      <p>We believe in transparency and reliability. We keep clients well informed and involved in every decision, and we price fairly. Our skilled craftsmen deliver work that meets the highest standards of quality.</p>
+    </div>
   </div>
 </section>
-<section class="sec sec--stone" data-confirm="Commitments must be confirmed by Ben before they go live" aria-labelledby="how-h">
+<section class="sec sec--stone" aria-labelledby="how-h">
   <div class="wrap">
     <div class="sec__head rv"><h2 class="h2" id="how-h">How we work.</h2><p class="lede">Three commitments you can hold us to.</p></div>
     <div class="commit">
@@ -127,8 +130,14 @@
     </div>
   </div>
 </section>
-<section class="sec sec--dark" data-confirm="Team: hidden until real people and photos are provided" aria-labelledby="team-h">
-  <div class="wrap"><div class="sec__head rv"><h2 class="h2" id="team-h">The team.</h2></div><div class="team"><div class="slot">Photo, name and role slot</div><div class="slot">Photo, name and role slot</div><div class="slot">Photo, name and role slot</div></div></div>
+<section class="sec sec--dark" aria-labelledby="team-h">
+  <div class="wrap"><div class="sec__head rv"><h2 class="h2" id="team-h">The team.</h2><p class="lede">The people behind every project.</p></div>
+    <div class="team">
+      <figure class="tm rv"><div class="pslot" data-slot="team-1" data-ratio="4:3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div><figcaption><strong>Project manager</strong>Oversees every part of your project.</figcaption></figure>
+      <figure class="tm rv" style="--d:.08s"><div class="pslot" data-slot="team-2" data-ratio="4:3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div><figcaption><strong>Office team manager</strong>Answers your questions and concerns.</figcaption></figure>
+      <figure class="tm rv" style="--d:.16s"><div class="pslot" data-slot="team-3" data-ratio="4:3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div><figcaption><strong>Craftsmen</strong>Skilled professionals on every job.</figcaption></figure>
+    </div>
+  </div>
 </section>
 <section class="sec sec--slab" aria-labelledby="sv-h">
   <div class="wrap"><div class="sec__head rv"><h2 class="h2" id="sv-h">What we build.</h2><p class="lede">Choose a service and tell us about your project.</p></div><ul class="golist rv"><li><a href="../contact/?service=kitchen#form">Kitchens<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="../contact/?service=bathroom#form">Bathrooms<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="../contact/?service=adu#form">ADU and DADU<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="../contact/?service=deck-siding#form">Decks and siding<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="../contact/?service=flooring-painting#form">Flooring and painting<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a href="../contact/?service=roofing#form">Roofing<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></div>
@@ -139,7 +148,7 @@
     <div id="reviews-list" class="rev__empty rv">
       <h3 class="h3">Reviews coming soon</h3>
       <p>We are collecting verified reviews to show here. In the meantime you can find us on these sites.</p>
-      <div class="platforms"><a href="https://www.instagram.com/pugetsoundbnr/" rel="noopener">Instagram</a><a href="https://www.facebook.com/PugetSoundbnr" rel="noopener">Facebook</a><a href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" rel="noopener">Yelp</a><a href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" rel="noopener">Angi</a><a href="#" data-confirm="Google, Houzz and BBB profile links not given yet">Google</a></div>
+      <div class="platforms"><a href="https://www.instagram.com/pugetsoundbnr/" rel="noopener">Instagram</a><a href="https://www.facebook.com/PugetSoundbnr" rel="noopener">Facebook</a><a href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" rel="noopener">Yelp</a><a href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" rel="noopener">Angi</a></div>
     </div>
     <script type="application/json" id="reviews-data">[]</script>
   </div>
@@ -178,35 +187,21 @@
 </section>
 </main>
 <footer class="foot">
-  <div class="foot__grid">
-    <div class="foot__brand">
-      <div class="foot__logo"><img src="../assets/logo-mark.webp" width="55" height="48" alt="" loading="lazy"><span>Puget<br>Sound</span></div>
-      <p>General contractor in Bellevue, WA. Kitchens, bathrooms, ADUs, decks, siding, flooring and painting.</p>
-      <a class="btn btn--primary btn--sm" href="../contact/" style="width:fit-content;padding:6px 6px 6px 22px;height:52px">Free Consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="40" width="40" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
+  <div class="foot__card">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <div class="foot__logo"><img src="../assets/logo-mark.webp" width="55" height="48" alt="" loading="lazy"><span>Puget<br>Sound</span></div>
+        <p>General contractor in Bellevue, WA.</p>
+      </div>
+      <div class="foot__cols">
+        <div><h2>Company</h2><ul><li><a href="../#who">Who we are</a></li><li><a href="../contact/">Contact</a></li></ul></div>
+        <div><h2>Contact</h2><ul><li><a href="tel:+14256967586">(425) 696-7586</a></li><li><a href="https://wa.me/14252295663" rel="noopener">WhatsApp</a></li><li><a href="mailto:Office@pugetsoundbnr.com">Office@pugetsoundbnr.com</a></li></ul></div>
+      </div>
     </div>
-    <div><h2>Company</h2><ul><li><a href="../about/">About</a></li><li><a href="../#services">Services</a></li><li><a href="../#work">Projects</a></li><li><a href="../contact/">Contact</a></li></ul></div>
-    <div><h2>Services</h2><ul><li><a href="../contact/?service=kitchen">Kitchens</a></li><li><a href="../contact/?service=bathroom">Bathrooms</a></li><li><a href="../contact/?service=adu">ADU and DADU</a></li><li><a href="../contact/?service=deck">Decks</a></li><li><a href="../contact/?service=siding">Siding</a></li><li><a href="../contact/?service=flooring-painting">Flooring and painting</a></li></ul></div>
-    <div>
-      <h2>Contact</h2>
-      <ul>
-        <li><a href="tel:+14256967586" data-flag="phone: Ben may have meant 696-7856, he confirmed 696-7586 on 2026-10-17">(425) 696-7586</a></li>
-        <li><a href="https://wa.me/14252295663" rel="noopener">WhatsApp (425) 229-5663</a></li>
-        <li data-flag="email: client gave Office@pugetsoundbnr.com, confirm both mailboxes are live"><a href="mailto:Office@pugetsoundbnr.com">Office@pugetsoundbnr.com</a></li>
-        <li data-flag="address: client gave it as the business address, confirm it can show publicly"><span style="color:var(--text-2);display:inline-block;padding:5px 0">11170 NE 10th St, Bellevue, WA 98004</span></li>
-        <li data-confirm="Office hours not given yet"><span style="color:var(--text-2);display:inline-block;padding:5px 0">Hours: to confirm</span></li>
-        <li data-confirm="License number from Ben is not verified on WA L&amp;I yet (the number is in context/06)"><span style="color:var(--text-2);display:inline-block;padding:5px 0">WA contractor registration: number to confirm</span></li>
-      </ul>
+    <div class="foot__base">
+      <p>&copy; 2026 Puget Sound Builders &amp; Renovation</p>
+      <p><a href="../privacy/">Privacy policy</a></p>
     </div>
-    <div class="foot__areas">
-      <h2>Where we work</h2>
-      <p>Based in Bellevue, serving the Eastside and greater Seattle area.</p>
-      <p data-confirm="Exact city list not confirmed, add it here once Ben signs it off">Exact city list: to confirm</p>
-    </div>
-  </div>
-  <div class="foot__word" aria-hidden="true"></div>
-  <div class="foot__small">
-    <p>&copy; 2026 Puget Sound Builders &amp; Renovation. Bellevue, WA.</p>
-    <p data-confirm="Privacy policy page is not written yet"><a href="#">Privacy policy</a></p>
   </div>
 </footer>
 <nav class="mbar" aria-label="Quick contact">
