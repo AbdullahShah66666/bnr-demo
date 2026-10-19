@@ -1,4 +1,4 @@
-/* Services (#services): refined cards. Vanilla JS, no library. Effects are switched by data-fx on the section.
+/* Services (#services): photo-led bento. Vanilla JS, no library. Effects are switched by data-fx on the section.
    TO ADD A PHOTO: fill the entry in SERVICE_PHOTOS (src and alt are required, focus is the crop point). No markup edit. */
 (function () {
   "use strict";
@@ -53,13 +53,32 @@
     sec.addEventListener("pointerleave", function () { if (hot) hot.classList.remove("is-spot"); hot = null; });
   }
 
-  if (v === "c" && !reduce) {
-    [].slice.call(sec.querySelectorAll(".cx__card")).forEach(function (c) {
-      var t = 0;
-      c.addEventListener("pointerenter", function (e) {
-        if (e.pointerType !== "mouse") return;
-        c.classList.remove("is-redraw"); void c.offsetWidth; c.classList.add("is-redraw");
-        clearTimeout(t); t = setTimeout(function () { c.classList.remove("is-redraw"); }, 1300);
+  if (v === "b") {
+    var rows = [].slice.call(sec.querySelectorAll(".bx__row"));
+    function reset(row) {
+      [].slice.call(row.children).forEach(function (t) { t.classList.remove("is-grown"); });
+      row.style.gridTemplateColumns = "";
+    }
+    function grow(row, tile) {
+      if (!wide.matches) return;
+      var w = row.getAttribute("data-w").split(" ").map(Number), i = [].indexOf.call(row.children, tile);
+      var nw = w.map(function (x, j) { return j === i ? x * 1.5 : x * 0.8; });
+      row.style.gridTemplateColumns = nw.map(function (x) { return "minmax(0," + x + "fr)"; }).join(" ");
+      [].slice.call(row.children).forEach(function (t) { t.classList.toggle("is-grown", t === tile); });
+    }
+    rows.forEach(function (row) {
+      [].slice.call(row.children).forEach(function (t) {
+        t.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") grow(row, t); });
+        t.addEventListener("focusin", function () { grow(row, t); });
+      });
+      row.addEventListener("pointerleave", function () { reset(row); });
+      row.addEventListener("focusout", function (e) { if (!row.contains(e.relatedTarget)) reset(row); });
+    });
+    wide.addEventListener ? wide.addEventListener("change", function () { rows.forEach(reset); }) : 0;
+    [].slice.call(sec.querySelectorAll(".bx__tg")).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = b.closest(".bx__tile"), on = t.classList.toggle("is-open");
+        b.setAttribute("aria-expanded", on ? "true" : "false"); b.textContent = on ? "Less" : "More";
       });
     });
   }
