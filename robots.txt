@@ -1,2 +1,5 @@
 User-agent: *
 Disallow: /
+
+# Demo site: crawlers are blocked. At launch, remove the Disallow line above and the noindex meta and header.
+Sitemap: https://pugetsoundbnr.com/sitemap.xml

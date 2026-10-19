@@ -118,24 +118,6 @@
     window.addEventListener("load", layout);
   })();
 
-  /* ---------- process: the line fills and the house goes up one stage per step ---------- */
-  (function process() {
-    var list = $(".steps"), house = $(".house");
-    if (!list || !house) return;
-    var steps = $$(".step", list);
-    function upd() {
-      var r = list.getBoundingClientRect(), line = window.innerHeight * 0.55;
-      list.style.setProperty("--p", clamp((line - r.top) / r.height, 0, 1).toFixed(3));
-      var stage = 1;
-      steps.forEach(function (s, i) { var on = s.getBoundingClientRect().top < line; s.classList.toggle("is-on", on); if (on) stage = i + 1; });
-      house.setAttribute("data-stage", String(stage));
-      $$(".frames img").forEach(function (im, i) { im.classList.toggle("is-on", i === stage - 1); });
-      var cap = $(".proc__cap"); if (cap) cap.textContent = cap.getAttribute("data-s" + stage) || "";
-    }
-    window.addEventListener("scroll", function () { requestAnimationFrame(upd); }, { passive: true });
-    window.addEventListener("resize", upd); upd();
-  })();
-
   /* ---------- service area: the list and the pins light each other ---------- */
   (function area() {
     var lis = $$(".cities li[data-city]"), pins = $$(".map .pin[data-city]");
@@ -155,11 +137,15 @@
     var items = []; try { items = JSON.parse(dataEl.textContent); } catch (e) { return; }
     if (!items.length) return;
     host.textContent = ""; host.className = "rev";
-    items.slice(0, 3).forEach(function (r) {
+    var STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7L10 1.6Z" fill="currentColor"/></svg>';
+    items.slice(0, 3).forEach(function (r) { /* each review: { name, city, text, stars } */
       var c = document.createElement("figure"); c.className = "rcard"; c.style.margin = "0";
+      var n = Math.max(1, Math.min(5, parseInt(r.stars, 10) || 5));
+      var st = document.createElement("span"); st.className = "stars"; st.setAttribute("role", "img"); st.setAttribute("aria-label", n + " out of 5 stars");
+      st.innerHTML = new Array(n + 1).join(STAR);
       var q = document.createElement("blockquote"); q.textContent = r.text;
-      var ci = document.createElement("cite"); ci.textContent = r.name + (r.source ? ", " + r.source : "");
-      c.appendChild(q); c.appendChild(ci); host.appendChild(c);
+      var ci = document.createElement("cite"); ci.textContent = r.name + (r.city ? ", " + r.city : "");
+      c.appendChild(st); c.appendChild(q); c.appendChild(ci); host.appendChild(c);
     });
   })();
 
@@ -167,7 +153,8 @@
   $$(".form[data-form]").forEach(function (form) {
     var fields = $$("[data-req], [data-kind]", form);
     var qs = new URLSearchParams(location.search), svc = qs.get("service"), sel = $('select[name="service"]', form);
-    if (svc && sel) { var opt = $$("option", sel).filter(function (o) { return o.value === svc; })[0]; if (opt) sel.value = svc; }
+    var alias = { deck: "deck-siding", siding: "deck-siding" }; /* the Contact page still has one Deck or siding choice */
+    if (svc && sel) { var opt = $$("option", sel).filter(function (o) { return o.value === svc || o.value === alias[svc]; })[0]; if (opt) sel.value = opt.value; }
     function check(el) {
       var v = (el.value || "").trim(), kind = el.getAttribute("data-kind"), msg = "";
       if (el.hasAttribute("data-req") && !v) msg = "Please fill this in.";
@@ -201,6 +188,11 @@
         .then(function (r) { if (!r.ok) throw new Error("bad"); done(true); })
         .catch(function () { if (btn) btn.disabled = false; var s = $(".form__fail", form); if (s) { s.hidden = false; s.focus(); } });
     });
+  });
+
+  /* ---------- "Ask about your ADU" (and any link with data-service) pre-selects the project type in the closing form ---------- */
+  $$("[data-service]").forEach(function (a) {
+    a.addEventListener("click", function () { var s = $('.fin select[name="service"]'); if (s) s.value = a.getAttribute("data-service"); });
   });
 
   /* ---------- phone action bar: appears once the hero is behind you (landing) or after a short scroll (other pages) ---------- */

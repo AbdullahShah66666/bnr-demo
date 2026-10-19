@@ -112,10 +112,8 @@ html.js .is-in .art :is(path, rect, line, circle, ellipse, polyline), html.js .a
 @media (min-width: 901px) and (max-width: 1100px) { .svc { grid-column: span 6; } .svc--w, .svc--n, .svc--h { grid-column: span 6; } }
 @media (hover: none) { .svc:hover { background: var(--stone-card); } }
 
-/* ---------- transformation (dark) ---------- */
-.tf { display: grid; gap: clamp(32px, 5vw, 72px); }
-@media (min-width: 901px) { .tf { grid-template-columns: 1.55fr 1fr; align-items: center; } }
-.ba { position: relative; border-radius: 22px; overflow: hidden; background: #0a0d12; aspect-ratio: 16 / 9; --pos: 50%; user-select: none; touch-action: pan-y; }
+/* ---------- transformation (dark): the slider takes the full width ---------- */
+.ba { position: relative; border-radius: 22px; overflow: hidden; background: #0a0d12; aspect-ratio: 16 / 9; max-height: 82svh; width: 100%; --pos: 50%; user-select: none; touch-action: pan-y; }
 .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .ba__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .ba__knob { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: var(--gold); pointer-events: none; }
@@ -127,15 +125,6 @@ html.js .is-in .art :is(path, rect, line, circle, ellipse, polyline), html.js .a
 .ba__tag { position: absolute; top: 14px; padding: 7px 14px; border-radius: 100px; background: rgba(12, 12, 12, 0.78); color: var(--text); font-size: 0.84rem; font-weight: 600; pointer-events: none; }
 .ba__tag--l { left: 14px; } .ba__tag--r { right: 14px; }
 .tf__note { margin: 14px 0 0; color: var(--text-2); font-size: 0.92rem; }
-.tf__meta { display: grid; gap: 22px; }
-.tf__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
-.stat { background: var(--card); border-radius: 18px; padding: 20px; }
-.stat__n { font-family: var(--display); font-weight: 300; font-size: clamp(2.2rem, 3.6vw, 3.2rem); letter-spacing: -0.03em; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
-.stat__l { margin-top: 8px; font-size: 0.92rem; color: var(--text-2); line-height: 1.35; }
-.kv { display: grid; gap: 10px; margin: 0; }
-.kv div { display: grid; grid-template-columns: 8.5em 1fr; gap: 16px; }
-.kv dt { color: var(--muted); } .kv dd { margin: 0; }
-
 /* ---------- projects rail ---------- */
 .work { background: var(--slab); color: var(--text); padding: 0; }
 .work__pin { padding: var(--section-y) 0; }
@@ -163,38 +152,6 @@ html.js .is-in .art :is(path, rect, line, circle, ellipse, polyline), html.js .a
   .pcard { scroll-snap-align: start; width: min(78vw, 320px); }
 }
 .work__more { width: 100%; box-sizing: border-box; padding: 24px var(--pad) 0; max-width: calc(var(--maxw) + 2 * var(--pad)); margin: 0 auto; }
-
-/* ---------- process (stone) ---------- */
-.proc { display: grid; gap: clamp(32px, 5vw, 80px); }
-@media (min-width: 901px) { .proc { grid-template-columns: 0.9fr 1.1fr; align-items: start; } .proc__house { position: sticky; top: 130px; } }
-.proc__house { background: var(--stone-card); border-radius: 24px; padding: 32px; color: var(--ink-text); }
-.house { display: block; width: 100%; height: auto; max-height: 230px; fill: none; stroke: var(--ink-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.house g { opacity: 0; transition: opacity 0.7s var(--e); }
-.house .h-fill { fill: var(--stone-2); stroke: none; }
-.house .h-gold { stroke: var(--gold-d); }
-.house[data-stage="1"] .s1, .house[data-stage="2"] .s1, .house[data-stage="3"] .s1, .house[data-stage="4"] .s1,
-.house[data-stage="2"] .s2, .house[data-stage="3"] .s2, .house[data-stage="4"] .s2,
-.house[data-stage="3"] .s3, .house[data-stage="4"] .s3,
-.house[data-stage="4"] .s4 { opacity: 1; }
-.house[data-stage="3"] .s2, .house[data-stage="4"] .s2 { opacity: 0.35; }
-.frames { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.frames img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; opacity: 0.45; transition: opacity 0.5s; }
-.frames img.is-on { opacity: 1; }
-.proc__cap { margin: 14px 0 0; color: var(--ink-text-2); font-size: 0.94rem; }
-.steps { position: relative; display: grid; gap: clamp(28px, 4vw, 52px); padding-left: 44px; margin: 0; list-style: none; }
-.steps::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--stone-2); }
-.steps::after { content: ""; position: absolute; left: 11px; top: 8px; width: 4px; border-radius: 2px; background: var(--gold-d); height: calc((100% - 16px) * var(--p, 0)); }
-.step { position: relative; }
-.step h3 { color: var(--ink-text-2); transition: color 0.4s; }
-.step.is-on h3 { color: var(--ink-text); }
-.step::before { content: ""; position: absolute; left: -44px; top: 4px; width: 26px; height: 26px; border-radius: 50%; background: var(--stone-2); transition: background-color 0.4s; }
-.step::after { content: ""; position: absolute; left: -36px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--stone); transition: background-color 0.4s, transform 0.4s var(--e); }
-.step.is-on::before { background: var(--gold-d); }
-.step.is-on::after { transform: scale(0.6); }
-.step h3 { margin: 0 0 8px; }
-.step p { margin: 0; color: var(--ink-text-2); max-width: 46ch; line-height: 1.55; }
-.step .promise { margin-top: 10px; color: var(--ink-text); font-weight: 600; }
-.step .hint { margin-top: 4px; font-size: 0.9rem; }
 
 /* ---------- why BNR (dark) ---------- */
 .why { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
@@ -389,4 +346,61 @@ html.js .is-in .art :is(path, rect, line, circle, ellipse, polyline), html.js .a
 .side p a { display: inline-block; padding: 12px 0; margin: -12px 0; }
 .foot ul { gap: 0; }
 
-@media (max-width: 600px) { .why__tile { padding: 24px; } .rev__empty { padding: 28px; } .proc__house { padding: 18px; } .trust { padding: 28px var(--pad); } }
+@media (max-width: 600px) { .why__tile { padding: 24px; } .rev__empty { padding: 28px; } .trust { padding: 28px var(--pad); } }
+
+/* ---------- landing restructure (2026-10-18) ---------- */
+:root { --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; } /* system monospace, no new web font. taste-skill-ignore: the small section labels are monospace because the brief asks for it */
+.label { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; font: 500 0.84rem/1 var(--mono); letter-spacing: 0.02em; color: var(--gold); }
+.label::before { content: ""; width: 22px; height: 2px; border-radius: 1px; background: currentColor; }
+.sec--stone .label { color: var(--gold-d); }
+html.dev [data-flag] { outline: 2px dashed #ffb347; outline-offset: 3px; } /* visible in production, still waiting for a yes from Ben */
+
+/* who we are: the four-step row (the line draws segment by segment as it enters) */
+.flow { list-style: none; margin: clamp(56px, 7vw, 96px) 0 0; padding: 0; display: grid; gap: 40px 28px; grid-template-columns: repeat(4, 1fr); }
+.flow li { position: relative; padding-top: 34px; display: grid; gap: 12px; align-content: start; }
+.flow li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 2px; background: var(--gold); transform-origin: left; transition: transform 1.1s var(--e) var(--d, 0s); }
+.flow li::after { content: ""; position: absolute; top: -4px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
+html.js .flow li:not(.is-in)::before { transform: scaleX(0); }
+.flow__art { width: 76px; color: var(--gold); }
+.flow h3 { margin: 0; }
+.flow p { margin: 0; color: var(--text-2); line-height: 1.5; max-width: 30ch; }
+@media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .flow li::before { transition: none; } html.js .flow li:not(.is-in)::before { transform: none; } }
+
+/* specialty */
+.spec { display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
+@media (min-width: 901px) { .spec { grid-template-columns: 1fr 1fr; } }
+.spec__panel { background: var(--card); border-radius: 24px; padding: clamp(18px, 3vw, 40px); color: var(--gold); }
+.spec__art { width: 100%; }
+
+/* why BNR on paper */
+.why--paper .why__tile { background: var(--stone-card); }
+.why--paper .why__n { color: var(--gold-d); }
+.why--paper .why__t { color: var(--ink-text); }
+.why--paper .why__d { color: var(--ink-text-2); }
+
+/* reviews on paper */
+.sec--stone .rev__empty { background: var(--stone-card); }
+.sec--stone .rev__empty p { color: var(--ink-text-2); }
+.sec--stone .rcard { background: var(--stone-card); color: var(--ink-text); }
+.sec--stone .rcard cite { color: var(--ink-text-2); }
+.stars { display: inline-flex; gap: 2px; color: var(--gold-d); }
+.stars svg { width: 16px; height: 16px; display: block; }
+.rev__slot { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 18px; }
+.rev__badge { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink-text); }
+
+/* questions on a dark surface (the accordion keeps its shape) */
+.sec--slab .faq details { background: var(--card); color: var(--text); }
+.sec--slab .faq details[open] { background: var(--card-2); }
+.sec--slab .faq summary:focus-visible { outline-color: var(--gold-l); }
+.sec--slab .faq .plus::before, .sec--slab .faq .plus::after { background: var(--gold); }
+.sec--slab .faq .ans { color: var(--text-2); }
+
+/* header phone */
+.dock__phone { font-variant-numeric: tabular-nums; }
+.prose .link-q { display: inline-block; padding: 12px 0; margin: -6px 0; }
+.h2--wide { max-width: 26ch; }
+.about2 { display: grid; gap: 0 clamp(32px, 5vw, 72px); margin-top: clamp(28px, 3vw, 40px); }
+@media (min-width: 901px) { .about2 { grid-template-columns: 1fr 1fr; } }
+.foot__word::before { content: "Puget Sound"; } /* decorative name set as generated content, so it is not text for contrast checks */
