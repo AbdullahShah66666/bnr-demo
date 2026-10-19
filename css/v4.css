@@ -355,19 +355,6 @@ html.js .is-in .art :is(path, rect, line, circle, ellipse, polyline), html.js .a
 .sec--stone .label { color: var(--gold-d); }
 html.dev [data-flag] { outline: 2px dashed #ffb347; outline-offset: 3px; } /* visible in production, still waiting for a yes from Ben */
 
-/* who we are: the four-step row (the line draws segment by segment as it enters) */
-.flow { list-style: none; margin: clamp(56px, 7vw, 96px) 0 0; padding: 0; display: grid; gap: 40px 28px; grid-template-columns: repeat(4, 1fr); }
-.flow li { position: relative; padding-top: 34px; display: grid; gap: 12px; align-content: start; }
-.flow li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 2px; background: var(--gold); transform-origin: left; transition: transform 1.1s var(--e) var(--d, 0s); }
-.flow li::after { content: ""; position: absolute; top: -4px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
-html.js .flow li:not(.is-in)::before { transform: scaleX(0); }
-.flow__art { width: 76px; color: var(--gold); }
-.flow h3 { margin: 0; }
-.flow p { margin: 0; color: var(--text-2); line-height: 1.5; max-width: 30ch; }
-@media (max-width: 900px) { .flow { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .flow { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .flow li::before { transition: none; } html.js .flow li:not(.is-in)::before { transform: none; } }
-
 /* specialty */
 .spec { display: grid; gap: clamp(32px, 5vw, 72px); align-items: center; }
 @media (min-width: 901px) { .spec { grid-template-columns: 1fr 1fr; } }
@@ -404,3 +391,45 @@ html.js .flow li:not(.is-in)::before { transform: scaleX(0); }
 .about2 { display: grid; gap: 0 clamp(32px, 5vw, 72px); margin-top: clamp(28px, 3vw, 40px); }
 @media (min-width: 901px) { .about2 { grid-template-columns: 1fr 1fr; } }
 .foot__word::before { content: "Puget Sound"; } /* decorative name set as generated content, so it is not text for contrast checks */
+
+/* who we are: step list and one photo slot (.pslot is the reusable empty photo frame) */
+.aboutx { display: grid; gap: clamp(32px, 5vw, 72px); margin-top: clamp(48px, 6vw, 88px); }
+@media (min-width: 901px) { .aboutx { grid-template-columns: 1.1fr 0.9fr; align-items: start; } .aboutx .srows { align-self: center; } }
+@media (max-width: 900px) { .aboutx .pslot { order: -1; aspect-ratio: 4 / 3; width: 100%; } }
+.srows { list-style: none; margin: 0; padding: 0; }
+.srow { position: relative; }
+.srow::before, .srow::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+.srow::after { background: var(--card-2); }
+.srow::before { background: var(--gold); z-index: 1; transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--e); }
+.srow.is-on::before { transform: scaleX(1); }
+.srow__h { margin: 0; font: inherit; }
+.srow__btn { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 18px; width: 100%; min-height: 44px; padding: 22px 0; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.srow__btn:focus-visible { outline: 2px solid var(--gold-l); outline-offset: 2px; }
+.srow__n { font: 500 0.84rem/1 var(--mono); color: var(--gold); }
+.srow__art { width: 54px; color: var(--gold); }
+.srow__t { font-family: var(--display); font-weight: 400; font-size: clamp(1.3rem, 2.1vw, 1.8rem); letter-spacing: -0.02em; line-height: 1.1; }
+.srow__chip { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #0c0c0c; display: grid; place-items: center; opacity: 0; transform: translateX(-8px); transition: opacity 0.3s, transform 0.4s var(--e); }
+.srow__chip svg { width: 16px; height: 16px; }
+.srow.is-on .srow__chip { opacity: 1; transform: none; }
+.srow__panel { padding: 0 0 24px 72px; color: var(--text-2); line-height: 1.55; max-width: 52ch; }
+.srow__panel p { margin: 0; }
+html.js .srow:not(.is-on) .srow__panel { display: none; }
+.pslot { position: relative; margin: 0; background: #151515; overflow: hidden; border-radius: 4px; aspect-ratio: 4 / 5; width: min(100%, calc(78svh * 0.8)); margin-left: auto; }
+.pslot::before { content: ""; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23d4af37' stroke-opacity='.07'/%3E%3C/svg%3E"); } /* faint blueprint grid */
+.pslot[data-ratio="3:4"] { aspect-ratio: 3 / 4; width: min(100%, calc(78svh * 0.75)); }
+.pslot[data-ratio="1:1"] { aspect-ratio: 1; width: min(100%, 78svh); }
+.pslot[data-ratio="4:3"] { aspect-ratio: 4 / 3; width: 100%; }
+.pslot i { position: absolute; width: 22px; height: 22px; border: 0 solid var(--gold); transition: transform 0.6s var(--e), opacity 0.4s; z-index: 2; }
+.pslot .tl { left: 14px; top: 14px; border-width: 2px 0 0 2px; transform-origin: left top; }
+.pslot .tr { right: 14px; top: 14px; border-width: 2px 2px 0 0; transform-origin: right top; }
+.pslot .bl { left: 14px; bottom: 14px; border-width: 0 0 2px 2px; transform-origin: left bottom; }
+.pslot .br { right: 14px; bottom: 14px; border-width: 0 2px 2px 0; transform-origin: right bottom; }
+html.js .pslot:not(.is-draw) i { transform: scale(0.4); opacity: 0; }
+.pslot__num { position: absolute; left: 22px; bottom: 44px; font: 500 0.84rem/1 var(--mono); color: var(--gold); }
+.pslot__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 0.6s var(--e), transform 0.8s var(--e); z-index: 1; }
+.pslot__img.is-on { opacity: 1; transform: none; }
+.pslot__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pslot__img figcaption { position: absolute; left: 22px; bottom: 22px; padding: 6px 12px; border-radius: 100px; background: rgba(12, 12, 12, 0.78); color: var(--text); font-size: 0.84rem; font-weight: 600; }
+.pslot.is-filled .pslot__num { display: none; }
+html.dev .pslot:not(.is-filled)::after { content: "slot " attr(data-slot) ", " attr(data-ratio) ", min 1600px"; position: absolute; right: 22px; top: 40px; font: 500 0.72rem/1.3 var(--mono); color: #ffb347; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .srow::before, .srow__chip, .pslot i, .pslot__img { transition: none; } .pslot__img { transform: none; } html.js .pslot:not(.is-draw) i { transform: none; opacity: 1; } }
