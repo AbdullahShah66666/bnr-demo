@@ -24,8 +24,8 @@
 /* ---------- brand lockup: two lines beside the logo mark (header). Line 1 never wraps. ---------- */
 .brand__name { display: flex; flex-direction: column; gap: 3px; white-space: nowrap; }
 .brand__name b { font-weight: 600; font-size: 1.02rem; line-height: 1.05; letter-spacing: 0.01em; }
-.brand__name small { font-size: 0.61rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); font-weight: 500; line-height: 1.1; }
-@media (max-width: 480px) { .brand__name b { font-size: 0.95rem; } .brand__name small { font-size: 0.54rem; } }
+.brand__name small { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.05em; color: rgba(255, 255, 255, 0.82); font-weight: 500; line-height: 1.1; }
+@media (max-width: 480px) { .brand__name b { font-size: 0.95rem; } .brand__name small { letter-spacing: 0.03em; } } /* the second line stays at the 13px floor */
 
 /* ---------- page shell ---------- */
 body { background: var(--ink); }
@@ -187,7 +187,7 @@ html.js .is-in .art :is(path, rect, line, circle, ellipse, polyline), html.js .a
 .foot__logo img { width: 55px; height: auto; }
 .foot__logo .lock { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; }
 .foot__logo .lock b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; line-height: 1.05; }
-.foot__logo .lock small { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); font-weight: 500; }
+.foot__logo .lock small { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); font-weight: 500; }
 .foot__cols { display: grid; gap: 24px clamp(40px, 7vw, 96px); grid-template-columns: repeat(2, auto); }
 @media (max-width: 700px) { .foot__cols { grid-template-columns: 1fr; } }
 .foot p { margin: 0; color: var(--text-2); line-height: 1.55; }
@@ -347,7 +347,7 @@ html.js .tl4:not(.is-in)::before { transform: scaleX(0); }
 .car__item { position: relative; flex: 0 0 min(78vw, 340px); aspect-ratio: 4 / 5; scroll-snap-align: center; transform: scale(0.92); opacity: 0.75; transition: transform 0.4s var(--e), opacity 0.4s var(--e); }
 .car__item.is-active, html:not(.js) .car__item { transform: none; opacity: 1; }
 .car__card { position: absolute; inset: 0; display: block; border-radius: 10px; overflow: hidden; background: #151515; color: var(--text); }
-.car__card:focus-visible { outline: 3px solid var(--gold-d); outline-offset: 3px; }
+.car__card:focus-visible { outline: 3px solid var(--ink-text); outline-offset: 3px; } /* dark ring: the card sits on stone, a brown ring vanished next to the dark panel */
 .car .pslot { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; border-radius: 0; background: linear-gradient(160deg, var(--p1, #1a1a1a), var(--p2, #121212)); } /* taste-skill-ignore: warm tonal panel for the empty photo state */
 .car .pslot[data-ratio] { aspect-ratio: auto; width: 100%; }
 .car__item:nth-child(1) .pslot { --p1: color-mix(in srgb, var(--gold) 9%, var(--card)); --p2: var(--slab); }
@@ -360,20 +360,20 @@ html.js .tl4:not(.is-in)::before { transform: scaleX(0); }
 .car--contrast .pslot { background: linear-gradient(to bottom, #7fb7e6 0%, #bfdcf0 55%, #e8d3a2 56%, #d9bf86 100%); } /* review helper only, ?contrast=1 */ /* taste-skill-ignore: review helper gradient */
 .car--contrast .pslot__ico { display: none; }
 .car__scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; z-index: 2; background: linear-gradient(to top, rgba(8, 8, 8, 0.92), rgba(8, 8, 8, 0.6) 48%, transparent); pointer-events: none; } /* taste-skill-ignore: text scrim over photos, requested in the brief */
-.car__card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26%; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 8, 8, 0.5), transparent); } /* taste-skill-ignore: top scrim keeps the number and icon readable on a light photo */
+.car__card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30%; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(8, 8, 8, 0.62), transparent); } /* taste-skill-ignore: top scrim keeps the number and icon readable on a light photo */
 .car__num { position: absolute; z-index: 3; top: 20px; left: 22px; font-family: var(--display); font-weight: 300; letter-spacing: 0.12em; font-size: 0.9rem; color: rgba(255, 255, 255, 0.88); }
 .car__ico { position: absolute; z-index: 3; top: 14px; right: 16px; width: 46px; color: var(--gold); }
 .car__ico .art { width: 100%; }
 .car__cap { position: absolute; z-index: 3; left: 22px; right: 22px; bottom: 22px; display: grid; gap: 6px; transition: opacity 0.25s; }
-.car__k { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-l); }
+.car__k { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-l); }
 .car__h { margin: 0; font-family: var(--display); font-weight: 300; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(1.6rem, 2.3vw, 2.2rem); color: #fff; }
 .car__d { color: rgba(255, 255, 255, 0.86); font-size: 0.94rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.car__view { justify-self: start; margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 100px; background: var(--gold); color: #141414; font-weight: 600; font-size: 0.86rem; }
+.car__view { justify-self: start; margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 100px; background: var(--gold); color: #141414; font-weight: 600; font-size: 0.86rem; }
 .car__view svg, .car__go svg { width: 16px; height: 16px; }
 .car__ov { display: none; }
-.car__btn { display: none; position: absolute; z-index: 5; top: calc(min(78vw, 340px) * 0.625 - 14px); width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold-d); background: transparent; color: var(--ink-text); place-items: center; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.car__btn { display: none; position: absolute; z-index: 5; top: calc(min(78vw, 340px) * 0.625 - 14px); width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold-d); background: var(--ink); color: var(--gold); place-items: center; cursor: pointer; transition: background 0.3s, color 0.3s, border-color 0.3s; }
 .car__btn svg { width: 20px; height: 20px; }
-.car__btn:hover { background: var(--gold); border-color: var(--gold); }
+.car__btn:hover { background: var(--gold); border-color: var(--gold); color: #141414; }
 .car__btn:focus-visible { outline: 3px solid var(--gold-d); outline-offset: 3px; }
 .car__prev { left: 10px; } .car__next { right: 10px; }
 .car__meta { display: grid; justify-items: center; gap: 12px; margin-top: 18px; }
@@ -404,7 +404,7 @@ html.js .tl4:not(.is-in)::before { transform: scaleX(0); }
 #services.is-stage .car__btn { display: grid; top: calc(var(--cw) * 0.625 + 12px - 24px); }
 #services.is-stage .car__prev { left: max(8px, calc(50% - var(--off) - var(--cw) * 0.41 - 68px)); }
 #services.is-stage .car__next { right: max(8px, calc(50% - var(--off) - var(--cw) * 0.41 - 68px)); }
-#services.is-stage .car__d, #services.is-stage .car__view { display: none; }
+#services.is-stage .car__item:not([data-pos="0"]) .car__d, #services.is-stage .car__item:not([data-pos="0"]) .car__view { display: none; }
 #services.is-stage .car__ov { display: grid; align-content: start; gap: 10px; position: absolute; z-index: 4; left: 0; right: 0; bottom: 0; min-height: 54%; padding: 18px 22px 20px; background: rgba(14, 14, 14, 0.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgba(212, 175, 55, 0.5); border-radius: 10px 10px 0 0; transform: translateY(101%); transition: transform 0.45s var(--e); } /* taste-skill-ignore: frosted overlay panel requested in the brief */
 @supports not (backdrop-filter: blur(1px)) { #services.is-stage .car__ov { background: rgba(14, 14, 14, 0.92); } } /* taste-skill-ignore: fallback for the frosted overlay */
 #services.is-stage .car__item[data-pos="0"] .car__card:hover .car__ov, #services.is-stage .car__item[data-pos="0"]:focus-within .car__ov { transform: none; }
