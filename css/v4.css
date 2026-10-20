@@ -350,13 +350,13 @@ html.js .tl4:not(.is-in)::before { transform: scaleX(0); }
 .car__card:focus-visible { outline: 3px solid var(--ink-text); outline-offset: 3px; } /* dark ring: the card sits on stone, a brown ring vanished next to the dark panel */
 .car .pslot { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; aspect-ratio: auto; border-radius: 0; background: linear-gradient(160deg, var(--p1, #1a1a1a), var(--p2, #121212)); } /* taste-skill-ignore: warm tonal panel for the empty photo state */
 .car .pslot[data-ratio] { aspect-ratio: auto; width: 100%; }
-.car__item:nth-child(1) .pslot { --p1: color-mix(in srgb, var(--gold) 9%, var(--card)); --p2: var(--slab); }
-.car__item:nth-child(2) .pslot { --p1: var(--card-2); --p2: var(--slab); }
-.car__item:nth-child(3) .pslot { --p1: color-mix(in srgb, var(--gold) 6%, var(--card-2)); --p2: var(--ink); }
-.car__item:nth-child(4) .pslot { --p1: var(--card); --p2: color-mix(in srgb, var(--gold) 8%, var(--slab)); }
-.car__item:nth-child(5) .pslot { --p1: color-mix(in srgb, var(--gold) 11%, var(--slab)); --p2: var(--card); }
-.car__item:nth-child(6) .pslot { --p1: var(--card-2); --p2: color-mix(in srgb, var(--gold) 6%, var(--ink)); }
-.car__item:nth-child(7) .pslot { --p1: color-mix(in srgb, var(--gold) 7%, var(--card)); --p2: var(--card-2); }
+.car__item[data-svc="kitchen"] .pslot { --p1: color-mix(in srgb, var(--gold) 9%, var(--card)); --p2: var(--slab); }
+.car__item[data-svc="bathroom"] .pslot { --p1: var(--card-2); --p2: var(--slab); }
+.car__item[data-svc="adu"] .pslot { --p1: color-mix(in srgb, var(--gold) 6%, var(--card-2)); --p2: var(--ink); }
+.car__item[data-svc="deck"] .pslot { --p1: var(--card); --p2: color-mix(in srgb, var(--gold) 8%, var(--slab)); }
+.car__item[data-svc="siding"] .pslot { --p1: color-mix(in srgb, var(--gold) 11%, var(--slab)); --p2: var(--card); }
+.car__item[data-svc="flooring"] .pslot { --p1: var(--card-2); --p2: color-mix(in srgb, var(--gold) 6%, var(--ink)); }
+.car__item[data-svc="painting"] .pslot { --p1: color-mix(in srgb, var(--gold) 7%, var(--card)); --p2: var(--card-2); }
 .car--contrast .pslot { background: linear-gradient(to bottom, #7fb7e6 0%, #bfdcf0 55%, #e8d3a2 56%, #d9bf86 100%); } /* review helper only, ?contrast=1 */ /* taste-skill-ignore: review helper gradient */
 .car--contrast .pslot__ico { display: none; }
 .car__scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; z-index: 2; background: linear-gradient(to top, rgba(8, 8, 8, 0.92), rgba(8, 8, 8, 0.6) 48%, transparent); pointer-events: none; } /* taste-skill-ignore: text scrim over photos, requested in the brief */
@@ -570,3 +570,24 @@ html.js .adu:not(.is-run) .adu__stage .pslot.is-act { clip-path: inset(100% 0 0 
   html.js .use__d, html.js .use__l li { animation: none; }
   .adu .pslot.is-act .art :is(path, rect, line, circle, ellipse, polyline) { transition: none; }
 }
+
+/* ---------- trust strip: brands and profiles (brief: context/20-trust-design-brief.md) ---------- */
+#trust.sec { padding-block: clamp(40px, 5vw, 72px); }
+.lgs__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lgs__grid { display: grid; gap: 32px 56px; }
+.lgs__l { margin: 0 0 16px; color: var(--ink-text-2); font-size: 1rem; }
+.lgs__ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lgs__c { position: relative; display: grid; place-items: center; height: 88px; padding: 0 12px; overflow: hidden; background: #f8f7f4; border-radius: 8px; transition: background 0.3s; }
+.lgs__c img { display: block; height: 32px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: opacity 0.3s; }
+.lgs__ph { font-family: var(--display); font-size: 1rem; color: var(--ink-text-2); text-align: center; }
+.lgs__a { position: absolute; inset: 0; display: grid; place-items: center; }
+.lgs__go { position: absolute; top: 10px; right: 10px; width: 14px; height: 14px; color: var(--ink-text-2); pointer-events: none; }
+.lgs__a:focus-visible { outline: 3px solid var(--ink-text); outline-offset: -3px; border-radius: 8px; }
+.lgs__c::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold-d); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--e); }
+.lgs__c:has(.lgs__a:focus-visible)::after { transform: scaleX(1); }
+.lgs__c:has(.lgs__a:focus-visible) img { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .lgs__c:has(.lgs__a):hover { background: #fff; } .lgs__c:has(.lgs__a):hover img { opacity: 1; } .lgs__c:has(.lgs__a):hover::after { transform: scaleX(1); } }
+.lgs__fine { margin: 24px 0 0; color: var(--ink-text-2); font-size: 0.8125rem; text-align: center; }
+@media (min-width: 700px) { .lgs__ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .lgs__grid { grid-template-columns: 1fr 1fr; } }
+@media (prefers-reduced-motion: reduce) { .lgs__c, .lgs__c img, .lgs__c::after { transition: none; } }
