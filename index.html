@@ -206,6 +206,45 @@
     <p class="car__live" aria-live="polite" aria-atomic="true"></p>
   </div>
 </section>
+<!-- Section order: hero, #who, #services, #adu. If a #transformation section ("From drawing to doorstep") is added, move this whole block to sit directly after it. -->
+<section class="sec sec--dark adu" id="adu" aria-labelledby="adu-h">
+  <div class="wrap adu__grid">
+    <div class="adu__head rv">
+      <h2 class="h2" id="adu-h">Extra space, planned around your lot.</h2>
+      <p class="lede">A backyard cottage, a DADU or an ADU inside your home. Tell us how you want to use it and we plan the space around that.</p>
+    </div>
+    <div class="adu__selwrap">
+      <p class="adu__q" id="adu-q">What would you use it for?</p>
+      <div class="sel" id="adu-sel">
+      <span class="use-hl" aria-hidden="true"></span>
+      <button type="button" class="sel__btn rv" data-use="rental" data-word="rental income" style="--d:0.00s"><span class="sel__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M40 82 L120 24 L200 82"/><path d="M56 70 V138 H184 V70"/><rect x="104" y="96" width="32" height="42"/><circle cx="190" cy="40" r="20"/><circle cx="190" cy="40" r="11"/></svg></span><span class="sel__name">Rental income</span><span class="sel__go" aria-hidden="true"></span></button>
+      <button type="button" class="sel__btn rv" data-use="family" data-word="family" style="--d:0.09s"><span class="sel__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M40 130 H200"/><circle cx="92" cy="50" r="16"/><path d="M62 130 V98 Q62 78 92 78 Q122 78 122 98 V130"/><circle cx="154" cy="66" r="12"/><path d="M132 130 V106 Q132 92 154 92 Q176 92 176 106 V130"/></svg></span><span class="sel__name">Family space</span><span class="sel__go" aria-hidden="true"></span></button>
+      <button type="button" class="sel__btn rv" data-use="office" data-word="working from home" style="--d:0.18s"><span class="sel__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M30 112 H210"/><path d="M52 112 V142 M188 112 V142"/><rect x="76" y="48" width="64" height="44" rx="2"/><path d="M108 92 V112 M92 112 H124"/><path d="M170 112 V80 L186 54"/><path d="M178 46 L204 60"/></svg></span><span class="sel__name">Home office</span><span class="sel__go" aria-hidden="true"></span></button>
+      <button type="button" class="sel__btn rv" data-use="guest" data-word="guests" style="--d:0.27s"><span class="sel__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M32 130 H208"/><path d="M32 130 V76"/><path d="M208 130 V104"/><path d="M32 106 H208"/><rect x="46" y="84" width="46" height="22" rx="6"/><path d="M100 106 V92 H196 V106"/></svg></span><span class="sel__name">Guest suite</span><span class="sel__go" aria-hidden="true"></span></button>
+      </div>
+    </div>
+    <div class="adu__stage">
+      <figure class="pslot" data-slot="adu-rental" data-ratio="4:3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="pslot__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M40 82 L120 24 L200 82"/><path d="M56 70 V138 H184 V70"/><rect x="104" y="96" width="32" height="42"/><circle cx="190" cy="40" r="20"/><circle cx="190" cy="40" r="11"/></svg></span></figure>
+      <figure class="pslot" data-slot="adu-family" data-ratio="4:3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="pslot__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M40 130 H200"/><circle cx="92" cy="50" r="16"/><path d="M62 130 V98 Q62 78 92 78 Q122 78 122 98 V130"/><circle cx="154" cy="66" r="12"/><path d="M132 130 V106 Q132 92 154 92 Q176 92 176 106 V130"/></svg></span></figure>
+      <figure class="pslot" data-slot="adu-office" data-ratio="4:3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="pslot__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M30 112 H210"/><path d="M52 112 V142 M188 112 V142"/><rect x="76" y="48" width="64" height="44" rx="2"/><path d="M108 92 V112 M92 112 H124"/><path d="M170 112 V80 L186 54"/><path d="M178 46 L204 60"/></svg></span></figure>
+      <figure class="pslot" data-slot="adu-guest" data-ratio="4:3"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="pslot__ico"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M32 130 H208"/><path d="M32 130 V76"/><path d="M208 130 V104"/><path d="M32 106 H208"/><rect x="46" y="84" width="46" height="22" rx="6"/><path d="M100 106 V92 H196 V106"/></svg></span></figure>
+      <span class="adu__scrim" aria-hidden="true"></span>
+      <p class="stm" aria-hidden="true"><span class="stm__a">Planned for</span><span class="stm__w"><span class="stm__cur">rental income</span></span></p>
+      <div class="lot" data-use="rental" aria-hidden="true"><svg class="lot__svg" viewBox="0 0 168 120" fill="none" aria-hidden="true" focusable="false"><rect class="lot__lot" x="6" y="6" width="156" height="108" rx="2"/><rect class="lot__house" x="20" y="14" width="72" height="34" rx="1"/><path class="lot__p lot__p--rental" pathLength="1" d="M162 38 H132 V78"/><path class="lot__p lot__p--family" pathLength="1" d="M44 48 V66"/><path class="lot__p lot__p--office" pathLength="1" d="M56 48 V94 H120"/><path class="lot__p lot__p--guest" pathLength="1" d="M56 48 V58 H90 V70"/><rect class="lot__park" x="136" y="14" width="18" height="14" rx="1"/><rect class="lot__home" x="0" y="0" width="40" height="26" rx="1"/><circle class="lot__door" cx="0" cy="0" r="3"/></svg><span class="lot__cap">Example plan</span></div>
+      <p class="adu__live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <div class="adu__panels">
+    <article class="use" id="use-rental" data-use="rental"><span class="use__ico" aria-hidden="true"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M40 82 L120 24 L200 82"/><path d="M56 70 V138 H184 V70"/><rect x="104" y="96" width="32" height="42"/><circle cx="190" cy="40" r="20"/><circle cx="190" cy="40" r="11"/></svg></span><h3 class="h3">Rental income</h3><p class="use__d">A separate, private home on your property that you can rent out. We plan the layout so it feels like its own place, not a spare room.</p><ul class="use__l"><li>A private entrance</li><li>Its own kitchen and bathroom</li><li>Parking and access for a tenant</li></ul></article>
+    <article class="use" id="use-family" data-use="family"><span class="use__ico" aria-hidden="true"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M40 130 H200"/><circle cx="92" cy="50" r="16"/><path d="M62 130 V98 Q62 78 92 78 Q122 78 122 98 V130"/><circle cx="154" cy="66" r="12"/><path d="M132 130 V106 Q132 92 154 92 Q176 92 176 106 V130"/></svg></span><h3 class="h3">Family space</h3><p class="use__d">Room for parents, adult children or a caregiver, close to home and still independent.</p><ul class="use__l"><li>Easy, step-free layouts where possible</li><li>A comfortable shared yard</li><li>Space that can change as needs change</li></ul></article>
+    <article class="use" id="use-office" data-use="office"><span class="use__ico" aria-hidden="true"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M30 112 H210"/><path d="M52 112 V142 M188 112 V142"/><rect x="76" y="48" width="64" height="44" rx="2"/><path d="M108 92 V112 M92 112 H124"/><path d="M170 112 V80 L186 54"/><path d="M178 46 L204 60"/></svg></span><h3 class="h3">Home office</h3><p class="use__d">A quiet place to work a few steps from the house, away from the kitchen table.</p><ul class="use__l"><li>Natural light and quiet walls</li><li>Power and internet planned in</li><li>A separate entrance for visitors</li></ul></article>
+    <article class="use" id="use-guest" data-use="guest"><span class="use__ico" aria-hidden="true"><svg class="art " viewBox="0 0 240 160" aria-hidden="true" focusable="false"><path d="M32 130 H208"/><path d="M32 130 V76"/><path d="M208 130 V104"/><path d="M32 106 H208"/><rect x="46" y="84" width="46" height="22" rx="6"/><path d="M100 106 V92 H196 V106"/></svg></span><h3 class="h3">Guest suite</h3><p class="use__d">A comfortable place for visitors, with privacy for them and for you.</p><ul class="use__l"><li>A bedroom and its own bathroom</li><li>A small kitchen or kitchenette</li><li>A lit path from the main house</li></ul></article>
+    </div>
+    <div class="adu__foot">
+      <p class="adu__note">ADU rules are different in every city. Ask us what applies to your lot.</p>
+      <a class="btn btn--primary adu__cta" href="contact/?service=adu#form">Plan my ADU<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="foot">
   <div class="foot__card">
@@ -238,6 +277,7 @@
 <script src="js/loader.js"></script>
 <script src="js/who.js"></script>
 <script src="js/services.js"></script>
+<script src="js/adu.js"></script>
 <script src="js/hero-v3-flip.js"></script>
 </body>
 </html>
