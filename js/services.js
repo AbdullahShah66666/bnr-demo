@@ -52,10 +52,11 @@
     meta(say);
   }
   function setIndex(k, say) { i = (k % n + n) % n; draw(say !== false); }
-  function go(k) {
-    k = Math.max(0, Math.min(n - 1, k));
-    items[k].scrollIntoView({ inline: "center", block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  function center(k, smooth) { /* scroll the row only, never the page (scrollIntoView also moved the page down to this section) */
+    var it = items[k];
+    track.scrollTo({ left: it.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - (track.clientWidth - it.offsetWidth) / 2, behavior: smooth && !reduce ? "smooth" : "auto" });
   }
+  function go(k) { center(Math.max(0, Math.min(n - 1, k)), true); }
   car.querySelector(".car__prev").addEventListener("click", function () { if (stage) setIndex(i - 1); else go(i - 1); });
   car.querySelector(".car__next").addEventListener("click", function () { if (stage) setIndex(i + 1); else go(i + 1); });
   car.addEventListener("keydown", function (e) {
@@ -96,7 +97,7 @@
   function mode() {
     stage = wide.matches; sec.classList.toggle("is-stage", stage);
     items.forEach(function (li) { if (io) { if (stage) io.unobserve(li); else io.observe(li); } li.classList.remove("is-active", "no-anim"); li.removeAttribute("data-pos"); li.removeAttribute("aria-hidden"); li.querySelector(".car__card").removeAttribute("tabindex"); });
-    if (stage) { track.scrollLeft = 0; draw(false); } else { requestAnimationFrame(function () { items[i].scrollIntoView({ inline: "center", block: "nearest", behavior: "auto" }); }); }
+    if (stage) { track.scrollLeft = 0; draw(false); } else { requestAnimationFrame(function () { center(i, false); }); }
   }
   (wide.addEventListener ? wide.addEventListener("change", mode) : wide.addListener(mode));
   if (wide.matches && !reduce) sec.classList.add("is-pre");

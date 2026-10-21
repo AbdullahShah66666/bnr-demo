@@ -26,22 +26,14 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/hero-v3.css">
-<link rel="stylesheet" href="css/loader-v3.css">
 <link rel="stylesheet" href="css/v4.css">
-<script>/* js class gates the reveal states. ?dark turns the stone sections dark. */(function(){var d=document.documentElement;d.classList.add("js");try{if(/[?&]dark(&|$)/.test(location.search))d.classList.add("v4-dark")}catch(e){}})();</script>
-<link rel="preload" as="image" href="assets/poster.jpg">
-<script>/* loader: first visit of a session only, never for reduced motion. ?loader forces it. */(function(){var r=document.documentElement,show=true;try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)show=false;if(show&&sessionStorage.getItem("bnr-loader-seen")==="1"&&location.search.indexOf("loader")<0)show=false}catch(e){}if(show)r.classList.add("has-loader")})();(function(){var r=document.documentElement;try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("js-flip")}catch(e){r.classList.add("js-flip")}})();</script>
+<script>/* js class gates the reveal states. ?dark turns the stone sections dark. */(function(){var d=document.documentElement;d.classList.add("js");try{if(/[?&]dark(&|$)/.test(location.search))d.classList.add("v4-dark")}catch(e){}})();(function(){var w=window;try{history.scrollRestoration="manual"}catch(e){}function top(){if(!location.hash){try{w.scrollTo({top:0,left:0,behavior:"instant"})}catch(e){w.scrollTo(0,0)}}}w.addEventListener("DOMContentLoaded",top);w.addEventListener("pageshow",function(e){if(e.persisted)top()});w.addEventListener("load",function(){if(!location.hash)return;var el=null;try{el=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}if(el&&document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){try{el.scrollIntoView({block:"start",behavior:"instant"})}catch(e){el.scrollIntoView()}})})})();</script>
+<link rel="preload" as="image" href="assets/poster.jpg" fetchpriority="high">
+<script>/* first frame is the video poster, in the HTML. js-flip lets the headline flip in (not for reduced motion). */(function(){var r=document.documentElement;try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("js-flip")}catch(e){r.classList.add("js-flip")}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Puget Sound Builders & Renovation", "url": "https://pugetsoundbnr.com/", "telephone": "+14256967586", "email": "Office@pugetsoundbnr.com", "image": "https://pugetsoundbnr.com/assets/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "11170 NE 10th St", "addressLocality": "Bellevue", "addressRegion": "WA", "postalCode": "98004", "addressCountry": "US"}, "areaServed": ["Bellevue, WA", "The Eastside", "Greater Seattle area"]}</script>
 </head>
 <body>
-<!-- Landing page v4.2: hero and Who we are only (Option B). Hero is the approved v3 hero. Sample values are listed in context/06. -->
-<div class="loader" id="loader" role="status" aria-label="Loading">
-  <img class="loader__mark" src="assets/logo-mark.webp" width="64" height="56" alt="">
-  <div class="loader__stage" aria-hidden="true">
-    <p class="loader__word">Puget Sound</p>
-    <div class="loader__ground"><span class="loader__line"></span></div>
-  </div>
-</div>
+<!-- Landing page. Hero is the approved v3 hero. The page opens straight to it. Sample values are listed in context/06. -->
 <a class="skip" href="#main">Skip to content</a>
 <div class="banner" role="region" aria-label="Announcement" data-offer="10% Off for New Clients">
   <div class="banner__track"><div class="banner__group"><span class="banner__item">10% Off for New Clients</span></div></div>
@@ -252,11 +244,11 @@
     <div class="lgs__grid">
       <div class="lgs__grp" data-confirm="brand-wording">
         <p class="lgs__l" id="lgs-a">Brands we work with</p>
-        <ul class="lgs__ul" id="lgs-brands" aria-labelledby="lgs-a"><li class="lgs__c rv" data-slug="home-depot" style="--d:0.00s"><span class="lgs__ph">Home Depot</span></li><li class="lgs__c rv" data-slug="lowes" style="--d:0.07s"><span class="lgs__ph">Lowe&#x27;s</span></li><li class="lgs__c rv" data-slug="floor-and-decor" style="--d:0.14s"><span class="lgs__ph">Floor and Decor</span></li><li class="lgs__c rv" data-slug="gaf" style="--d:0.21s"><span class="lgs__ph">GAF</span></li></ul>
+        <ul class="lgs__ul" id="lgs-brands" aria-labelledby="lgs-a"><li class="lgs__c rv" data-slug="home-depot" style="--d:0.00s"><span class="lgs__ph">The Home Depot</span></li><li class="lgs__c rv" data-slug="lowes" style="--d:0.07s"><span class="lgs__ph">Lowe&#x27;s</span></li><li class="lgs__c rv" data-slug="floor-and-decor" style="--d:0.14s"><span class="lgs__ph">Floor and Decor</span></li><li class="lgs__c rv" data-slug="sherwin-williams" style="--d:0.21s"><span class="lgs__ph">Sherwin-Williams</span></li><li class="lgs__c rv" data-slug="gaf" style="--d:0.28s"><span class="lgs__ph">GAF</span></li><li class="lgs__c rv" data-slug="trex" style="--d:0.35s"><span class="lgs__ph">Trex</span></li><li class="lgs__c rv" data-slug="james-hardie" style="--d:0.40s"><span class="lgs__ph">James Hardie</span></li><li class="lgs__c rv" data-slug="milgard" style="--d:0.40s"><span class="lgs__ph">Milgard</span></li></ul>
       </div>
       <div class="lgs__grp">
         <p class="lgs__l" id="lgs-b">Find us on</p>
-        <ul class="lgs__ul" id="lgs-profiles" aria-labelledby="lgs-b"><li class="lgs__c rv" data-slug="google" data-confirm="profile-url" style="--d:0.28s"><span class="lgs__ph">Google</span><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="bbb" data-confirm="profile-url" style="--d:0.35s"><span class="lgs__ph">BBB</span><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="yelp" style="--d:0.40s"><a class="lgs__a" href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Yelp (opens in a new tab)"><span class="lgs__ph">Yelp</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="angie" style="--d:0.40s"><a class="lgs__a" href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Angie (opens in a new tab)"><span class="lgs__ph">Angie</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li></ul>
+        <ul class="lgs__ul" id="lgs-profiles" aria-labelledby="lgs-b"><li class="lgs__c rv" data-slug="google" data-confirm="profile-url" style="--d:0.40s"><img src="assets/logos/google.svg" alt="Google" width="74" height="24" loading="lazy" decoding="async"><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="bbb" data-confirm="profile-url" style="--d:0.40s"><span class="lgs__ph">BBB</span><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="yelp" style="--d:0.40s"><a class="lgs__a" href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Yelp (opens in a new tab)"><span class="lgs__ph">Yelp</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="angie" style="--d:0.40s"><a class="lgs__a" href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Angie (opens in a new tab)"><span class="lgs__ph">Angie</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li></ul>
       </div>
     </div>
     <p class="lgs__fine">All logos are trademarks of their respective owners.</p>
@@ -291,7 +283,6 @@
 <script src="js/hero-v3.js"></script>
 <script src="js/hero-draft.js"></script>
 <script src="js/dock.js"></script>
-<script src="js/loader.js"></script>
 <script src="js/who.js"></script>
 <script src="js/services.js"></script>
 <script src="js/adu.js"></script>

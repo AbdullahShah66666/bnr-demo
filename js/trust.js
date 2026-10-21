@@ -3,9 +3,12 @@
    Fill a profile: profiles: [{ name: "Google", src: "assets/logos/google.svg", href: "https://..." }] (the name must match the existing cell) */
 (function () {
   "use strict";
-  var TRUST = { brands: [{ name: "Home Depot", src: "", href: "" }, { name: "Lowe's", src: "", href: "" }, { name: "Floor and Decor", src: "", href: "" }, { name: "GAF", src: "", href: "" }],
+  /* Ben's shirt line "Where Quality Meets Reliability" is his own wording. It is not on the page. It can become this section's title once he approves it (context/06).
+     To link Google or BBB: set href below, for example { name: "Google", src: "assets/logos/google.svg", href: "https://..." } */
+  var TRUST = { brands: [{ name: "The Home Depot", src: "", href: "" }, { name: "Lowe's", src: "", href: "" }, { name: "Floor and Decor", src: "", href: "" }, { name: "Sherwin-Williams", src: "", href: "" },
+      { name: "GAF", src: "", href: "" }, { name: "Trex", src: "", href: "" }, { name: "James Hardie", src: "", href: "" }, { name: "Milgard", src: "", href: "" }],
     profiles: [{ name: "Google", src: "", href: "" }, { name: "BBB", src: "", href: "" }, { name: "Yelp", src: "", href: "" }, { name: "Angie", src: "", href: "" }] };
-  function img(it) { var i = new Image(); i.src = it.src; i.alt = it.name; i.width = 120; i.height = 32; i.loading = "lazy"; i.decoding = "async"; return i; }
+  function img(it) { var i = new Image(); i.src = it.src; i.alt = it.name; i.width = it.w || 120; i.height = it.h || 32; i.loading = "lazy"; i.decoding = "async"; return i; }
   [["brands", "lgs-brands"], ["profiles", "lgs-profiles"]].forEach(function (g) {
     var ul = document.getElementById(g[1]); if (!ul) return;
     TRUST[g[0]].forEach(function (it) {

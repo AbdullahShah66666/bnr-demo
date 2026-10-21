@@ -577,17 +577,29 @@ html.js .adu:not(.is-run) .adu__stage .pslot.is-act { clip-path: inset(100% 0 0 
 .lgs__grid { display: grid; gap: 32px 56px; }
 .lgs__l { margin: 0 0 16px; color: var(--ink-text-2); font-size: 1rem; }
 .lgs__ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.lgs__c { position: relative; display: grid; place-items: center; height: 88px; padding: 0 12px; overflow: hidden; background: #f8f7f4; border-radius: 8px; transition: background 0.3s; }
-.lgs__c img { display: block; height: 32px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(1); opacity: 0.7; transition: opacity 0.3s; }
+.lgs__c { position: relative; display: grid; place-items: center; height: 88px; padding: 0 12px; overflow: hidden; background: #f8f7f4; border-radius: 8px; transition: opacity 0.7s var(--e), transform 0.7s var(--e), background 0.3s; transition-delay: var(--d, 0s), var(--d, 0s), 0s; }
+.lgs__c.is-in { transition: opacity 0.7s var(--e), transform 0.3s var(--e), background 0.3s; transition-delay: 0s; }
+.lgs__c img { display: block; width: auto; height: auto; max-height: 40px; max-width: 70%; object-fit: contain; }
 .lgs__ph { font-family: var(--display); font-size: 1rem; color: var(--ink-text-2); text-align: center; }
 .lgs__a { position: absolute; inset: 0; display: grid; place-items: center; }
 .lgs__go { position: absolute; top: 10px; right: 10px; width: 14px; height: 14px; color: var(--ink-text-2); pointer-events: none; }
 .lgs__a:focus-visible { outline: 3px solid var(--ink-text); outline-offset: -3px; border-radius: 8px; }
 .lgs__c::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--gold-d); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--e); }
 .lgs__c:has(.lgs__a:focus-visible)::after { transform: scaleX(1); }
-.lgs__c:has(.lgs__a:focus-visible) img { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .lgs__c:has(.lgs__a):hover { background: #fff; } .lgs__c:has(.lgs__a):hover img { opacity: 1; } .lgs__c:has(.lgs__a):hover::after { transform: scaleX(1); } }
+@media (hover: hover) and (pointer: fine) { .lgs__c.is-in:has(.lgs__a):hover { background: #fff; transform: translateY(-2px); } .lgs__c:has(.lgs__a):hover::after { transform: scaleX(1); } }
 .lgs__fine { margin: 24px 0 0; color: var(--ink-text-2); font-size: 0.8125rem; text-align: center; }
 @media (min-width: 700px) { .lgs__ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .lgs__grid { grid-template-columns: 1fr 1fr; } }
-@media (prefers-reduced-motion: reduce) { .lgs__c, .lgs__c img, .lgs__c::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lgs__c, .lgs__c.is-in, .lgs__c::after { transition: none; } .lgs__c.is-in:has(.lgs__a):hover { transform: none; } }
+
+/* ---------- hero on portrait screens: the whole video width is visible (fit-width, brief: context/21-hero-mobile-brief.md) ----------
+   The video was drawn full height with cover, which cut the sides off and lost the Space Needle. On a portrait screen the picture now sits as a full-width band
+   at its true 16:9 shape under the header, its sky and ground fade into the page, and the headline and buttons sit right under it. Landscape and desktop keep the full-bleed cover. */
+@media (max-aspect-ratio: 1/1) {
+  .hero__stick { display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.4svh, 26px); padding-top: calc(var(--banner-h) + var(--nav-h)); padding-bottom: clamp(16px, 5svh, 56px); background: var(--ink); }
+  .hero__video { position: relative; inset: auto; top: auto; bottom: auto; flex: none; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 0; object-fit: contain; object-position: 50% 50%; background: transparent; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); } /* taste-skill-ignore: edge fade so the band has no hard seam */
+  .hero__scrim { display: none; }
+  .hero__copy { position: relative; inset: auto; bottom: auto; flex: none; width: 100%; padding-bottom: 0; }
+  .hero__stick .hero__cue { top: auto; bottom: 20px; transform: none; }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 349px) { .hero__cta .btn--primary { font-size: 0.95rem; padding-left: 18px; } .hero__cta .btn__arrow { width: 36px; height: 36px; margin-left: 8px; } } /* the narrowest phones (320 px): the primary button fits inside the page */

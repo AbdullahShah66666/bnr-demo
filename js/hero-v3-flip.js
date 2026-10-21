@@ -112,16 +112,5 @@
     video.addEventListener("loadedmetadata", queue);
   }
 
-  var loader = document.getElementById("loader");
-  if (loader && document.documentElement.classList.contains("has-loader")) {
-    if (loader.classList.contains("is-done")) start();
-    else {
-      var mo = new MutationObserver(function () { /* start as the loader begins to fade, not after it is gone */
-        if (loader.classList.contains("is-done")) { mo.disconnect(); start(); }
-      });
-      mo.observe(loader, { attributes: true, attributeFilter: ["class"] });
-    }
-  } else {
-    start();
-  }
+  start(); /* the page opens straight to the hero, nothing to wait for */
 })();
