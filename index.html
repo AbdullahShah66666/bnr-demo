@@ -31,6 +31,7 @@
 <link rel="preload" as="image" href="assets/poster.jpg" fetchpriority="high">
 <script>/* first frame is the video poster, in the HTML. js-flip lets the headline flip in (not for reduced motion). */(function(){var r=document.documentElement;try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("js-flip")}catch(e){r.classList.add("js-flip")}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Puget Sound Builders & Renovation", "url": "https://pugetsoundbnr.com/", "telephone": "+14256967586", "email": "Office@pugetsoundbnr.com", "image": "https://pugetsoundbnr.com/assets/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "11170 NE 10th St", "addressLocality": "Bellevue", "addressRegion": "WA", "postalCode": "98004", "addressCountry": "US"}, "areaServed": ["Bellevue, WA", "The Eastside", "Greater Seattle area"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get started?", "acceptedAnswer": {"@type": "Answer", "text": "Book a free consultation. We talk through your project and plan the next steps together."}}, {"@type": "Question", "name": "Where do you work?", "acceptedAnswer": {"@type": "Answer", "text": "We are based in Bellevue, WA and work on homes across the Eastside."}}, {"@type": "Question", "name": "What kinds of projects do you take on?", "acceptedAnswer": {"@type": "Answer", "text": "Kitchens, bathrooms, ADUs and DADUs, decks, siding, flooring and painting."}}, {"@type": "Question", "name": "Do you build ADUs and DADUs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build backyard cottages, DADUs and ADUs. Rules are different in every city, so ask us what applies to your lot."}}, {"@type": "Question", "name": "How much will my project cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every home and every project is different. After the free consultation we put together a quote for your project."}}, {"@type": "Question", "name": "How long will it take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size and type of project. We talk through the schedule with you as part of the plan."}}]}</script>
 </head>
 <body>
 <!-- Landing page. Hero is the approved v3 hero. The page opens straight to it. Sample values are listed in context/06. -->
@@ -254,6 +255,52 @@
     <p class="lgs__fine">All logos are trademarks of their respective owners.</p>
   </div>
 </section>
+<!-- Intended final order of the landing sections: hero, who, services, adu, trust, why, work, reviews, faq, contact. Move the why, reviews and faq blocks when "From drawing to doorstep", Recent work and the contact form are added. -->
+<section class="sec sec--dark why" id="why" aria-labelledby="why-h" data-fx="stagger numeral draw glow spot magnet">
+  <div class="wrap">
+    <div class="why__head rv"><h2 class="h2" id="why-h">Why homeowners hire BNR</h2><p class="lede">Three reasons, in plain words.</p></div>
+    <div class="why__grid">
+      <article class="why__p why__p--1 rv" data-spot style="--i:0"><div class="why__top"><span class="why__n" aria-hidden="true">01</span><!-- taste-skill-ignore: the three reasons are a sequence --><div class="why__art-w"><svg class="art why__art" viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path d="M60 340 H340"/><circle cx="60" cy="340" r="8"/><circle cx="200" cy="340" r="8"/><circle cx="340" cy="340" r="8"/><path d="M200 96 L300 146 L200 196 L100 146 Z"/><path d="M100 146 V246 L200 296"/><path d="M300 146 V246 L200 296"/><path d="M200 196 V296"/><path d="M200 46 L300 96 L200 146 L100 96 Z" stroke-dasharray="3 6"/><path d="M100 96 V146 M300 96 V146 M200 146 V196" stroke-dasharray="3 6"/><path d="M132 190 V228 M168 208 V246 M232 208 V246 M268 190 V228"/><text x="60" y="378" text-anchor="middle">Plan</text><text x="200" y="378" text-anchor="middle">Build</text><text x="340" y="378" text-anchor="middle">Walkthrough</text></svg><svg class="why__dot" viewBox="0 0 400 400" style="--dx:280px" aria-hidden="true" focusable="false"><circle cx="60" cy="340" r="5"/></svg></div></div><div class="why__bot"><h3 class="h3">One team from first sketch to walkthrough</h3><p>The people who plan your project are the people who build it. You deal with one team at every step.</p></div></article>
+      <article class="why__p why__p--2 rv" data-spot style="--i:1"><div class="why__top"><span class="why__n" aria-hidden="true">02</span><!-- taste-skill-ignore: the three reasons are a sequence --><div class="why__art-w"><svg class="art why__art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><path d="M160 128 L272 98 L160 68 L48 98 Z"/><path d="M82 90 V62 L128 50 V78"/><path d="M128 50 L214 74 V104"/><path d="M214 74 L250 64 V92"/><path d="M82 62 L48 70"/><path d="M48 138 H272 M48 132 V144 M272 132 V144"/><path d="M286 98 V134 M280 98 H292 M280 134 H292"/></svg></div></div><div class="why__bot"><h3 class="h3">A plan you understand before work starts</h3><p>We go through the plan with you first, so you know what is being built and why.</p></div></article>
+      <article class="why__p why__p--3 rv" data-spot style="--i:2"><div class="why__top"><span class="why__n" aria-hidden="true">03</span><!-- taste-skill-ignore: the three reasons are a sequence --><div class="why__art-w"><svg class="art why__art" viewBox="0 0 320 150" aria-hidden="true" focusable="false"><path d="M70 132 H250"/><path d="M110 132 V76 A50 50 0 0 1 210 76 V132"/><path d="M136 132 V82 A24 24 0 0 1 184 82 V132"/><path d="M146 100 L160 114 L186 84"/></svg></div></div><div class="why__bot"><h3 class="h3">A walkthrough at the end</h3><p>When the work is done we go through it with you together, room by room.</p><a class="btn btn--primary why__cta" href="contact/">Book your free consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a></div></article>
+      </div>
+  </div>
+</section>
+<section class="sec sec--card rvw" id="reviews" aria-labelledby="rv-h" data-fx="stagger morph glow push spot magnet">
+  <div class="wrap rvw__grid">
+    <div class="rvw__l">
+      <h2 class="h2 rv" id="rv-h">What clients say</h2>
+      <p class="lede rv" style="--d:.08s">In their own words.</p>
+      <div class="rvw__rate" data-confirm="rating" hidden></div>
+      <div class="rvw__btns rv" style="--d:.16s"><a class="btn btn--wa btn--sm rvw__b" href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" target="_blank" rel="noopener noreferrer" aria-label="Read our reviews on Yelp (opens in a new tab)">Read our reviews on Yelp</a><a class="btn btn--wa btn--sm rvw__b" href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" target="_blank" rel="noopener noreferrer" aria-label="Read our reviews on Angie (opens in a new tab)">Read our reviews on Angie</a></div>
+      <div class="rvw__ctl rv" style="--d:.24s"><button class="rvw__nav rvw__prev" type="button" aria-label="Previous review"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="rvw__nav rvw__next" type="button" aria-label="Next review"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8 4l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="rvw__count" aria-hidden="true"><b>01</b> / 01</span></div>
+    </div>
+    <div class="rvw__r">
+      <div class="rvw__deck" role="region" aria-roledescription="carousel" aria-label="Client reviews" tabindex="0" data-spot></div>
+      <div class="rvw__ini" role="group" aria-label="Choose a review"></div>
+      <p class="rvw__live" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+<section class="sec sec--stone fq" id="faq" aria-labelledby="fq-h" data-fx="stagger spot magnet">
+  <div class="wrap fq__grid">
+    <div class="fq__side">
+      <h2 class="h2 rv" id="fq-h">Questions homeowners ask</h2>
+      <p class="lede rv" style="--d:.08s">Short answers. Ask us anything else at your free consultation.</p>
+      <div class="fq__card rv" style="--d:.16s"><h3 class="h3">Still have a question?</h3><a class="btn btn--primary fq__cta" href="contact/">Book your free consultation<svg class="btn__arrow" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 74 74" height="34" width="34" aria-hidden="true"><circle stroke-width="3" stroke="currentColor" r="35.5" cy="37" cx="37"/><path fill="currentColor" d="M25 35.5C24.1716 35.5 23.5 36.1716 23.5 37C23.5 37.8284 24.1716 38.5 25 38.5V35.5ZM49.0607 38.0607C49.6464 37.4749 49.6464 36.5251 49.0607 35.9393L39.5147 26.3934C38.9289 25.8076 37.9792 25.8076 37.3934 26.3934C36.8076 26.9792 36.8076 27.9289 37.3934 28.5147L45.8787 37L37.3934 45.4853C36.8076 46.0711 36.8076 47.0208 37.3934 47.6066C37.9792 48.1924 38.9289 48.1924 39.5147 47.6066L49.0607 38.0607ZM25 38.5L48 38.5V35.5L25 35.5V38.5Z"/></svg></a><p class="fq__tel">Or call <a href="tel:+14256967586">(425) 696-7586</a></p></div>
+    </div>
+    <div class="fq__list" data-spot>
+        <details class="fq__row rv" name="faq" style="--i:0" open><summary><span class="fq__q">How do I get started?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>Book a free consultation. We talk through your project and plan the next steps together.</p></div></details>
+        <details class="fq__row rv" name="faq" style="--i:1"><summary><span class="fq__q">Where do you work?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>We are based in Bellevue, WA and work on homes across the Eastside.</p></div></details>
+        <details class="fq__row rv" name="faq" style="--i:2"><summary><span class="fq__q">What kinds of projects do you take on?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>Kitchens, bathrooms, ADUs and DADUs, decks, siding, flooring and painting.</p></div></details>
+        <details class="fq__row rv" name="faq" style="--i:3"><summary><span class="fq__q">Do you build ADUs and DADUs?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>Yes. We build backyard cottages, DADUs and ADUs. Rules are different in every city, so ask us what applies to your lot.</p></div></details>
+        <details class="fq__row rv" name="faq" style="--i:4"><summary><span class="fq__q">How much will my project cost?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>Every home and every project is different. After the free consultation we put together a quote for your project.</p></div></details>
+        <details class="fq__row rv" name="faq" style="--i:5"><summary><span class="fq__q">How long will it take?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>It depends on the size and type of project. We talk through the schedule with you as part of the plan.</p></div></details>
+        <details class="fq__row" name="faq" hidden data-confirm="offer-terms"><summary><span class="fq__q">How does the new client offer work?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>Answer to confirm.</p></div></details>
+        <details class="fq__row" name="faq" hidden data-confirm="license"><summary><span class="fq__q">Are you licensed and insured?</span><span class="fq__ico" aria-hidden="true"></span></summary><div class="fq__a"><p>Answer to confirm.</p></div></details>
+        </div>
+  </div>
+</section>
 </main>
 <footer class="foot">
   <div class="foot__card">
@@ -287,6 +334,7 @@
 <script src="js/services.js"></script>
 <script src="js/adu.js"></script>
 <script src="js/trust.js"></script>
+<script src="js/wrf.js"></script>
 <script src="js/hero-v3-flip.js"></script>
 </body>
 </html>
