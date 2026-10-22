@@ -4,8 +4,8 @@
 (function () {
   "use strict";
   var P = { src: "", srcset: "", avif: "", width: 1200, height: 1500, alt: "", focus: "50% 50%" };
-  var SERVICE_PHOTOS = { kitchen: P, bathroom: P, adu: P, deck: P, siding: P, flooring: P, painting: P };
-  var SERVICE_LINKS = { kitchen: "contact/?service=kitchen#form", bathroom: "contact/?service=bathroom#form", adu: "contact/?service=adu#form", deck: "contact/?service=deck#form", siding: "contact/?service=siding#form", flooring: "contact/?service=flooring-painting#form", painting: "contact/?service=flooring-painting#form" };
+  var SERVICE_PHOTOS = { adu: P, kitchen: P, bathroom: P, roofing: P, deck: P, flooring: P, painting: P, siding: P };
+  var SERVICE_LINKS = { roofing: "contact/?service=roofing#form", kitchen: "contact/?service=kitchen#form", bathroom: "contact/?service=bathroom#form", adu: "contact/?service=adu#form", deck: "contact/?service=deck#form", siding: "contact/?service=siding#form", flooring: "contact/?service=flooring-painting#form", painting: "contact/?service=flooring-painting#form" };
   var sec = document.getElementById("services");
   if (!sec) return;
   var car = sec.querySelector(".car"), track = sec.querySelector(".car__track");
@@ -30,9 +30,7 @@
     requestAnimationFrame(function () { pic.classList.add("is-on"); });
   });
 
-  function pad(x) { return (x < 10 ? "0" : "") + x; }
   function meta(say) {
-    car.querySelector(".car__count b").textContent = pad(i + 1);
     car.querySelector(".car__fill").style.transform = "scaleX(" + ((i + 1) / n) + ")";
     if (say && live) live.textContent = items[i].getAttribute("aria-label");
   }
