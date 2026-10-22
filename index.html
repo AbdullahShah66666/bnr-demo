@@ -19,16 +19,14 @@
 <meta name="twitter:description" content="General contractor in Bellevue, WA. Kitchen and bathroom remodeling, ADU and DADU construction, decks, siding, flooring and painting for Eastside homes.">
 <meta name="twitter:image" content="https://pugetsoundbnr.com/assets/og.jpg">
 <meta name="theme-color" content="#0c0c0c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500&family=Outfit:wght@300;400&display=swap">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/hero-v3.css">
-<link rel="stylesheet" href="css/v4.css">
+<link rel="preload" href="assets/fonts/outfit-latin-wght.woff2?v=d8a316f7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght.woff2?v=38c3847f" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.ico?v=91127320" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=c3338a25">
+<link rel="stylesheet" href="css/site.min.css?v=5c804db7">
 <script>/* js class gates the reveal states. ?dark turns the stone sections dark. */(function(){var d=document.documentElement;d.classList.add("js");try{if(/[?&]dark(&|$)/.test(location.search))d.classList.add("v4-dark")}catch(e){}})();(function(){var w=window;try{history.scrollRestoration="manual"}catch(e){}function top(){if(!location.hash){try{w.scrollTo({top:0,left:0,behavior:"instant"})}catch(e){w.scrollTo(0,0)}}}w.addEventListener("DOMContentLoaded",top);w.addEventListener("pageshow",function(e){if(e.persisted)top()});w.addEventListener("load",function(){if(!location.hash)return;var el=null;try{el=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}if(el&&document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){try{el.scrollIntoView({block:"start",behavior:"instant"})}catch(e){el.scrollIntoView()}})})})();</script>
-<link rel="preload" as="image" href="assets/poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/poster-m.webp?v=e141eb8b" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/poster-d.webp?v=080dd706" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
 <script>/* first frame is the video poster, in the HTML. js-flip lets the headline flip in (not for reduced motion). */(function(){var r=document.documentElement;try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)r.classList.add("js-flip")}catch(e){r.classList.add("js-flip")}})();</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "Puget Sound Builders & Renovation", "url": "https://pugetsoundbnr.com/", "telephone": "+14256967586", "email": "Office@pugetsoundbnr.com", "image": "https://pugetsoundbnr.com/assets/og.jpg", "address": {"@type": "PostalAddress", "streetAddress": "11170 NE 10th St", "addressLocality": "Bellevue", "addressRegion": "WA", "postalCode": "98004", "addressCountry": "US"}, "areaServed": ["Bellevue, WA", "The Eastside", "Greater Seattle area"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get started?", "acceptedAnswer": {"@type": "Answer", "text": "Book a free consultation. We talk through your project and plan the next steps together."}}, {"@type": "Question", "name": "Where do you work?", "acceptedAnswer": {"@type": "Answer", "text": "We are based in Bellevue, WA and work on homes across the Eastside."}}, {"@type": "Question", "name": "What kinds of projects do you take on?", "acceptedAnswer": {"@type": "Answer", "text": "ADUs and DADUs, kitchens, bathrooms, roofing, decks and outdoor living, flooring, painting and siding. We also do fencing and gates, framing and drywall, plumbing, electrical, landscaping, insulation and general construction."}}, {"@type": "Question", "name": "Do you do roofing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, roofing is one of our services. Book a free consultation and we will talk through your roof and the next steps."}}, {"@type": "Question", "name": "Do you build ADUs and DADUs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We handle ADU and DADU design, permits and construction. Rules are different in every city, so ask us what applies to your lot."}}, {"@type": "Question", "name": "How much will my project cost?", "acceptedAnswer": {"@type": "Answer", "text": "Every home and every project is different. After the free consultation we put together a quote for your project."}}, {"@type": "Question", "name": "How long will it take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on the size and type of project. We talk through the schedule with you as part of the plan."}}]}</script>
@@ -45,7 +43,7 @@
 </div>
 <header class="site-header">
   <a class="brand" href="#top" aria-label="Puget Sound Builders &amp; Renovation">
-    <img class="brand__mark" src="assets/logo-mark.webp" width="55" height="48" alt="" decoding="async">
+    <img class="brand__mark" src="assets/logo-mark.webp?v=74174f39" width="55" height="48" alt="" decoding="async">
     <span class="brand__name"><b>Puget Sound</b><small>Builders &amp; Renovation</small></span>
   </a>
   <div class="pill" data-motion="subtle">
@@ -80,7 +78,8 @@
 <main id="main">
   <section class="hero" id="top" aria-label="Introduction">
     <div class="hero__stick">
-      <video class="hero__video" muted playsinline preload="auto" poster="assets/poster.jpg" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <video class="hero__video" muted playsinline preload="metadata" width="1280" height="720" poster="assets/poster-m.webp?v=e141eb8b" data-poster-d="assets/poster-d.webp?v=080dd706" data-src-m="assets/hero-m.mp4?v=73999b1e" data-src-d="assets/hero-d.mp4?v=d7a24644" data-seq="assets/hero-seq.bin?v=930abf10" data-seq-index="assets/hero-seq.json?v=cb5419b3" data-hud="js/perf-hud.js?v=7904b5a9" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+      <script>/* one rendition per device, decided before any video byte is asked for: wide screens on a good connection get the desktop file and poster, everything else the small ones */(function(){var v=document.querySelector(".hero__video"),c=navigator.connection||{},d=innerWidth>900&&!c.saveData&&!/(^|-)(2g|3g)$/.test(c.effectiveType||"");window.__hero={d:d};if(d)v.poster=v.getAttribute("data-poster-d")})();</script>
       <div class="hero__scrim"></div>
       <div class="hero__copy">
         <h1>From first sketch to finished home.</h1>
@@ -250,7 +249,7 @@
       </div>
       <div class="lgs__grp">
         <p class="lgs__l" id="lgs-b">Find us on</p>
-        <ul class="lgs__ul" id="lgs-profiles" aria-labelledby="lgs-b"><li class="lgs__c rv" data-slug="google" data-confirm="profile-url" style="--d:0.40s"><img src="assets/logos/google.svg" alt="Google" width="74" height="24" loading="lazy" decoding="async"><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="bbb" data-confirm="profile-url" style="--d:0.40s"><span class="lgs__ph">BBB</span><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="yelp" style="--d:0.40s"><a class="lgs__a" href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Yelp (opens in a new tab)"><span class="lgs__ph">Yelp</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="angie" style="--d:0.40s"><a class="lgs__a" href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Angie (opens in a new tab)"><span class="lgs__ph">Angie</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li></ul>
+        <ul class="lgs__ul" id="lgs-profiles" aria-labelledby="lgs-b"><li class="lgs__c rv" data-slug="google" data-confirm="profile-url" style="--d:0.40s"><img src="assets/logos/google.svg?v=e0e6e2c8" alt="Google" width="74" height="24" loading="lazy" decoding="async"><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="bbb" data-confirm="profile-url" style="--d:0.40s"><span class="lgs__ph">BBB</span><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="yelp" style="--d:0.40s"><a class="lgs__a" href="https://m.yelp.com/biz/puget-sound-builders-and-renovation-bellevue-3" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Yelp (opens in a new tab)"><span class="lgs__ph">Yelp</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li><li class="lgs__c rv" data-slug="angie" style="--d:0.40s"><a class="lgs__a" href="https://www.angi.com/companylist/us/wa/bellevue/puget-sound-builders-and-renovations-reviews-10974240.htm" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders and Renovation on Angie (opens in a new tab)"><span class="lgs__ph">Angie</span><svg class="lgs__go" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M4 10L10 4M5 4h5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span data-confirm="rating" hidden></span></li></ul>
       </div>
     </div>
     <p class="lgs__fine">All logos are trademarks of their respective owners.</p>
@@ -312,7 +311,7 @@
   <div class="foot__card">
     <div class="foot__top">
       <div class="foot__brand">
-        <div class="foot__logo"><img src="assets/logo-mark.webp" width="55" height="48" alt="" loading="lazy"><span class="lock"><b>Puget Sound</b><small>Builders &amp; Renovation</small></span></div>
+        <div class="foot__logo"><img src="assets/logo-mark.webp?v=74174f39" width="55" height="48" alt="" loading="lazy"><span class="lock"><b>Puget Sound</b><small>Builders &amp; Renovation</small></span></div>
         <p>General contractor in Bellevue, WA.</p>
       </div>
       <div class="foot__cols">
@@ -331,16 +330,7 @@
   <a href="https://wa.me/14252295663" rel="noopener"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2-1.9.6Z" fill="currentColor"/></svg>WhatsApp</a>
   <a class="mbar__book" href="contact/"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4M4 10h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Book</a>
 </nav>
-<script src="vendor/gsap.min.js"></script>
-<script src="js/v4.js"></script>
-<script src="js/hero-v3.js"></script>
-<script src="js/hero-draft.js"></script>
-<script src="js/dock.js"></script>
-<script src="js/who.js"></script>
-<script src="js/services.js"></script>
-<script src="js/adu.js"></script>
-<script src="js/trust.js"></script>
-<script src="js/wrf.js"></script>
-<script src="js/hero-v3-flip.js"></script>
+<script defer src="vendor/gsap.min.js?v=9396f256"></script>
+<script defer src="js/site.min.js?v=5beab5dc"></script>
 </body>
 </html>
