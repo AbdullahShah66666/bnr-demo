@@ -577,6 +577,7 @@ html.js .adu:not(.is-run) .adu__stage .pslot.is-act { clip-path: inset(100% 0 0 
 .lgs__grid { display: grid; gap: 32px 56px; }
 .lgs__l { margin: 0 0 16px; color: var(--ink-text-2); font-size: 1rem; }
 .lgs__ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.lgs__c[hidden] { display: none; }
 .lgs__c { position: relative; display: grid; place-items: center; height: 88px; padding: 0 12px; overflow: hidden; background: #f8f7f4; border-radius: 8px; transition: opacity 0.7s var(--e), transform 0.7s var(--e), background 0.3s; transition-delay: var(--d, 0s), var(--d, 0s), 0s; }
 .lgs__c.is-in { transition: opacity 0.7s var(--e), transform 0.3s var(--e), background 0.3s; transition-delay: 0s; }
 .lgs__c img { display: block; width: auto; height: auto; max-height: 40px; max-width: 70%; object-fit: contain; }
@@ -596,8 +597,10 @@ html.js .adu:not(.is-run) .adu__stage .pslot.is-act { clip-path: inset(100% 0 0 
    The video was drawn full height with cover, which cut the sides off and lost the Space Needle. On a portrait screen the picture now sits as a full-width band
    at its true 16:9 shape under the header, its sky and ground fade into the page, and the headline and buttons sit right under it. Landscape and desktop keep the full-bleed cover. */
 @media (max-aspect-ratio: 1/1) {
-  .hero__stick { display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.4svh, 26px); padding-top: calc(var(--banner-h) + var(--nav-h)); padding-bottom: clamp(16px, 5svh, 56px); background: var(--ink); }
-  .hero__video { position: relative; inset: auto; top: auto; bottom: auto; flex: none; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 0; object-fit: contain; object-position: 50% 50%; background: transparent; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); } /* taste-skill-ignore: edge fade so the band has no hard seam */
+  .hero__stick { --hc: 250px; --hg: clamp(14px, 2.4svh, 26px); --hp: clamp(16px, 5svh, 56px); display: flex; flex-direction: column; justify-content: flex-start; gap: var(--hg); padding-bottom: var(--hp); background: var(--ink);
+    /* the group is placed with a fixed estimate of the text height (--hc), not centred on its real content, so the picture does not jump while the page is still arriving */
+    padding-top: calc(var(--banner-h) + var(--nav-h) + max(0px, (100svh - var(--banner-h) - var(--nav-h) - var(--hp) - 100vw * 9 / 16 - var(--hg) - var(--hc)) / 2)); }
+  .hero__video { position: relative; inset: auto; top: auto; bottom: auto; flex: none; width: 100%; height: calc(100vw * 9 / 16); aspect-ratio: 16 / 9; margin: 0; object-fit: contain; object-position: 50% 50%; background: transparent; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%); } /* taste-skill-ignore: edge fade so the band has no hard seam */
   .hero__scrim { display: none; }
   .hero__copy { position: relative; inset: auto; bottom: auto; flex: none; width: 100%; padding-bottom: 0; }
   .hero__stick .hero__cue { top: auto; bottom: 20px; transform: none; }
@@ -677,9 +680,11 @@ html:not(.js) .rvw__ctl, html:not(.js) .rvw__r, .rvw.is-compact .rvw__ctl, .rvw.
 @media (min-width: 1000px) { .rvw__grid { grid-template-columns: 5fr 7fr; gap: 64px; } }
 @media (max-width: 699px) { .rvw__deck { margin-right: 26px; height: 340px; } }
 
-.fq__grid { display: grid; gap: 40px; }
+.fq__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 .fq__card { margin-top: 32px; padding: 26px; background: var(--stone-card); border-radius: 14px; display: grid; gap: 16px; justify-items: start; }
 .fq__card .h3 { font-size: 1.4rem; }
+.fq__card .btn { max-width: 100%; }
+@media (max-width: 420px) { .fq__card { padding: 20px; } .fq__card .btn { font-size: 0.95rem; padding-left: 18px; } .fq__card .btn__arrow { width: 36px; height: 36px; margin-left: 8px; } }
 .fq__tel { margin: 0; color: var(--ink-text-2); }
 .fq__tel a { color: var(--gold-d); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; display: inline-block; padding: 10px 0; }
 .fq__list { position: relative; }
@@ -699,10 +704,26 @@ html:not(.js) .rvw__ctl, html:not(.js) .rvw__r, .rvw.is-compact .rvw__ctl, .rvw.
 .fq__a { overflow: hidden; position: relative; z-index: 2; }
 .fq__a p { margin: 0; padding: 0 44px 24px 4px; color: var(--ink-text-2); line-height: 1.6; max-width: 62ch; }
 .fq__list[data-spot]::after { z-index: 0; }
-@media (min-width: 1000px) { .fq__grid { grid-template-columns: 4fr 8fr; gap: 64px; align-items: start; } .fq__side { position: sticky; top: 120px; } }
+@media (min-width: 1000px) { .fq__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; align-items: start; } .fq__side { position: sticky; top: 120px; } }
 @media (prefers-reduced-motion: reduce) {
   .why__n, .rvw__card, .rvw__i, .fq__row::after, .fq__ico::before, .fq__ico::after { transition: none !important; }
   .why__p.is-in .why__dot circle { animation: none; opacity: 1; transform: translateX(var(--dx, 240px)); }
   [data-fx~="glow"] .why__p:hover::before, [data-fx~="glow"] .why__p:focus-within::before, [data-fx~="glow"] .rvw__card.is-top::before { animation: none; }
   .rvw__card.is-top .rvw__q { animation: none; }
 }
+
+/* tap targets: bigger hit areas, same look (ben-fixes-2) */
+.banner__pause { width: 44px; }
+.brand { position: relative; }
+.brand::before { content: ""; position: absolute; inset: -6px -4px; }
+.hero__cue { width: 44px; right: calc(max(var(--pad), env(safe-area-inset-right, 0px)) - 21px); }
+.hero__cue-bar { right: 21px; }
+
+/* phones on their side: the pinned hero fits the screen and keeps the skyline with the Space Needle in view (ben-fixes-2) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero__stick { min-height: 0; }
+  .hero__video { object-position: 50% 0%; }
+}
+
+/* no layout shift on load: the headline stage keeps its space before the flip script fills it (ben-fixes-2) */
+.js-flip .hero__flip { display: block; position: relative; margin: 0; min-height: 2.2em; width: 100%; }
