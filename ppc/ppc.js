@@ -51,6 +51,8 @@
     return;
   }
   track('ppc_view');
+  document.addEventListener('ppc:profile', function (e) { track('ppc_click_profile', { ppc_platform: String(e.detail).slice(0, 40) }); });
+  document.addEventListener('ppc:service', function (e) { track('ppc_service_card_click', { ppc_service: String(e.detail).slice(0, 60) }); });
 
   /* ---- hidden attribution fields ---- */
   form.elements.origin_page.value = location.origin + location.pathname;
@@ -74,7 +76,7 @@
     var a = ev.target.closest && ev.target.closest('a[href="#consultation"]');
     if (!a) return;
     ev.preventDefault();
-    toForm(a.getAttribute('data-chip'), a.hasAttribute('data-chip') ? 'phone' : a.getAttribute('data-focus'));
+    toForm(a.getAttribute('data-chip'), a.getAttribute('data-focus') || (a.hasAttribute('data-chip') ? 'phone' : null));
   });
   var addBtn = form.querySelector('.addemail');
   if (addBtn) addBtn.addEventListener('click', function () {
@@ -217,4 +219,120 @@
     if (opening) all.forEach(function (o) { if (o !== d) { settle(o); if (o.open) run(o, false); } });
     run(d, opening);
   });
+})();
+
+/* logo sliders: one rAF loop glides each track by scrollLeft (36 px/s, float accumulator because iOS rounds offsets). Swipe is native scrolling, mouse drag is pointer events.
+   The real set is in the HTML; aria-hidden clones (one before, the rest after, at least 2x the width) keep it seamless and are rebuilt on resize. */
+(function () {
+  var S = document.querySelectorAll('[data-sl]'); if (!S.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var L = [], raf = 0, last = 0, away = document.hidden;
+  function active(o) { return o.vis && !away && !o.hov && !o.foc && !o.down && performance.now() > o.until; }
+  function kick() { if (!raf && L.some(active)) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function tick(t) {
+    var dt = Math.min(250, t - last), n = 0; last = t; raf = 0;
+    L.forEach(function (o) {
+      if (!active(o)) return; n++;
+      var c = o.el.scrollLeft; if (Math.abs(c - o.pos) > 1.5) o.pos = c;
+      o.pos += 0.036 * dt; if (o.pos >= 2 * o.w) o.pos -= o.w; else if (o.pos < o.w) o.pos += o.w;
+      o.self = 1; o.el.scrollLeft = o.pos;
+    });
+    if (n) raf = requestAnimationFrame(tick);
+  }
+  function hold(o, ms) { o.until = performance.now() + ms; setTimeout(kick, ms + 30); }
+  function build(o) {
+    var el = o.el, set = o.set, w0 = o.w, ph = w0 ? ((el.scrollLeft - w0) % w0 + w0) % w0 : 0;
+    [].forEach.call(el.querySelectorAll('[data-c]'), function (x) { el.removeChild(x); });
+    var w = set.getBoundingClientRect().width; if (!w) return; o.w = w;
+    for (var i = Math.ceil(2 * el.clientWidth / w) + 1; i--;) {
+      var c = set.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-c', '');
+      [].forEach.call(c.querySelectorAll('a'), function (a) { a.tabIndex = -1; });
+      i ? el.appendChild(c) : el.insertBefore(c, set);
+    }
+    el.scrollLeft = o.pos = w + Math.min(ph, w - 1);
+  }
+  function settle(o) { var c = o.el.scrollLeft; if (o.foc) return; if (!o.down && c < o.w) o.el.scrollLeft = o.pos = c + o.w; else if (!o.down && c >= 2 * o.w) o.el.scrollLeft = o.pos = c - o.w; else o.pos = c; }
+  S.forEach(function (el) {
+    var o = { el: el, set: el.firstElementChild, w: 0, pos: 0, until: 0, vis: 1 }, sx, s0, st, mv = 0;
+    L.push(o); el.tabIndex = 0; el.classList.add('is-live'); build(o);
+    el.addEventListener('scroll', function () { if (o.self) { o.self = 0; return; } hold(o, 2000); clearTimeout(st); st = setTimeout(function () { settle(o); }, 140); }, { passive: true });
+    el.addEventListener('touchstart', function () { o.down = 1; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) { el.addEventListener(n, function () { o.down = 0; hold(o, 2000); }, { passive: true }); });
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType == 'mouse' && e.button == 0) { o.down = 1; sx = e.clientX; s0 = el.scrollLeft; mv = 0; } });
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType != 'mouse' || !o.down) return; var d = e.clientX - sx;
+      if (!mv && Math.abs(d) > 6) { mv = 1; el.classList.add('is-drag'); el.setPointerCapture(e.pointerId); }
+      if (mv) el.scrollLeft = s0 - d;
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { el.addEventListener(n, function (e) { if (e.pointerType != 'mouse') return; o.down = 0; el.classList.remove('is-drag'); if (mv) { hold(o, 2000); setTimeout(function () { mv = 0; }, 0); } else kick(); }); });
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    el.addEventListener('click', function (e) { if (mv) { e.preventDefault(); e.stopPropagation(); return; } var a = e.target.closest && e.target.closest('a[data-p]'); if (a) document.dispatchEvent(new CustomEvent('ppc:profile', { detail: a.getAttribute('data-p') })); }, true);
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType == 'mouse') o.hov = 1; });
+    el.addEventListener('pointerleave', function (e) { if (e.pointerType == 'mouse') { o.hov = 0; kick(); } });
+    el.addEventListener('focusin', function (e) {
+      try { o.foc = e.target.matches(':focus-visible'); } catch (x) { o.foc = 1; }
+      if (e.target == el) return; var r = e.target.getBoundingClientRect(), q = el.getBoundingClientRect(); // keep the focused tile clear of the edge fades
+      if (r.left < q.left + 24) el.scrollLeft -= q.left + 24 - r.left; else if (r.right > q.right - 24) el.scrollLeft += r.right - q.right + 24;
+    });
+    el.addEventListener('focusout', function () { o.foc = 0; kick(); });
+    if (window.IntersectionObserver) new IntersectionObserver(function (e) { o.vis = e[0].isIntersecting; kick(); }).observe(el);
+    if (window.ResizeObserver) { var rw = el.clientWidth, rt; new ResizeObserver(function () { if (el.clientWidth == rw) return; rw = el.clientWidth; clearTimeout(rt); rt = setTimeout(function () { build(o); kick(); }, 120); }).observe(el); }
+  });
+  document.addEventListener('visibilitychange', function () { away = document.hidden; kick(); });
+  kick();
+})();
+
+/* project photos load only when they come near the screen (native lazy loading fetches them up to 2500 px early) */
+(function () {
+  var g = document.querySelectorAll('.gal img[data-src]'); if (!g.length) return;
+  function load(i) { i.srcset = i.getAttribute('data-srcset'); i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); }
+  if (!window.IntersectionObserver) { g.forEach(load); return; }
+  var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); o.unobserve(e.target); } }); }, { rootMargin: '300px 0px' });
+  g.forEach(function (i) { o.observe(i); });
+})();
+
+/* layout B service cards. Hover version (fine pointer, 900px and up): the whole card is the link and one card at a time is lit (the others dim, held across the gaps).
+   Touch version: a tap opens the panel inside the photo, its button is the action. Dots follow the snapped card. Without this script the cards are plain links. */
+(function () {
+  var g = document.querySelector('.svc-photos'); if (!g) return;
+  var cards = [].slice.call(g.children), hov = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)'), open = null, hot = null, t, sx, sy, mv, at = 0, dots = document.createElement('div');
+  function fire(a) { document.dispatchEvent(new CustomEvent('ppc:service', { detail: a.getAttribute('data-svc') })); }
+  function set(c, on) { c.classList.toggle('is-open', !!on); c.firstChild.setAttribute('aria-expanded', on ? 'true' : 'false'); open = on ? c : null; if (on) at = g.scrollLeft; }
+  function spot(c) { if (hot === c) return; if (hot) hot.classList.remove('is-hot'); hot = c; g.classList.toggle('is-spot', !!c); if (c) c.classList.add('is-hot'); }
+  function mode() {
+    var tap = !hov.matches; g.classList.toggle('is-tap', tap); if (open) set(open, 0); spot(null);
+    cards.forEach(function (c) {
+      var a = c.firstChild, q = c.querySelector('.pc__cta'), n = a.getAttribute('data-svc');
+      if (tap) { a.setAttribute('role', 'button'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-label', n); q.removeAttribute('tabindex'); q.removeAttribute('aria-hidden'); }
+      else { a.removeAttribute('role'); a.removeAttribute('aria-expanded'); a.setAttribute('aria-label', n + ', get a free quote'); q.tabIndex = -1; q.setAttribute('aria-hidden', 'true'); }
+    });
+  }
+  g.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; mv = 0; });
+  g.addEventListener('pointerup', function (e) { mv = Math.hypot(e.clientX - sx, e.clientY - sy) > 8; });
+  g.addEventListener('click', function (e) {
+    var q = e.target.closest('.pc__cta'), a = e.target.closest('.pc__a');
+    if (q) { if (open) set(open, 0); fire(q); return; }
+    if (!a) return;
+    if (hov.matches) { fire(a); return; }
+    e.preventDefault(); e.stopPropagation(); if (mv) return;
+    var c = a.parentNode, was = c === open; if (open) set(open, 0); if (!was) set(c, 1);
+  }, true);
+  g.addEventListener('keydown', function (e) { if (e.key === ' ' && !hov.matches && e.target.classList.contains('pc__a')) { e.preventDefault(); e.target.click(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { var a = open.firstChild; set(open, 0); a.focus(); } });
+  document.addEventListener('pointerdown', function (e) { if (open && !open.contains(e.target)) set(open, 0); }, true);
+  g.addEventListener('scroll', function () { if (open && Math.abs(g.scrollLeft - at) > 4) set(open, 0); }, { passive: true });
+  g.addEventListener('pointerover', function (e) { if (e.pointerType != 'mouse' || !hov.matches) return; var c = e.target.closest('.pc'); if (c) { clearTimeout(t); spot(c); } });
+  g.addEventListener('pointerleave', function () { clearTimeout(t); t = setTimeout(function () { spot(null); }, 120); });
+  g.addEventListener('focusin', function (e) { var c = e.target.closest('.pc'); if (c && hov.matches) { clearTimeout(t); spot(c); } });
+  g.addEventListener('focusout', function (e) { if (!g.contains(e.relatedTarget)) spot(null); });
+  dots.className = 'pc-dots'; dots.setAttribute('aria-hidden', 'true'); cards.forEach(function () { dots.appendChild(document.createElement('i')); }); g.parentNode.insertBefore(dots, g.nextSibling);
+  /* the active card is the one sitting at the start of the row (dots and hairline follow it) */
+  var raf = 0, cur = -1;
+  function sync() {
+    raf = 0; var gl = g.getBoundingClientRect().left + (parseFloat(getComputedStyle(g).paddingLeft) || 0), b = 0, bd = 1e9;
+    cards.forEach(function (c, i) { var d = Math.abs(c.getBoundingClientRect().left - gl); if (d < bd) { bd = d; b = i; } });
+    if (b === cur) return; cur = b;
+    cards.forEach(function (c, i) { c.classList.toggle('is-act', i === b); dots.children[i].className = i === b ? 'on' : ''; });
+  }
+  g.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
+  (hov.addEventListener ? hov.addEventListener('change', mode) : hov.addListener(mode)); mode(); requestAnimationFrame(sync);
 })();
