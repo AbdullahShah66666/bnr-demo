@@ -280,17 +280,7 @@
   document.addEventListener('visibilitychange', function () { away = document.hidden; kick(); });
   kick();
 })();
-
-/* project photos load only when they come near the screen (native lazy loading fetches them up to 2500 px early) */
-(function () {
-  var g = document.querySelectorAll('.gal img[data-src]'); if (!g.length) return;
-  function load(i) { i.srcset = i.getAttribute('data-srcset'); i.src = i.getAttribute('data-src'); i.removeAttribute('data-src'); }
-  if (!window.IntersectionObserver) { g.forEach(load); return; }
-  var o = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); o.unobserve(e.target); } }); }, { rootMargin: '300px 0px' });
-  g.forEach(function (i) { o.observe(i); });
-})();
-
-/* layout B service cards. Hover version (fine pointer, 900px and up): the whole card is the link and one card at a time is lit (the others dim, held across the gaps).
+/* service cards. Hover version (fine pointer, 900px and up): the whole card is the link and one card at a time is lit (the others dim, held across the gaps).
    Touch version: a tap opens the panel inside the photo, its button is the action. Dots follow the snapped card. Without this script the cards are plain links. */
 (function () {
   var g = document.querySelector('.svc-photos'); if (!g) return;
