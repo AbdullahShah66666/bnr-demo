@@ -289,7 +289,7 @@
    Touch version: a tap opens the panel inside the photo, its button is the action. Dots follow the snapped card. Without this script the cards are plain links. */
 (function () {
   var g = document.querySelector('.svc-photos'); if (!g) return;
-  var cards = [].slice.call(g.children), hov = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)'), open = null, hot = null, t, sx, sy, mv, at = 0, cnt = document.createElement('div');
+  var cards = [].slice.call(g.children), hov = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)'), open = null, hot = null, t, sx, sy, mv, at = 0;
   function fire(a) { document.dispatchEvent(new CustomEvent('ppc:service', { detail: a.getAttribute('data-svc') })); }
   function set(c, on) { c.classList.toggle('is-open', !!on); c.firstChild.setAttribute('aria-expanded', on ? 'true' : 'false'); open = on ? c : null; if (on) at = g.scrollLeft; }
   function spot(c) { if (hot === c) return; if (hot) hot.classList.remove('is-hot'); hot = c; g.classList.toggle('is-spot', !!c); if (c) c.classList.add('is-hot'); }
@@ -319,15 +319,12 @@
   g.addEventListener('pointerleave', function () { clearTimeout(t); t = setTimeout(function () { spot(null); }, 120); });
   g.addEventListener('focusin', function (e) { var c = e.target.closest('.pc'); if (c && hov.matches) { clearTimeout(t); spot(c); } });
   g.addEventListener('focusout', function (e) { if (!g.contains(e.relatedTarget)) spot(null); });
-  cnt.className = 'pc-count'; cnt.setAttribute('aria-hidden', 'true'); cnt.innerHTML = '<span class="pc-count__n"></span><i class="pc-count__bar"><b></b></i>'; g.parentNode.insertBefore(cnt, g.nextSibling);
-  var cn = cnt.firstChild, cb = cnt.querySelector('b');
-  /* the active card is the one sitting at the start of the row (counter and hairline follow it) */
+  /* the active card is the one sitting at the start of the row (the hairline follows it) */
   var raf = 0, cur = -1;
   function sync() {
     raf = 0; var gl = g.getBoundingClientRect().left + (parseFloat(getComputedStyle(g).paddingLeft) || 0), b = 0, bd = 1e9;
     cards.forEach(function (c, i) { var d = Math.abs(c.getBoundingClientRect().left - gl); if (d < bd) { bd = d; b = i; } });
-    var mx = g.scrollWidth - g.clientWidth; cb.style.transform = 'scaleX(' + (mx > 0 ? Math.min(1, Math.max(0, g.scrollLeft / mx)) : 0) + ')';
-    if (b === cur) return; cur = b; cn.textContent = (b + 1) + ' / ' + cards.length;
+    if (b === cur) return; cur = b;
     cards.forEach(function (c, i) { c.classList.toggle('is-act', i === b); });
   }
   g.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
