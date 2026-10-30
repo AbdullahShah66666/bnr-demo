@@ -12,6 +12,7 @@
   <link rel="preload" href="/assets/fonts/outfit-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/ppc/ppc.css">
+  <link rel="preload" as="image" imagesrcset="/assets/projects/project-01-960.webp 960w, /assets/projects/project-01-1440.webp 1440w" imagesizes="100vw" fetchpriority="high">
   <noscript><style>.lead-form{display:none}.nojs{display:block}.sl{overflow:visible;-webkit-mask-image:none;mask-image:none}.sl__set{flex:0 1 auto;flex-wrap:wrap;padding:0}</style></noscript>
   <script defer src="/ppc/ppc.js"></script>
 </head>
@@ -26,15 +27,23 @@
     <a class="pill" href="tel:+14256964004"><span>Call</span> (425) 696-4004</a>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      
-      <div class="hero__inner">
-        <div class="hero__copy">
-          <p class="eyebrow">Free consultation</p>
+    <div class="h2">
+      <section class="hero2" aria-labelledby="hero-title">
+        <img class="hero2__photo" src="/assets/projects/project-01-960.webp" srcset="/assets/projects/project-01-960.webp 960w, /assets/projects/project-01-1440.webp 1440w" sizes="100vw" alt="" width="1440" height="960" fetchpriority="high" decoding="async" style="--focal:50% 55%">
+        <div class="hero2__scrim"></div>
+        <div class="hero2__inner">
+          <p class="eyebrow">Where Quality Meets Reliability</p>
           <h1 id="hero-title">ADU and DADU Construction Company</h1>
-          <p class="hero__lead">Tell us what you have in mind. We take it from there.</p>
+          <p class="hero2__lead">Kitchens, bathrooms, ADUs, decks, flooring and full house remodels, from the first free consultation to the final walkthrough.</p>
+          <ul class="trust2">
+            <li><a class="trust2__g" href="https://maps.app.goo.gl/5BLHBcveghoSfRxk7" target="_blank" rel="noopener noreferrer" aria-label="Puget Sound Builders &amp; Renovation on Google (opens in a new tab)"><span class="trust2__s" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5 star Google reviews</span></a></li>
+            <li><span>Licensed in Washington</span></li>
+            <li><span>Fully insured and bonded</span></li>
+          </ul>
+          <a class="btn hero2__btn" href="#consultation" data-focus="name">Free consultation</a>
         </div>
-
+      </section>
+      <div class="h2form">
         <div class="card" id="consultation">
           <form class="lead-form" method="post" novalidate data-slug="adu-construction" data-email="off">
             <input type="hidden" name="origin_city" value="general">
@@ -67,7 +76,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
     <section class="band band--reviews" aria-label="Review platforms">
       <div class="band__in">

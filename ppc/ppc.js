@@ -42,7 +42,7 @@
   })();
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href^="tel:"]');
-    if (a) track('ppc_click_call', { ppc_link_location: a.closest('.callbar') ? 'callbar' : a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.hero') ? 'hero' : 'page' });
+    if (a) track('ppc_click_call', { ppc_link_location: a.closest('.callbar') ? 'callbar' : a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.hero, .hero2') ? 'hero' : 'page' });
   });
 
   if (!form) { // shared thank-you page
@@ -76,6 +76,11 @@
     var a = ev.target.closest && ev.target.closest('a[href="#consultation"]');
     if (!a) return;
     ev.preventDefault();
+    var svcName = a.getAttribute('data-service'), os = form.elements.origin_service;
+    if (svcName !== null) {
+      if (!os) { os = document.createElement('input'); os.type = 'hidden'; os.name = 'origin_service'; os.setAttribute('data-dyn', '1'); form.appendChild(os); }
+      os.value = svcName;
+    } else if (os && os.hasAttribute('data-dyn')) os.parentNode.removeChild(os);
     toForm(a.getAttribute('data-chip'), a.getAttribute('data-focus') || (a.hasAttribute('data-chip') ? 'phone' : null));
   });
   var addBtn = form.querySelector('.addemail');
