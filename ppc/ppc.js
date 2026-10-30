@@ -42,7 +42,7 @@
   })();
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href^="tel:"]');
-    if (a) track('ppc_click_call', { ppc_link_location: a.closest('.callbar') ? 'callbar' : a.closest('header') ? 'header' : a.closest('.hero') ? 'hero' : 'page' });
+    if (a) track('ppc_click_call', { ppc_link_location: a.closest('.callbar') ? 'callbar' : a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : a.closest('.hero') ? 'hero' : 'page' });
   });
 
   if (!form) { // shared thank-you page
