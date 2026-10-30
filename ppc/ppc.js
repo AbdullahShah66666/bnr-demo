@@ -289,7 +289,7 @@
    Touch version: a tap opens the panel inside the photo, its button is the action. Dots follow the snapped card. Without this script the cards are plain links. */
 (function () {
   var g = document.querySelector('.svc-photos'); if (!g) return;
-  var cards = [].slice.call(g.children), hov = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)'), open = null, hot = null, t, sx, sy, mv, at = 0, dots = document.createElement('div');
+  var cards = [].slice.call(g.children), hov = matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)'), open = null, hot = null, t, sx, sy, mv, at = 0, cnt = document.createElement('div');
   function fire(a) { document.dispatchEvent(new CustomEvent('ppc:service', { detail: a.getAttribute('data-svc') })); }
   function set(c, on) { c.classList.toggle('is-open', !!on); c.firstChild.setAttribute('aria-expanded', on ? 'true' : 'false'); open = on ? c : null; if (on) at = g.scrollLeft; }
   function spot(c) { if (hot === c) return; if (hot) hot.classList.remove('is-hot'); hot = c; g.classList.toggle('is-spot', !!c); if (c) c.classList.add('is-hot'); }
@@ -319,15 +319,48 @@
   g.addEventListener('pointerleave', function () { clearTimeout(t); t = setTimeout(function () { spot(null); }, 120); });
   g.addEventListener('focusin', function (e) { var c = e.target.closest('.pc'); if (c && hov.matches) { clearTimeout(t); spot(c); } });
   g.addEventListener('focusout', function (e) { if (!g.contains(e.relatedTarget)) spot(null); });
-  dots.className = 'pc-dots'; dots.setAttribute('aria-hidden', 'true'); cards.forEach(function () { dots.appendChild(document.createElement('i')); }); g.parentNode.insertBefore(dots, g.nextSibling);
-  /* the active card is the one sitting at the start of the row (dots and hairline follow it) */
+  cnt.className = 'pc-count'; cnt.setAttribute('aria-hidden', 'true'); cnt.innerHTML = '<span class="pc-count__n"></span><i class="pc-count__bar"><b></b></i>'; g.parentNode.insertBefore(cnt, g.nextSibling);
+  var cn = cnt.firstChild, cb = cnt.querySelector('b');
+  /* the active card is the one sitting at the start of the row (counter and hairline follow it) */
   var raf = 0, cur = -1;
   function sync() {
     raf = 0; var gl = g.getBoundingClientRect().left + (parseFloat(getComputedStyle(g).paddingLeft) || 0), b = 0, bd = 1e9;
     cards.forEach(function (c, i) { var d = Math.abs(c.getBoundingClientRect().left - gl); if (d < bd) { bd = d; b = i; } });
-    if (b === cur) return; cur = b;
-    cards.forEach(function (c, i) { c.classList.toggle('is-act', i === b); dots.children[i].className = i === b ? 'on' : ''; });
+    var mx = g.scrollWidth - g.clientWidth; cb.style.transform = 'scaleX(' + (mx > 0 ? Math.min(1, Math.max(0, g.scrollLeft / mx)) : 0) + ')';
+    if (b === cur) return; cur = b; cn.textContent = (b + 1) + ' / ' + cards.length;
+    cards.forEach(function (c, i) { c.classList.toggle('is-act', i === b); });
   }
   g.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(sync); }, { passive: true });
   (hov.addEventListener ? hov.addEventListener('change', mode) : hov.addListener(mode)); mode(); requestAnimationFrame(sync);
+
+  /* desktop: first 6 cards, the rest behind a quiet button (height animation, hidden while collapsed). Phones keep the whole swipe row. */
+  if (cards.length > 6) {
+    var wide = matchMedia('(min-width:900px)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), sec = g.closest('section'), wrap = document.createElement('div'), btn = document.createElement('button'), busy = 0;
+    wrap.className = 'svc-toggle';
+    btn.type = 'button'; btn.className = 'svc-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', g.id);
+    btn.innerHTML = '<span class="svc-btn__t">Show all services</span><span class="svc-btn__c">' + (cards.length - 6) + ' more</span><svg class="svc-btn__i" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    wrap.appendChild(btn); g.parentNode.insertBefore(wrap, g.nextSibling);
+    var label = function (on) { btn.setAttribute('aria-expanded', on ? 'true' : 'false'); btn.querySelector('.svc-btn__t').textContent = on ? 'Show fewer' : 'Show all services'; btn.querySelector('.svc-btn__c').hidden = on; wrap.classList.toggle('is-open', on); };
+    var extra = cards.slice(6), clean = function () { g.style.height = g.style.overflow = g.style.transition = ''; g.classList.remove('is-anim', 'is-in'); busy = 0; };
+    var done = function (cb2) { var f = 0, fin = function () { if (f) return; f = 1; g.removeEventListener('transitionend', te); cb2(); }, te = function (e) { if (e.target === g && e.propertyName === 'height') fin(); }; g.addEventListener('transitionend', te); setTimeout(fin, 520); };
+    btn.addEventListener('click', function () {
+      if (busy) return; var on = g.hasAttribute('data-collapsed'); label(on);
+      if (on) {
+        var h0 = g.offsetHeight; g.removeAttribute('data-collapsed');
+        if (calm.matches) return;
+        var h1 = g.offsetHeight; busy = 1; g.style.height = h0 + 'px'; g.style.overflow = 'hidden'; g.classList.add('is-anim'); g.offsetHeight;
+        g.style.transition = 'height .4s cubic-bezier(.2,.7,.1,1)'; g.style.height = h1 + 'px'; g.classList.add('is-in'); done(clean);
+      } else {
+        if (sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+        if (document.activeElement && extra.some(function (c) { return c.contains(document.activeElement); })) btn.focus();
+        if (calm.matches) { g.setAttribute('data-collapsed', ''); return; }
+        var top = g.getBoundingClientRect().top, h2 = cards[5].getBoundingClientRect().bottom - top; busy = 1;
+        g.style.height = g.offsetHeight + 'px'; g.style.overflow = 'hidden'; g.classList.add('is-anim', 'is-in'); g.offsetHeight;
+        g.style.transition = 'height .4s cubic-bezier(.2,.7,.1,1)'; g.style.height = h2 + 'px'; g.classList.remove('is-in');
+        done(function () { g.setAttribute('data-collapsed', ''); clean(); });
+      }
+    });
+    var place = function () { wrap.hidden = !wide.matches; if (!wide.matches) { g.removeAttribute('data-collapsed'); label(true); wrap.classList.remove('is-open'); } else if (!wrap.classList.contains('is-open')) { g.setAttribute('data-collapsed', ''); label(false); } };
+    (wide.addEventListener ? wide.addEventListener('change', place) : wide.addListener(place)); place();
+  }
 })();
