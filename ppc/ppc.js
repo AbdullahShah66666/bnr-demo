@@ -155,6 +155,61 @@
       });
   });
 })();
+(function () {
+  var texts = [].slice.call(document.querySelectorAll('[data-review-text]'));
+  if (!texts.length) return;
+  function lineCount(text) {
+    var range = document.createRange();
+    range.selectNodeContents(text);
+    return range.getClientRects().length;
+  }
+  function setExpanded(text, button, expanded) {
+    text.dataset.reviewExpanded = expanded ? 'true' : 'false';
+    text.classList.toggle('is-clamped', !expanded);
+    button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    button.textContent = expanded ? 'Read less' : 'Read more';
+  }
+  function update() {
+    texts.forEach(function (text) {
+      text.classList.remove('is-clamped');
+      var hasMore = lineCount(text) > 5;
+      var button = text._reviewMore;
+      if (!hasMore) {
+        if (button) button.remove();
+        text._reviewMore = null;
+        text.dataset.reviewExpanded = 'false';
+        return;
+      }
+      if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'g-review__more';
+        button.setAttribute('aria-expanded', 'false');
+        button.textContent = 'Read more';
+        button.addEventListener('click', function () {
+          setExpanded(text, button, text.dataset.reviewExpanded !== 'true');
+        });
+        text.parentNode.appendChild(button);
+        text._reviewMore = button;
+      }
+      if (text.dataset.reviewExpanded === 'true') {
+        button.setAttribute('aria-expanded', 'true');
+        button.textContent = 'Read less';
+      } else {
+        text.classList.add('is-clamped');
+        button.setAttribute('aria-expanded', 'false');
+        button.textContent = 'Read more';
+      }
+    });
+  }
+  var frame = 0;
+  window.addEventListener('resize', function () {
+    if (frame) return;
+    frame = requestAnimationFrame(function () { frame = 0; update(); });
+  }, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+  else requestAnimationFrame(update);
+})();
 
 /* ---- reveal on scroll: one observer, runs once per element, below-the-fold only (CSS in ppc.css, data-rv vocabulary: rise, words, stagger, scale, hair) ---- */
 (function () {
