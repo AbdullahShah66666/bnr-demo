@@ -167,12 +167,12 @@
     text.dataset.reviewExpanded = expanded ? 'true' : 'false';
     text.classList.toggle('is-clamped', !expanded);
     button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-    button.textContent = expanded ? 'Read less' : 'Read more';
+    button.textContent = expanded ? 'Show less' : 'Read more';
   }
   function update() {
     texts.forEach(function (text) {
       text.classList.remove('is-clamped');
-      var hasMore = lineCount(text) > 5;
+      var hasMore = lineCount(text) > (window.matchMedia && matchMedia('(min-width:900px)').matches ? 8 : 5);
       var button = text._reviewMore;
       if (!hasMore) {
         if (button) button.remove();
@@ -194,7 +194,7 @@
       }
       if (text.dataset.reviewExpanded === 'true') {
         button.setAttribute('aria-expanded', 'true');
-        button.textContent = 'Read less';
+        button.textContent = 'Show less';
       } else {
         text.classList.add('is-clamped');
         button.setAttribute('aria-expanded', 'false');

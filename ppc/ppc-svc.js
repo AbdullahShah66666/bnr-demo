@@ -67,12 +67,17 @@
   var s4 = document.querySelector('.sv4'); if (!s4) return;
   var wide = matchMedia('(min-width:900px)'), rows = [].slice.call(s4.querySelectorAll('.sv4d__row')), imgs = [].slice.call(s4.querySelectorAll('.sv4d__img')), io = null, cur = -1;
   var set = function (i) { if (i === cur) return; cur = i; rows.forEach(function (r, k) { r.classList.toggle('on', k === i); }); imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); }); };
-  var watch = function () {
-    if (io) io.disconnect(); io = null; if (!wide.matches) return;
-    var vh = window.innerHeight, yc = Math.round(vh / 2);
-    io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) set(+e.target.getAttribute('data-i')); }); }, { rootMargin: '-' + yc + 'px 0px -' + Math.max(0, vh - yc - 1) + 'px 0px' });
-    rows.forEach(function (r) { io.observe(r); });
+  /* active row by hysteresis: the line sits a little below the middle of the visible area (under the 56px header); the current row stays until another row centre is at least 10vh closer to that line, so rows do not flicker while passing */
+  var raf = 0, HH = 56;
+  var pick = function () {
+    raf = 0; if (!wide.matches || !rows.length) return;
+    var vh = window.innerHeight, line = HH + (vh - HH) * 0.54, gap = vh * 0.1, best = 0, bd = 1e9, cd = 1e9;
+    rows.forEach(function (r, k) { var q = r.getBoundingClientRect(), d = Math.abs(q.top + q.height / 2 - line); if (d < bd) { bd = d; best = k; } if (k === cur) cd = d; });
+    if (cur < 0 || best === cur || bd + gap <= cd) set(best);
   };
+  var tick = function () { if (!raf) raf = requestAnimationFrame(pick); };
+  var watch = function () { tick(); };
+  window.addEventListener('scroll', tick, { passive: true });
   s4.addEventListener('focusin', function (e) { var r = e.target.closest && e.target.closest('.sv4d__row'); if (r) set(+r.getAttribute('data-i')); });
   (wide.addEventListener ? wide.addEventListener('change', watch) : wide.addListener(watch)); window.addEventListener('resize', watch); watch(); set(0);
 })();
