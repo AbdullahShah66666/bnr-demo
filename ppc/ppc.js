@@ -497,3 +497,22 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(deck); else seen = true;
   start();
 })();
+
+(function () {
+  /* Who we are video: the YouTube iframe only exists after a click, Enter or Space. No request to YouTube before that. */
+  [].forEach.call(document.querySelectorAll('.vid__box[data-yt]'), function (box) {
+    var a = box.querySelector('.vid__poster'); if (!a) return;
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'vid__btn'; btn.setAttribute('aria-label', 'Play video');
+    while (a.firstChild) { if (a.firstChild.className === 'vid__nojs') a.removeChild(a.firstChild); else btn.appendChild(a.firstChild); }
+    box.replaceChild(btn, a); box.parentNode.classList.add('is-js');
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&playsinline=1&rel=0';
+      f.title = box.getAttribute('data-title') || 'Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', ''); f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); f.loading = 'lazy';
+      box.replaceChild(f, btn); f.focus();
+    });
+  });
+})();
