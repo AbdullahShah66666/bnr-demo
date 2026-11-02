@@ -416,3 +416,84 @@
     (wide.addEventListener ? wide.addEventListener('change', place) : wide.addListener(place)); place();
   }
 })();
+
+/* reviews deck: stacked cards, swipe, arrows, dots, keys, auto cycle (pauses while the visitor touches it, a card is expanded, the tab is hidden or the deck is off screen). No JS = plain list. */
+(function () {
+  var deck = document.querySelector('.rdeck');
+  if (!deck) return;
+  var stage = deck.querySelector('.rdeck__stage'), cards = [].slice.call(stage.querySelectorAll('.g-review')), n = cards.length;
+  if (n < 2) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, auto = 0, idleUntil = 0, held = false, seen = false, timers = [];
+  deck.classList.add('is-deck');
+  stage.tabIndex = 0; stage.setAttribute('role', 'group'); stage.setAttribute('aria-roledescription', 'carousel'); stage.setAttribute('aria-label', 'Client reviews');
+  var ctl = document.createElement('div'); ctl.className = 'rdeck__ctl';
+  var chev = function (d) { return '<svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="' + d + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'; };
+  var prev = document.createElement('button'); prev.type = 'button'; prev.className = 'rdeck__nav'; prev.setAttribute('aria-label', 'Previous review'); prev.innerHTML = chev('M12 4l-6 6 6 6');
+  var next = document.createElement('button'); next.type = 'button'; next.className = 'rdeck__nav'; next.setAttribute('aria-label', 'Next review'); next.innerHTML = chev('M8 4l6 6-6 6');
+  var dotsBox = document.createElement('div'); dotsBox.className = 'rdeck__dots'; dotsBox.setAttribute('role', 'group'); dotsBox.setAttribute('aria-label', 'Choose a review');
+  var live = document.createElement('p'); live.className = 'rdeck__live'; live.setAttribute('aria-live', 'polite'); live.setAttribute('aria-atomic', 'true');
+  var dots = cards.map(function (c, i) {
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'rdeck__dot'; d.setAttribute('aria-label', 'Show review ' + (i + 1));
+    d.addEventListener('click', function () { user(); go(i); }); dotsBox.appendChild(d); return d;
+  });
+  ctl.appendChild(prev); ctl.appendChild(dotsBox); ctl.appendChild(next); deck.appendChild(ctl); deck.appendChild(live);
+  cards.forEach(function (c, i) { c.setAttribute('role', 'group'); c.setAttribute('aria-roledescription', 'slide'); c.setAttribute('aria-label', 'Review ' + (i + 1) + ' of ' + n); });
+  function later(fn, ms) { var t = setTimeout(function () { timers.splice(timers.indexOf(t), 1); fn(); }, ms); timers.push(t); }
+  function collapse(c) { var b = c.querySelector('.g-review__more[aria-expanded="true"]'); if (b) b.click(); }
+  function draw(from, dir) {
+    cards.forEach(function (c, k) {
+      var d = (k - cur + n) % n, pos = d < 3 ? String(d) : 'x';
+      c.classList.toggle('is-top', d === 0);
+      if (d === 0) { c.removeAttribute('aria-hidden'); c.removeAttribute('inert'); } else { c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); }
+      if (from === null || calm) { c.dataset.pos = pos; return; }
+      if (dir < 0 && d === 0) { c.classList.add('no-anim'); c.dataset.pos = 'back'; void c.offsetWidth; requestAnimationFrame(function () { c.classList.remove('no-anim'); c.dataset.pos = '0'; }); }
+      else if (dir > 0 && k === from) { c.dataset.pos = 'exit'; later(function () { c.classList.add('no-anim'); c.dataset.pos = pos; void c.offsetWidth; c.classList.remove('no-anim'); }, 520); }
+      else c.dataset.pos = pos;
+    });
+    dots.forEach(function (d, k) { if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+  }
+  function go(to) {
+    var t = ((to % n) + n) % n; if (t === cur) return;
+    var from = cur, dir = ((t - cur + n) % n) <= n / 2 ? 1 : -1; collapse(cards[from]); cur = t; draw(from, dir);
+    var nm = cards[cur].querySelector('.g-review__name'); live.textContent = (nm ? nm.textContent : 'Review') + ', review ' + (cur + 1) + ' of ' + n;
+  }
+  function user() { idleUntil = Date.now() + 12000; }
+  function expanded() { return !!stage.querySelector('.g-review__more[aria-expanded="true"]'); }
+  function start() { if (!auto && !calm && n > 1) auto = setTimeout(tick, 6500); }
+  function tick() {
+    auto = 0;
+    if (!calm && seen && !document.hidden && !held && !expanded() && Date.now() >= idleUntil) go(cur + 1);
+    start();
+  }
+  prev.addEventListener('click', function () { user(); go(cur - 1); });
+  next.addEventListener('click', function () { user(); go(cur + 1); });
+  stage.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); user(); go(cur + 1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); user(); go(cur - 1); } });
+  stage.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+  stage.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') held = false; });
+  stage.addEventListener('focusin', function () { held = true; });
+  stage.addEventListener('focusout', function () { held = false; });
+  /* swipe: the top card follows the finger, then flicks away or springs back */
+  var x0 = null, y0 = 0, dx = 0, lock = '', top = null;
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('a,button')) return; if (e.pointerType === 'mouse' && e.button !== 0) return;
+    x0 = e.clientX; y0 = e.clientY; dx = 0; lock = ''; top = cards[cur]; user();
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (x0 === null) return; var mx = e.clientX - x0, my = e.clientY - y0;
+    if (!lock) { if (Math.abs(mx) < 8 && Math.abs(my) < 8) return; lock = Math.abs(mx) > Math.abs(my) * 1.2 ? 'x' : 'y'; if (lock === 'x') { try { stage.setPointerCapture(e.pointerId); } catch (_) {} top.classList.add('is-drag'); } }
+    if (lock !== 'x') return; dx = mx; top.style.transform = 'translate(' + (mx * 0.9) + 'px,0) rotate(' + (mx / 40) + 'deg)'; top.style.opacity = String(Math.max(0.35, 1 - Math.abs(mx) / 420));
+  });
+  function end(commit) {
+    if (x0 === null) return; var t = top, d = dx, l = lock; x0 = null; top = null;
+    if (l === 'x') { t.classList.remove('is-drag'); t.style.transform = ''; t.style.opacity = ''; }
+    if (commit && l === 'x' && Math.abs(d) > 48) { user(); go(cur + (d < 0 ? 1 : -1)); }
+  }
+  stage.addEventListener('pointerup', function () { end(true); });
+  stage.addEventListener('pointercancel', function () { end(false); });
+  stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) user(); });
+  draw(null, 0);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.4 }).observe(deck); else seen = true;
+  start();
+})();
