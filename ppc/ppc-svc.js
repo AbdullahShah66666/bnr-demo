@@ -68,9 +68,15 @@
   var wide = matchMedia('(min-width:900px)'), rows = [].slice.call(s4.querySelectorAll('.sv4d__row')), imgs = [].slice.call(s4.querySelectorAll('.sv4d__img')), io = null, cur = -1;
   var set = function (i) { if (i === cur) return; cur = i; rows.forEach(function (r, k) { r.classList.toggle('on', k === i); }); imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); }); };
   /* active row by hysteresis: the line sits a little below the middle of the visible area (under the 56px header); the current row stays until another row centre is at least 10vh closer to that line, so rows do not flicker while passing */
-  var raf = 0, HH = 56;
+  var raf = 0, HH = 56, track = s4.classList.contains('sv4--city') ? s4.querySelector('.sv4d') : null;
   var pick = function () {
     raf = 0; if (!wide.matches || !rows.length) return;
+    if (track) {
+      /* city desktop: the track is pinned for (n - 1) steps; scroll progress through it picks the row, with a dead zone of 0.2 row so a row does not flicker at the border */
+      var q = track.getBoundingClientRect(), span = Math.max(1, q.height - window.innerHeight), p = Math.min(1, Math.max(0, -q.top / span)), v = p * (rows.length - 1);
+      if (cur < 0 || Math.abs(v - cur) >= 0.7) set(Math.round(v));
+      return;
+    }
     var vh = window.innerHeight, line = HH + (vh - HH) * 0.54, gap = vh * 0.1, best = 0, bd = 1e9, cd = 1e9;
     rows.forEach(function (r, k) { var q = r.getBoundingClientRect(), d = Math.abs(q.top + q.height / 2 - line); if (d < bd) { bd = d; best = k; } if (k === cur) cd = d; });
     if (cur < 0 || best === cur || bd + gap <= cd) set(best);
