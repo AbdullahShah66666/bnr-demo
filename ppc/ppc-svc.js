@@ -68,7 +68,7 @@
   var wide = matchMedia('(min-width:900px)'), rows = [].slice.call(s4.querySelectorAll('.sv4d__row')), imgs = [].slice.call(s4.querySelectorAll('.sv4d__img')), io = null, cur = -1;
   var set = function (i) { if (i === cur) return; cur = i; rows.forEach(function (r, k) { r.classList.toggle('on', k === i); }); imgs.forEach(function (m, k) { m.classList.toggle('on', k === i); }); };
   /* active row by hysteresis: the line sits a little below the middle of the visible area (under the 56px header); the current row stays until another row centre is at least 10vh closer to that line, so rows do not flicker while passing */
-  var raf = 0, HH = 56, track = s4.classList.contains('sv4--city') ? s4.querySelector('.sv4d') : null;
+  var raf = 0, HH = 56, track = s4.classList.contains('sv4--city') ? s4.querySelector('.sv4t') : null;
   var pick = function () {
     raf = 0; if (!wide.matches || !rows.length) return;
     if (track) {

@@ -172,7 +172,9 @@
   function update() {
     texts.forEach(function (text) {
       text.classList.remove('is-clamped');
-      var hasMore = lineCount(text) > (window.matchMedia && matchMedia('(min-width:900px)').matches ? 8 : 5);
+      text.style.whiteSpace = 'normal'; /* collapsed text runs on without paragraph breaks, so the clamp never ends on a lone ellipsis line */
+      var hasMore = lineCount(text) > (window.matchMedia && matchMedia('(min-width:900px)').matches ? 6 : 5);
+      text.style.whiteSpace = '';
       var button = text._reviewMore;
       if (!hasMore) {
         if (button) button.remove();
@@ -220,7 +222,7 @@
   var hidden = [], vh = innerHeight;
   var io = new IntersectionObserver(function (en) {
     show(en.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; }));
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
   function show(list) {
     list.forEach(function (e) {
       io.unobserve(e); e.classList.add('rv-go'); e.classList.remove('rv-h');
@@ -243,11 +245,23 @@
     var kind = e.getAttribute('data-rv');
     if (kind === 'stagger') [].forEach.call(e.children, function (c, j) { c.style.setProperty('--d', Math.min(j * 60, 360) + 'ms'); });
     if (kind === 'words') words(e);
-    e.classList.add('rv-h'); hidden.push(e); io.observe(e);
+    e.classList.add('rv-h'); hidden.push(e); if (!window.__ppcNoIO) io.observe(e);
   });
-  function sweep() { show(hidden.filter(function (e) { return e.getBoundingClientRect().top < innerHeight * 0.88; })); }
-  setTimeout(function () { sweep(); var t = setInterval(function () { sweep(); if (!hidden.length) clearInterval(t); }, 1000); }, 2500);
-  addEventListener('hashchange', function () { show(hidden.slice()); });
+  /* fail safe: anything hidden that is in the viewport for 1.2 s, or already scrolled past, is shown whatever the observer did. window.__ppcNoIO (test hook) simulates a dead observer. */
+  var seenAt = new WeakMap();
+  function sweep() {
+    var now = Date.now(), vh2 = innerHeight;
+    show(hidden.filter(function (e) {
+      var r = e.getBoundingClientRect();
+      if (r.bottom < 0) return true;
+      if (r.top < vh2 * 0.95 && r.bottom > 0) { var t = seenAt.get(e); if (!t) { seenAt.set(e, now); return false; } return now - t >= 1200; }
+      seenAt.delete(e); return false;
+    }));
+  }
+  var tick = setInterval(function () { sweep(); }, 300);
+  addEventListener('scroll', function () { sweep(); }, { passive: true });
+  function all() { show(hidden.slice()); }
+  addEventListener('hashchange', all); addEventListener('pageshow', all); addEventListener('resize', all); addEventListener('beforeprint', all);
 })();
 
 /* FAQ: one row open at a time, rows slide open and shut (native details stays the base, so no JS and reduced motion still work) */
@@ -501,21 +515,41 @@
 })();
 
 (function () {
-  /* Who we are video: the YouTube iframe only exists after a click, Enter or Space. No request to YouTube before that. */
-  [].forEach.call(document.querySelectorAll('.vid__box[data-yt]'), function (box) {
+  /* Videos (Who we are slot and the video row): the YouTube iframe only exists after a click, Enter or Space. No request to YouTube before that.
+     Only one player is alive at a time: starting a video puts every other one back to its poster. */
+  var boxes = [].slice.call(document.querySelectorAll('.vid__box[data-yt]'));
+  function restore(box) { if (box._f && box._f.parentNode === box) { box.replaceChild(box._btn, box._f); box._f = null; } }
+  boxes.forEach(function (box) {
     var a = box.querySelector('.vid__poster'); if (!a) return;
     var btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'vid__btn'; btn.setAttribute('aria-label', 'Play video');
     while (a.firstChild) { if (a.firstChild.className === 'vid__nojs') a.removeChild(a.firstChild); else btn.appendChild(a.firstChild); }
-    box.replaceChild(btn, a); box.parentNode.classList.add('is-js');
+    box.replaceChild(btn, a); box.parentNode.classList.add('is-js'); box._btn = btn;
     btn.addEventListener('click', function () {
+      boxes.forEach(function (o) { if (o !== box) restore(o); });
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + box.getAttribute('data-yt') + '?autoplay=1&playsinline=1&rel=0';
       f.title = box.getAttribute('data-title') || 'Video';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.setAttribute('allowfullscreen', ''); f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); f.loading = 'lazy';
-      box.replaceChild(f, btn); f.focus();
+      box.replaceChild(f, btn); box._f = f; f.focus();
     });
+  });
+  /* video row: scroll snap rail, arrows only when the cards overflow, arrow keys while focus is inside */
+  [].forEach.call(document.querySelectorAll('.vrow__rail'), function (rail) {
+    var track = rail.querySelector('.vrow__track'), nav = rail.querySelector('.vrow__nav'), prev = rail.querySelector('.vrow__prev'), next = rail.querySelector('.vrow__next');
+    if (!track || !nav) return;
+    function step() { var c = track.querySelector('.vrow__item'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; }
+    function paint() {
+      var over = track.scrollWidth > track.clientWidth + 4;
+      nav.hidden = !over; rail.classList.toggle('is-over', over);
+      prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+    }
+    function go(d) { track.scrollBy({ left: d * step() * (innerWidth >= 900 ? 2 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    prev.addEventListener('click', function () { go(-1); }); next.addEventListener('click', function () { go(1); });
+    track.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+    track.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
+    addEventListener('resize', paint); paint(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
   });
 })();
 
