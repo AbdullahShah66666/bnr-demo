@@ -50,11 +50,15 @@
             <input type="hidden" name="origin_page" value="/ppc/mercer-island/">
 <fieldset class="chips">
               <legend>What are you planning?</legend>
-              <div class="chips__row"><label class="chip"><input type="radio" name="service" value="Kitchen"><span>Kitchen</span></label><label class="chip"><input type="radio" name="service" value="Bathroom"><span>Bathroom</span></label><label class="chip"><input type="radio" name="service" value="ADU or DADU"><span>ADU or DADU</span></label><label class="chip"><input type="radio" name="service" value="Roofing"><span>Roofing</span></label><label class="chip"><input type="radio" name="service" value="Decks and outdoor"><span>Decks and outdoor</span></label><label class="chip"><input type="radio" name="service" value="Something else"><span>Something else</span></label></div>
+              <div class="chips__row"><label class="chip"><input type="radio" name="service" value="Kitchen"><span>Kitchen</span></label><label class="chip"><input type="radio" name="service" value="Bathroom"><span>Bathroom</span></label><label class="chip"><input type="radio" name="service" value="ADU or DADU"><span>ADU or DADU</span></label><label class="chip"><input type="radio" name="service" value="full-house-remodeling"><span>Full house</span></label><label class="chip"><input type="radio" name="service" value="Roofing"><span>Roofing</span></label><label class="chip"><input type="radio" name="service" value="Decks and outdoor"><span>Decks and outdoor</span></label><label class="chip"><input type="radio" name="service" value="Something else"><span>Something else</span></label></div>
             </fieldset>
             <div class="pair">
               <div class="field"><div class="lbl"><label for="name">Name</label><span class="err" id="name-err" role="alert"></span></div><input id="name" name="name" autocomplete="name" placeholder="Your full name" required></div>
               <div class="field"><div class="lbl"><label for="phone">Phone</label><span class="err" id="phone-err" role="alert"></span></div><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Your phone number" required></div>
+            </div>
+            <div class="pair">
+              <div class="field"><div class="lbl"><label for="zip">Zip code</label><span class="err" id="zip-err" role="alert"></span></div><input id="zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="Your zip code" required></div>
+              <div class="field"><div class="lbl"><label for="email">Email</label><span class="err" id="email-err" role="alert"></span></div><input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email" required></div>
             </div>
             
             <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -182,8 +186,8 @@ It’s not often you come across a company that delivers both exceptional result
     </div>
   </footer>
   <div class="callbar" id="callbar" aria-label="Call or book">
-    <a class="callbar__call" href="tel:+14256964004" tabindex="-1">Call</a>
-    <a class="callbar__book" href="#consultation" tabindex="-1">Free consultation</a>
+    <a class="callbar__call" href="tel:+14256964004">Call</a>
+    <a class="callbar__book" href="#consultation" data-focus="name">Free consultation</a>
   </div>
 </body>
 </html>

@@ -88,31 +88,26 @@
     var f = form.querySelector('.field--email'); f.hidden = false; addBtn.hidden = true; f.querySelector('input').focus();
   });
 
-  /* ---- sticky bar (phones): after the form leaves, never over the form, the closing section or the keyboard ---- */
-  var bar = document.getElementById('callbar'), closing = document.getElementById('closing');
-  if (bar && 'IntersectionObserver' in window) {
-    var seen = { card: true, closing: false }, typing = false;
-    var paint = function () {
-      var on = !seen.card && !seen.closing && !typing;
-      bar.classList.toggle('is-on', on);
-      [].forEach.call(bar.querySelectorAll('a'), function (a) { a.tabIndex = on ? 0 : -1; });
-    };
-    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { seen[e.target === card ? 'card' : 'closing'] = e.isIntersecting; }); paint(); });
-    io.observe(card); io.observe(closing);
-    document.addEventListener('focusin', function (e) { typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName); paint(); });
-    document.addEventListener('focusout', function () { typing = false; paint(); });
+  /* ---- sticky bar (under 1024px): always on, only hidden while a field has focus (on screen keyboard) ---- */
+  var bar = document.getElementById('callbar');
+  if (bar) {
+    var typing = function (on) { bar.classList.toggle('is-off', on); };
+    document.addEventListener('focusin', function (e) { typing(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && matchMedia('(max-width:1023px)').matches); });
+    document.addEventListener('focusout', function () { setTimeout(function () { if (!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) typing(false); }, 60); });
   }
 
   /* ---- form ---- */
   var btn = form.querySelector('.submit'), slot = form.querySelector('.slot'), msg = form.querySelector('.msg');
   var label = btn.textContent, loadedAt = Date.now(), started = false, busy = false;
   var emailMode = form.getAttribute('data-email') || 'off';
+  var zipEl = form.elements.zip; if (zipEl) zipEl.addEventListener('input', function () { var c = zipEl.value.replace(/\D/g, '').slice(0, 5); if (c !== zipEl.value) zipEl.value = c; });
   form.addEventListener('input', function () { if (!started) { started = true; track('ppc_form_start'); } });
 
   var RULES = {
     name: function (v) { return v.trim().length > 1 || 'Enter your name'; },
     phone: function (v) { return v.replace(/\D/g, '').length >= 10 || 'Enter a phone number with area code'; },
-    email: function (v) { return (!v.trim() && emailMode !== 'required') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Enter a valid email'; }
+    zip: function (v) { return /^\d{5}$/.test(v.trim()) || 'Enter a 5 digit zip code'; },
+    email: function (v) { return (!v.trim() && emailMode !== 'required' && !(form.elements.email && form.elements.email.required)) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) || 'Enter a valid email'; }
   };
   function validate() {
     var first = null;
