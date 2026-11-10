@@ -93,6 +93,21 @@
       "source": "/v4/:path*",
       "destination": "/:path*",
       "permanent": false
+    },
+    {
+      "source": "/preview",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/preview/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/preview/:path*",
+      "destination": "/:path*",
+      "permanent": true
     }
   ]
 }
