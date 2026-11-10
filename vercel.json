@@ -97,17 +97,147 @@
     {
       "source": "/preview",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/preview/",
       "destination": "/",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/about/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/",
+      "destination": "/blog/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/basement-wall-insulation/",
+      "destination": "/blog/basement-wall-insulation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/bath-tub-to-shower-conversion/",
+      "destination": "/blog/bath-tub-to-shower-conversion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/cedar-decking/",
+      "destination": "/blog/cedar-decking/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/general-contractor-tacoma-wa/",
+      "destination": "/blog/general-contractor-tacoma-wa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/general-contractors-maple-valley-wa/",
+      "destination": "/blog/general-contractors-maple-valley-wa/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/home-renovation-near-me/",
+      "destination": "/blog/home-renovation-near-me/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/home-siding-repair-near-me/",
+      "destination": "/blog/home-siding-repair-near-me/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/kitchen-renovation-near-me/",
+      "destination": "/blog/kitchen-renovation-near-me/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/shower-remodel-near-me/",
+      "destination": "/blog/shower-remodel-near-me/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/siding-replacement/",
+      "destination": "/blog/siding-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/small-kitchen-renovation/",
+      "destination": "/blog/small-kitchen-renovation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/blog/wood-deck-replacement/",
+      "destination": "/blog/wood-deck-replacement/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/contact/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/",
+      "destination": "/our-services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/adu-garage-conversion/",
+      "destination": "/our-services/adu-garage-conversion/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/bathroom-remodeling/",
+      "destination": "/our-services/bathroom-remodeling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/deck-building/",
+      "destination": "/our-services/deck-building/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/flooring/",
+      "destination": "/our-services/flooring/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/kitchen-remodeling/",
+      "destination": "/our-services/kitchen-remodeling/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/painting/",
+      "destination": "/our-services/painting/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/roofing/",
+      "destination": "/our-services/roofing/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/our-services/siding/",
+      "destination": "/our-services/siding/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/privacy/",
+      "destination": "/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/remodeling-projects/",
+      "destination": "/remodeling-projects/",
+      "statusCode": 301
     },
     {
       "source": "/preview/:path*",
       "destination": "/:path*",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }
