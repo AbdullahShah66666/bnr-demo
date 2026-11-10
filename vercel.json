@@ -238,6 +238,11 @@
       "source": "/preview/:path*",
       "destination": "/:path*",
       "statusCode": 301
+    },
+    {
+      "source": "/preview/:path*/",
+      "destination": "/:path*/",
+      "statusCode": 301
     }
   ]
 }
