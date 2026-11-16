@@ -235,6 +235,416 @@
       "statusCode": 301
     },
     {
+      "source": "/preview/service-areas/",
+      "destination": "/service-areas/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/algona/",
+      "destination": "/service-areas/algona/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/anacortes/",
+      "destination": "/service-areas/anacortes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/arlington/",
+      "destination": "/service-areas/arlington/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/auburn/",
+      "destination": "/service-areas/auburn/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/bainbridge-island/",
+      "destination": "/service-areas/bainbridge-island/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/bellevue/",
+      "destination": "/service-areas/bellevue/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/black-diamond/",
+      "destination": "/service-areas/black-diamond/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/bonney-lake/",
+      "destination": "/service-areas/bonney-lake/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/bothell/",
+      "destination": "/service-areas/bothell/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/bremerton/",
+      "destination": "/service-areas/bremerton/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/brier/",
+      "destination": "/service-areas/brier/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/buckley/",
+      "destination": "/service-areas/buckley/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/burien/",
+      "destination": "/service-areas/burien/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/carnation/",
+      "destination": "/service-areas/carnation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/centralia/",
+      "destination": "/service-areas/centralia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/clyde-hill/",
+      "destination": "/service-areas/clyde-hill/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/covington/",
+      "destination": "/service-areas/covington/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/des-moines/",
+      "destination": "/service-areas/des-moines/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/dupont/",
+      "destination": "/service-areas/dupont/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/duvall/",
+      "destination": "/service-areas/duvall/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/edgewood/",
+      "destination": "/service-areas/edgewood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/edmonds/",
+      "destination": "/service-areas/edmonds/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/enumclaw/",
+      "destination": "/service-areas/enumclaw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/everett/",
+      "destination": "/service-areas/everett/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/federal-way/",
+      "destination": "/service-areas/federal-way/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/fife/",
+      "destination": "/service-areas/fife/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/fircrest/",
+      "destination": "/service-areas/fircrest/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/gig-harbor/",
+      "destination": "/service-areas/gig-harbor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/gold-bar/",
+      "destination": "/service-areas/gold-bar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/granite-falls/",
+      "destination": "/service-areas/granite-falls/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/hunts-point/",
+      "destination": "/service-areas/hunts-point/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/issaquah/",
+      "destination": "/service-areas/issaquah/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/kenmore/",
+      "destination": "/service-areas/kenmore/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/kent/",
+      "destination": "/service-areas/kent/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/kirkland/",
+      "destination": "/service-areas/kirkland/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/lacey/",
+      "destination": "/service-areas/lacey/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/lake-forest-park/",
+      "destination": "/service-areas/lake-forest-park/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/lake-stevens/",
+      "destination": "/service-areas/lake-stevens/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/lakewood/",
+      "destination": "/service-areas/lakewood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/lynnwood/",
+      "destination": "/service-areas/lynnwood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/maple-valley/",
+      "destination": "/service-areas/maple-valley/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/marysville/",
+      "destination": "/service-areas/marysville/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/medina/",
+      "destination": "/service-areas/medina/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/mercer-island/",
+      "destination": "/service-areas/mercer-island/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/mill-creek/",
+      "destination": "/service-areas/mill-creek/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/monroe/",
+      "destination": "/service-areas/monroe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/mount-vernon/",
+      "destination": "/service-areas/mount-vernon/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/mountlake-terrace/",
+      "destination": "/service-areas/mountlake-terrace/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/mukilteo/",
+      "destination": "/service-areas/mukilteo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/newcastle/",
+      "destination": "/service-areas/newcastle/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/normandy-park/",
+      "destination": "/service-areas/normandy-park/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/north-bend/",
+      "destination": "/service-areas/north-bend/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/oak-harbor/",
+      "destination": "/service-areas/oak-harbor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/olympia/",
+      "destination": "/service-areas/olympia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/orting/",
+      "destination": "/service-areas/orting/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/pacific/",
+      "destination": "/service-areas/pacific/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/port-orchard/",
+      "destination": "/service-areas/port-orchard/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/poulsbo/",
+      "destination": "/service-areas/poulsbo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/puyallup/",
+      "destination": "/service-areas/puyallup/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/redmond/",
+      "destination": "/service-areas/redmond/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/renton/",
+      "destination": "/service-areas/renton/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/roy/",
+      "destination": "/service-areas/roy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/ruston/",
+      "destination": "/service-areas/ruston/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/sammamish/",
+      "destination": "/service-areas/sammamish/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/seatac/",
+      "destination": "/service-areas/seatac/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/seattle/",
+      "destination": "/service-areas/seattle/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/shoreline/",
+      "destination": "/service-areas/shoreline/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/snohomish/",
+      "destination": "/service-areas/snohomish/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/snoqualmie-pass/",
+      "destination": "/service-areas/snoqualmie-pass/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/snoqualmie/",
+      "destination": "/service-areas/snoqualmie/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/stanwood/",
+      "destination": "/service-areas/stanwood/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/steilacoom/",
+      "destination": "/service-areas/steilacoom/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/sultan/",
+      "destination": "/service-areas/sultan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/sumner/",
+      "destination": "/service-areas/sumner/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/tacoma/",
+      "destination": "/service-areas/tacoma/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/tenino/",
+      "destination": "/service-areas/tenino/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/tukwila/",
+      "destination": "/service-areas/tukwila/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/tumwater/",
+      "destination": "/service-areas/tumwater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/university-place/",
+      "destination": "/service-areas/university-place/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/woodinville/",
+      "destination": "/service-areas/woodinville/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preview/service-areas/yarrow-point/",
+      "destination": "/service-areas/yarrow-point/",
+      "statusCode": 301
+    },
+    {
       "source": "/preview/:path*",
       "destination": "/:path*",
       "statusCode": 301
